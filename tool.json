@@ -26,11 +26,13 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls.",
-    "cadence": "Daily"
+    "cadence": "Daily current recall notices; historical vehicle archive refreshed manually"
   },
   "result_directory": {
     "path": "records/",
     "title": "Canadian consumer product recall topics",
-    "additional_paths": ["vehicle-history/"]
+    "additional_paths": [
+      "vehicle-history/"
+    ]
   }
 }
