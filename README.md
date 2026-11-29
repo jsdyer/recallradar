@@ -2,7 +2,12 @@
 
 <!-- coolcode:guide -->
 Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications.
+The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. A campaign listing does not establish whether an individual vehicle is affected or repaired. Check the official recall and manufacturer VIN lookup.
 <!-- /coolcode:guide -->
+
+## Refresh the vehicle history
+
+Run `python3 scripts/refresh_vehicle_history.py` to download and process the current Transport Canada monthly CSV. For a local copy use `--file /path/to/vrdb_full_monthly.csv`. The download is approximately 204 MB and is partitioned by make for the browser. Review the resulting `web/vehicle-history/data/` changes, run the normal checks and publish `main`. This manual archive refresh is separate from the daily recent-notices collector.
 
 Search Canadian recall and safety notices by text, issuer and archive status. Save search terms in this browser. The watchlist runs on visits and has no background notifications.
 
