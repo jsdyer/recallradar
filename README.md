@@ -2,12 +2,20 @@
 
 <!-- coolcode:guide -->
 Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications.
-The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. A campaign listing does not establish whether an individual vehicle is affected or repaired. Check the official recall and manufacturer VIN lookup.
+The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair.
 <!-- /coolcode:guide -->
 
 ## Refresh the vehicle history
 
 Run `python3 scripts/refresh_vehicle_history.py` to download and process the current Transport Canada monthly CSV. For a local copy use `--file /path/to/vrdb_full_monthly.csv`. The download is approximately 204 MB and is partitioned by make for the browser. Review the resulting `web/vehicle-history/data/` changes, run the normal checks and publish `main`. This manual archive refresh is separate from the daily recent-notices collector.
+
+## Checking a used vehicle
+
+Open [vehicle recall history](https://coolcode.ca/recallradar/vehicle-history/#vin-check). Search the saved Canadian archive by make, model and year, or use the VIN field. Try the saved BMW X3 example to follow the steps. Check the four-digit model year against the registration. The [2011 BMW X3 records](https://coolcode.ca/recallradar/vehicle-history/bmw-x3-2011/) include a 2024 label notice and a separate airbag recall.
+
+The vehicle page keeps the VIN field in volatile browser memory and clears it when leaving. Its local decoder matches the first eight characters, model-year character, assembly plant and confirmed year against saved public vPIC examples. Explicitly choosing the external decoder sends only characters 1–8 and 10, plus the year if supplied, directly to NHTSA. It excludes the check digit, plant and serial number. The VIN field has no form submission, analytics, URL persistence or web storage. A low-volume WMI or an incomplete vPIC response falls back to manual selection. The official U.S. decoder has limited coverage for vehicles built exclusively for other markets. The manufacturer link takes the visitor to its public lookup without passing a VIN.
+
+Run `python3 scripts/refresh_vin_examples.py` to verify the bundled public patterns against [NHTSA’s API examples](https://vpic.nhtsa.dot.gov/api/Home/Index/LanguageExamples). Add a documented masked pattern and four-digit year to `EXAMPLES` to extend local coverage. Run `python3 scripts/refresh_manufacturers.py` to import make-specific HTTPS lookups from [Transport Canada’s directory](https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer). The six brands linked through the directory’s historical Mopar address and Kia use their maintained Canadian lookups. Buick, Cadillac, Chevrolet and GMC share the General Motors recall centre. Unlisted makes use the federal directory. Review changes, run `node --test tests/vehicle_search.mjs`, `python3 -m unittest discover -s tests` and the normal build, then publish on main. All three sources can be used without a key. To repeat the desktop and mobile privacy checks after a build, install Python Playwright and its Chromium browser, then run `python3 tests/vehicle_browser.py`. Set `CHROMIUM_PATH` to use an existing Chromium executable.
 
 Search Canadian recall and safety notices by text, issuer and archive status. Save search terms in this browser. The watchlist runs on visits and has no background notifications.
 

@@ -108,7 +108,7 @@ function displayTerms() {
       $('query').value = term;
       $('issuer').value = '';
       $('category').value = '';
-      syncCategory();
+      syncFilters();
       $('vehicle').value = '';
       populateYears();
       $('archive').checked = false;
@@ -138,18 +138,23 @@ function update() {
 
 $('search').addEventListener('submit', (event) => { event.preventDefault(); update(); });
 $('query').addEventListener('input', update);
-function syncCategory() {
+function syncFilters() {
   const url = new URL(location.href);
   if ($('category').value) url.searchParams.set('category', $('category').value);
   else url.searchParams.delete('category');
+  if ($('issuer').value) url.searchParams.set('issuer', $('issuer').value);
+  else url.searchParams.delete('issuer');
   history.replaceState(null, '', url);
 }
-const categoryPreset = new URL(location.href).searchParams.get('category');
+const presets = new URL(location.href).searchParams;
+const issuerPreset = presets.get('issuer');
+if (issuerPreset && [...$('issuer').options].some(option => option.value === issuerPreset)) $('issuer').value = issuerPreset;
+const categoryPreset = presets.get('category');
 if (categoryPreset && Array.from($('category').options).some(option => option.value === categoryPreset)) {
   $('category').value = categoryPreset;
 }
-$('category').addEventListener('change', () => { syncCategory(); update(); });
-$('issuer').addEventListener('change', update);
+$('category').addEventListener('change', () => { syncFilters(); update(); });
+$('issuer').addEventListener('change', () => { syncFilters(); update(); });
 $('archive').addEventListener('change', update);
 $('save').addEventListener('click', () => {
   const term = $('query').value.trim();
@@ -160,7 +165,7 @@ $('save').addEventListener('click', () => {
 });
 $('reset').addEventListener('click', () => {
   $('search').reset();
-  syncCategory();
+  syncFilters();
   populateYears();
   $('archive').checked = false;
   update();

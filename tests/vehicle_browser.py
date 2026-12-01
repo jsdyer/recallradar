@@ -1,0 +1,66 @@
+"""Verify VIN privacy, offline example, disclosure lookup and search at two widths."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
+from pathlib import Path
+from threading import Thread
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def main():
+    server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=ROOT/'dist'))
+    Thread(target=server.serve_forever, daemon=True).start()
+    url = f'http://127.0.0.1:{server.server_port}'
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
+        for width in (390, 1280):
+            context = browser.new_context(viewport={'width':width, 'height':850})
+            page = context.new_page()
+            requests = []
+            page.on('request', lambda req: requests.append(req.url))
+            page.goto(url+'/vehicle-history/')
+            page.wait_for_function("document.querySelector('#status').textContent.includes('records.')")
+            page.wait_for_function("document.querySelector('#oem a').href.includes('ford.ca')")
+            raw = '5UXWX7C56BA012345'
+            page.fill('#vin', raw)
+            page.fill('#vin-year','2011')
+            context.set_offline(True)
+            page.click('#local')
+            page.wait_for_function("document.querySelector('#make').value === 'BMW'")
+            assert '11 matching records' in page.locator('#status').inner_text()
+            assert 'www.bmw.ca' in page.locator('#oem a').get_attribute('href')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert not any('vpic.nhtsa' in u for u in requests)
+            page.fill('#vin-year', '1981')
+            page.click('#local')
+            assert 'No saved pattern' in page.locator('#decode-status').inner_text()
+            assert page.locator('#make').input_value() == ''
+            assert not any('vpic.nhtsa' in u for u in requests)
+            context.set_offline(False)
+            page.click('#sample')
+            page.fill('#vin', raw)
+            page.route('https://vpic.nhtsa.dot.gov/**', lambda route: route.abort())
+            page.click('#decode')
+            page.wait_for_function("document.querySelector('#decode-status').textContent.includes('unavailable')")
+            remote = [u for u in requests if 'vpic.nhtsa' in u]
+            assert remote == ['https://vpic.nhtsa.dot.gov/api/vehicles/DecodeVinValues/5UXWX7C5*B?format=json&modelyear=2011'], remote
+            assert all(raw not in u and '012345' not in u for u in requests)
+            assert raw not in page.url and page.evaluate('localStorage.length + sessionStorage.length') == 0
+            page.goto(url+'/?issuer=CFIA')
+            page.wait_for_function("document.querySelector('#items').children.length > 0")
+            assert page.locator('#issuer').input_value() == 'CFIA'
+            context.close()
+        browser.close()
+    server.shutdown()
+    print('Verified local and opt-in VIN flows at mobile and desktop widths')
+
+
+if __name__ == '__main__':
+    main()

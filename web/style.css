@@ -66,3 +66,9 @@ h1 { overflow-wrap: anywhere; }
 .topic-title { color: var(--ink); font-size: clamp(2rem, 5vw, 3.4rem); }
 .topic-item { margin: .7rem 0; overflow-wrap: anywhere; }
 .topic-index { padding-inline-start: 2.3rem; }
+
+.vin-fields, .vin-actions { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; margin: .85rem 0; }
+.vin-fields label { display: grid; gap: .2rem; }
+.vin-fields input { min-height: 2.7rem; max-width: 100%; padding: .38rem .62rem; border: 1px solid var(--line); border-radius: 2px; background: var(--page); color: var(--ink); }
+
+#results article { overflow-wrap: anywhere; }

@@ -1,21 +1,94 @@
-export function matchesVariant(variant, model, year) {
-  return String(variant[0] || '').toLocaleLowerCase('en-CA').includes(model.trim().toLocaleLowerCase('en-CA')) && (!year || String(variant[1]) === year);
+import {maskedPattern, decodePattern, savedVehicle} from './vin.mjs';
+
+export function matchesVariant(variant, model, year, exact = false) {
+  const listed = String(variant[0] || '').toLocaleLowerCase('en-CA');
+  const requested = model.trim().toLocaleLowerCase('en-CA');
+  const sameModel = exact && requested
+    ? listed.replace(/[^\p{L}\p{N}]/gu, '') === requested.replace(/[^\p{L}\p{N}]/gu, '')
+    : listed.includes(requested);
+  return sameModel && (!year || String(variant[1]) === year);
 }
 
 const $ = id => typeof document === 'undefined' ? null : document.getElementById(id);
 const make = $('make'), model = $('model'), year = $('year'), status = $('status'), results = $('results'), more = $('more');
 let index, selected = '', records = [], visible = 30, version = 0;
+let lookupLinks = {}, decodeVersion = 0;
+const directory = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer';
+
+function manufacturerLink() {
+  const brand = make.value.trim().toUpperCase();
+  const url = Object.hasOwn(lookupLinks, brand) ? lookupLinks[brand] : null;
+  const link = $('oem').querySelector('a');
+  link.href = url || directory;
+  link.textContent = url ? 'Check outstanding recalls with ' + brand : 'Find the manufacturer’s VIN lookup or contact information';
+}
+
+function cancelDecode() {
+  decodeVersion++;
+  $('decode-status').textContent = '';
+  $('decode').disabled = false;
+}
+
+function clearVehicle() {
+  make.value = '';
+  model.value = '';
+  year.value = '';
+  $('exact').checked = false;
+  loadMake();
+}
+
+async function decode(online) {
+  cancelDecode();
+  const call = decodeVersion;
+  const button = $('decode');
+  const msg = $('decode-status');
+  try {
+    const pattern = maskedPattern($('vin').value);
+    button.disabled = true;
+    msg.textContent = online ? 'Checking the masked vehicle pattern with NHTSA…' : 'Checking saved patterns…';
+    const knownYear = $('vin-year').value;
+    let vehicle;
+    if (online) {
+      vehicle = await decodePattern(pattern,knownYear);
+    } else {
+      vehicle = savedVehicle($('vin').value,knownYear);
+      if (!vehicle) {
+        clearVehicle();
+        msg.textContent = knownYear ? 'No saved pattern matches that vehicle and year. Use the manual search or choose “Send masked pattern to NHTSA”.' : 'Enter a known model year to check the saved patterns. You can also use the manual search below.';
+        return;
+      }
+    }
+    if (call !== decodeVersion) return;
+    make.value = vehicle.make;
+    model.value = vehicle.model;
+    year.value = vehicle.year;
+    $('exact').checked = true;
+    msg.textContent = (online ? 'NHTSA suggests ' : 'Saved NHTSA pattern matched on this device: ') + [vehicle.year, vehicle.make, vehicle.model].join(' ') + '. Confirm this against the registration. You can adjust each field below.';
+    await loadMake();
+  } catch (error) {
+    if (call === decodeVersion) {
+      clearVehicle();
+      const message = error instanceof Error ? error.message : '';
+      msg.textContent = /^(NHTSA|Enter|Check|This low-volume)/.test(message)
+        ? message : 'The external decoder is unavailable. Enter the make, model and year below.';
+    }
+  } finally {
+    if (call === decodeVersion) button.disabled = false;
+  }
+}
 
 function render() {
-  const hits = records.filter(record => record.variants.some(variant => matchesVariant(variant, model.value, year.value)));
-  status.textContent = `${hits.length} matching campaigns. Showing ${Math.min(visible, hits.length)}.`;
+  const matches = variant => matchesVariant(variant, model.value, year.value, $('exact').checked);
+  const hits = records.filter(record => record.variants.some(matches));
+  status.textContent = hits.length ? `${hits.length} matching records. Showing ${Math.min(visible, hits.length)}.`
+    : 'No matching records in this saved search. Check the spelling or broader model family and use the manufacturer’s VIN lookup for this vehicle.';
   results.replaceChildren();
   for (const record of hits.slice(0, visible)) {
     const article = document.createElement('article');
-    const heading = document.createElement('h3'); heading.textContent = `Recall ${record.number} · ${record.date || 'Date not supplied'}`;
+    const heading = document.createElement('h3'); heading.textContent = `Transport Canada ${record.number} · ${record.date || 'Date not supplied'}`;
     const system = document.createElement('p'); system.textContent = `System: ${record.system || 'Not supplied'}`;
     const description = document.createElement('p'); description.textContent = record.description || 'Description not supplied.';
-    const variants = document.createElement('p'); variants.textContent = 'Matching models and years: ' + record.variants.filter(v => matchesVariant(v, model.value, year.value)).map(v => v.filter(Boolean).join(' ')).join(', ');
+    const variants = document.createElement('p'); variants.textContent = 'Matching models and years: ' + record.variants.filter(matches).map(v => v.filter(Boolean).join(' ')).join(', ');
     const source = document.createElement('a'); source.href = 'https://recalls-rappels.canada.ca/en'; source.textContent = 'Check the official recall database';
     article.append(heading, system, description, variants, source); results.append(article);
   }
@@ -23,9 +96,19 @@ function render() {
 }
 
 async function loadMake() {
+  manufacturerLink();
+  const embedded = $('saved-bmw');
+  if (embedded && $('exact').checked && make.value.toUpperCase() === 'BMW' && model.value.toUpperCase() === 'X3' && year.value === '2011') {
+    version++;
+    selected = '';
+    records = JSON.parse(embedded.textContent);
+    visible = 30;
+    render();
+    return;
+  }
   const entry = index.makes.find(item => item.make.toLocaleLowerCase('en-CA') === make.value.trim().toLocaleLowerCase('en-CA'));
   if (!entry) { version += 1; selected = ''; results.replaceChildren(); status.textContent = 'Choose a make from the suggestions.'; more.hidden = true; return; }
-  if (entry.make === selected) return;
+  if (entry.make === selected) { visible = 30; render(); return; }
   const request = ++version; selected = ''; results.replaceChildren(); more.hidden = true; status.textContent = `Loading ${entry.make} recalls…`;
   try {
     const response = await fetch(new URL(`./data/${entry.file}`, import.meta.url));
@@ -37,6 +120,12 @@ async function loadMake() {
 }
 
 if (make && model && year && status && results && more) {
+  $('decode').disabled = true;
+  window.addEventListener('pagehide', () => { $('vin').value = ''; cancelDecode(); });
+  fetch(new URL('./manufacturers.json', import.meta.url)).then(response => {
+    if (!response.ok) throw new Error('Directory unavailable');
+    return response.json();
+  }).then(data => { lookupLinks = data.makes; manufacturerLink(); }).catch(() => { /* Official directory link remains usable. */ });
   try {
     const response = await fetch(new URL('./data/index.json', import.meta.url));
     if (!response.ok) throw new Error('Unavailable');
@@ -48,9 +137,19 @@ if (make && model && year && status && results && more) {
     for (const entry of index.makes) { const option = document.createElement('option'); option.value = entry.make; $('makes').append(option); }
     const metadata = document.createElement('p'); metadata.textContent = `Transport Canada monthly file retrieved ${index.retrieved}.`; status.before(metadata);
     let timer;
-    make.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(loadMake, 180); });
-    for (const field of [model, year]) field.addEventListener('input', () => { visible = 30; if (selected) render(); });
+    make.addEventListener('input', () => { cancelDecode(); manufacturerLink(); clearTimeout(timer); timer = setTimeout(loadMake, 180); });
+    for (const field of [model, year, $('exact')]) field.addEventListener('input', () => { cancelDecode(); visible = 30; if (selected) render(); else loadMake(); });
     more.addEventListener('click', () => { visible += 30; render(); });
+    $('vin').addEventListener('input', cancelDecode);
+    $('vin-year').addEventListener('input', cancelDecode);
+    $('decode').addEventListener('click', () => decode(true));
+    $('local').addEventListener('click', () => decode(false));
+    $('sample').addEventListener('click', () => {
+      $('vin').value = '5UXWX7C5*BA';
+      $('vin-year').value = '2011';
+      decode(false);
+    });
+    $('decode').disabled = false;
     await loadMake();
   } catch { status.textContent = 'The recall archive could not be loaded. Reload to try again.'; }
 }
