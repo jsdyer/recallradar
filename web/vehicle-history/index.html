@@ -8,9 +8,9 @@
 <label>Known model year (optional for NHTSA)
 <input type="number" id="vin-year" min="1981" max="2099" placeholder="e.g. 2011"></label></div>
 <div class="vin-actions">
-<button type="button" id="local">Check saved patterns on this device</button>
-<button type="button" id="decode">Send masked pattern to NHTSA</button>
-<button type="button" id="sample">Try the saved BMW X3 example</button></div>
+<button type="button" id="local" disabled>Check saved patterns on this device</button>
+<button type="button" id="decode" disabled>Send masked pattern to NHTSA</button>
+<button type="button" id="sample" disabled>Try the saved BMW X3 example</button></div>
 <p id="vin-help">The make, model and year search below works without a VIN. NHTSA’s decoder covers vehicles intended for the U.S. market from model year 1981. Verify the suggested model and year against the registration.</p>
 <p id="decode-status" role="status"></p></section>
 <section class="panel"><h2>Canadian campaigns by make, model and year</h2><div class="filters"><label>Vehicle make<input id="make" list="makes" value="FORD" autocomplete="off"><datalist id="makes"></datalist></label><label>Model<input id="model" type="search" value="F-150"></label><label>Model year, optional<input id="year" type="number" min="1900" max="2100" placeholder="Any year"></label></div><label><input type="checkbox" id="exact"> Match the full model name (ignoring punctuation)</label>

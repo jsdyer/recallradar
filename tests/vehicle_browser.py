@@ -25,9 +25,10 @@ def main():
             page = context.new_page()
             requests = []
             page.on('request', lambda req: requests.append(req.url))
-            page.goto(url+'/vehicle-history/')
-            page.wait_for_function("document.querySelector('#status').textContent.includes('records.')")
-            page.wait_for_function("document.querySelector('#oem a').href.includes('ford.ca')")
+            page.goto(url+'/vehicle-history/', wait_until='domcontentloaded')
+            page.click('#sample')
+            page.wait_for_function("document.querySelector('#decode-status').textContent.includes('BMW') && document.querySelector('#status').textContent.includes('11 matching records')")
+            page.wait_for_function("document.querySelector('#oem a').href.includes('bmw.ca')")
             raw = '5UXWX7C56BA012345'
             page.fill('#vin', raw)
             page.fill('#vin-year','2011')

@@ -149,7 +149,7 @@ if (make && model && year && status && results && more) {
       $('vin-year').value = '2011';
       decode(false);
     });
-    $('decode').disabled = false;
+    for (const id of ['local', 'decode', 'sample']) $(id).disabled = false;
     await loadMake();
   } catch { status.textContent = 'The recall archive could not be loaded. Reload to try again.'; }
 }
