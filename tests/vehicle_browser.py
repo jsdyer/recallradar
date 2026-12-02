@@ -57,6 +57,25 @@ def main():
             page.goto(url+'/?issuer=CFIA')
             page.wait_for_function("document.querySelector('#items').children.length > 0")
             assert page.locator('#issuer').input_value() == 'CFIA'
+            context.set_offline(False)
+            page.goto(url+'/vehicle-history/')
+            page.wait_for_selector('#decode:not([disabled])')
+            page.route('https://vpic.nhtsa.dot.gov/**',lambda route:route.fulfill(json={'Results':[{'ErrorCode':'6','Make':'BMW','Model':'X3','ModelYear':'2011'}]}))
+            page.fill('#vin',raw)
+            page.fill('#vin-year','')
+            page.click('#decode')
+            page.wait_for_selector('#confirm-year')
+            assert '1981 or 2011' in page.locator('#decode-status').inner_text()
+            assert page.locator('#make').input_value()==''
+            page.click('#confirm-year')
+            assert page.locator('#year').input_value()=='2011'
+            page.goto(url+'/car-seats/?model=56100-NA-01&made=2024-07')
+            page.wait_for_function("document.querySelector('#matches').textContent.includes('exact day')")
+            page.fill('#seat-model','36812449C')
+            page.fill('#seat-date','2025-06-30')
+            page.click('#seat-lookup button')
+            assert page.locator('#matches article').count()==3
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             context.close()
         browser.close()
     server.shutdown()

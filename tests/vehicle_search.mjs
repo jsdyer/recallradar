@@ -55,3 +55,25 @@ test('an exact decoded model cannot match a different model with the same prefix
   assert.equal(matchesVariant(['CX 3','2020'],'CX-3','2020',true),true);
   assert.equal(matchesVariant(['CX-30','2020'],'CX-3','2020'),true);
 });
+
+import {candidatesForCode} from '../web/vehicle-history/vin.mjs';
+import {matchSeat,dateRange} from '../web/car-seats/model.mjs';
+test('a single tenth character spans more than one year and respects the Canadian archive starting year',()=>{
+  assert.deepEqual(candidatesForCode('B',2027),[1981,2011]);
+  assert.deepEqual(candidatesForCode('A',2027),[2010]);
+  assert.deepEqual(candidatesForCode('1',2027),[2001]);
+  assert.deepEqual(candidatesForCode('O',2027),[]);
+});
+const seat={models:['X-01'],start:'2024-07-24',end:'2024-10-12'};
+test('exact model and date boundaries; partial month can remain unresolved',()=>{
+  const msg=(s,date)=>matchSeat([s],'x-01',date)[0].result;
+  assert.match(msg(seat,'2024-07-24'),/date match/);
+  assert.match(msg(seat,'2024-10-12'),/date match/);
+  assert.match(msg(seat,'2024-07-23'),/Outside/);
+  assert.match(msg(seat,'2024-07'),/exact day/);
+  assert.match(msg(seat,''),/Check the manufacture/);
+  assert.equal(matchSeat([seat],'X','2024-07-24').length,0);
+  assert.equal(matchSeat([seat],'X01','2024-07-24').length,0);
+  assert.match(msg({...seat,start:'2023-05',end:'2025-06'},'2025-06-30'),/date match/);
+  assert.equal(dateRange('2025-02-29'),null);
+});

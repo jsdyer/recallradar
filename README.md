@@ -3,6 +3,7 @@
 <!-- coolcode:guide -->
 Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications.
 The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair.
+A VIN decoder suggestion without a supplied model year requires confirmation against the registration before the Canadian model-year filters change. Search selected Transport Canada child-seat notices using an exact model number and manufacture date or month.
 <!-- /coolcode:guide -->
 
 ## Refresh the vehicle history
@@ -46,3 +47,9 @@ The [topic directory](https://coolcode.ca/recallradar/records/) groups notices u
 
 - [Ford F-150 Recalls in Canada](https://coolcode.ca/recallradar/ford-f150.html). See notices with an exact Ford F-150 model entry in the retained Transport Canada data. Choose a model year to narrow the list. Open the official notice to confirm applicable vehicles and repair instructions.
 - [Ford Escape Recalls in Canada](https://coolcode.ca/recallradar/ford-escape.html). Review Ford Escape safety notices and the model years listed by Transport Canada. Recent joined records include model details. For a complete history or an individual vehicle, follow the official recall and manufacturer VIN lookup guidance.
+
+## Child-seat model and manufacture dates
+
+[Canadian child-seat lookup](https://coolcode.ca/recallradar/car-seats/) initially covers six Transport Canada notices and 20 distinct model numbers from Cybex, Diono and Evenflo. The lookup preserves model punctuation, source day or month precision, multiple notices for one model and original corrective-action links. A month overlapping only part of a day-specific range requires a day to decide. This reviewed set has limited coverage. Reach the complete federal index from the lookup.
+
+The independent weekly checker downloads the six federal notices and verifies their reviewed main-content SHA-256 values in `web/car-seats/notices.json` before writing a fresh timestamp. Review any changed source against the model numbers, manufacture range and current notice, amend the fields and digest and run `python scripts/check_seats.py`. The daily notices workflow continues separately. Unit and browser checks use `node --test tests/vehicle_search.mjs`, `python -m unittest discover -s tests`, `python scripts/build.py` and `python tests/vehicle_browser.py`.

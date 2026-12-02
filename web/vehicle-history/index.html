@@ -12,7 +12,8 @@
 <button type="button" id="decode" disabled>Send masked pattern to NHTSA</button>
 <button type="button" id="sample" disabled>Try the saved BMW X3 example</button></div>
 <p id="vin-help">The make, model and year search below works without a VIN. NHTSA’s decoder covers vehicles intended for the U.S. market from model year 1981. Verify the suggested model and year against the registration.</p>
-<p id="decode-status" role="status"></p></section>
+<p id="decode-status" role="status"></p><button id="confirm-year" type="button" hidden>Use verified model year</button>
+<p>The tenth VIN character repeats on a 30-year cycle. Compare a suggestion to the model year on the vehicle registration. <a href="https://vpic.nhtsa.dot.gov/mid/home/displayfile/d38950a2-813b-4b2f-9bf8-f7bbbcd655f3">NHTSA model-year table</a> · <a href="https://coolcode.ca/carbench/">Compare vehicles in CarBench</a> · <a href="../car-seats/">Check a Canadian child car seat by exact model and manufacture date</a></p></section>
 <section class="panel"><h2>Canadian campaigns by make, model and year</h2><div class="filters"><label>Vehicle make<input id="make" list="makes" value="FORD" autocomplete="off"><datalist id="makes"></datalist></label><label>Model<input id="model" type="search" value="F-150"></label><label>Model year, optional<input id="year" type="number" min="1900" max="2100" placeholder="Any year"></label></div><label><input type="checkbox" id="exact"> Match the full model name (ignoring punctuation)</label>
 <p id="oem"><a rel="noreferrer" href="https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer">Find the manufacturer’s VIN lookup or contact information</a></p>
 <p>Only the manufacturer or dealer can confirm which recalls apply to this vehicle and whether a repair is still outstanding. A new campaign may take time to appear in its lookup. Enter your full VIN there if you choose.</p>

@@ -1,0 +1,37 @@
+name: Verify reviewed Canadian child seat notices
+on:
+  schedule:
+    - cron: '47 13 * * 4'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: child-seat-source-check
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Check reviewed Transport Canada notices
+        run: python scripts/check_seats.py
+      - name: Validate capture and static publication
+        run: |
+          python -m unittest discover -s tests -v
+          node --test tests/vehicle_search.mjs
+      - name: Commit the validated capture and rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add web/car-seats/notices.json
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Check reviewed Transport Canada child seat notices'
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

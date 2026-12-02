@@ -14,6 +14,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from seat_pages import build_seats
 from product_topics import publish_topics
 from public_pages import publish_pages
 from vehicle_history_pages import build_vehicle_history
@@ -129,6 +130,7 @@ def main():
         page = page.replace("<!-- product-categories -->", publish_topics(stage, snapshot))
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)
         build_vehicle_history(stage)
+        build_seats(stage)
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).encode()
         (stage / 'notices.json').write_bytes(payload)
         (stage / 'notices.json.gz').write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))

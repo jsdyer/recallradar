@@ -1,4 +1,4 @@
-import {maskedPattern, decodePattern, savedVehicle} from './vin.mjs';
+import {maskedPattern, decodePattern, savedVehicle, candidatesForCode} from './vin.mjs';
 
 export function matchesVariant(variant, model, year, exact = false) {
   const listed = String(variant[0] || '').toLocaleLowerCase('en-CA');
@@ -12,7 +12,7 @@ export function matchesVariant(variant, model, year, exact = false) {
 const $ = id => typeof document === 'undefined' ? null : document.getElementById(id);
 const make = $('make'), model = $('model'), year = $('year'), status = $('status'), results = $('results'), more = $('more');
 let index, selected = '', records = [], visible = 30, version = 0;
-let lookupLinks = {}, decodeVersion = 0;
+let lookupLinks = {}, decodeVersion = 0, suggested = null;
 const directory = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/find-vehicle-tire-child-car-seat-manufacturer';
 
 function manufacturerLink() {
@@ -25,6 +25,8 @@ function manufacturerLink() {
 
 function cancelDecode() {
   decodeVersion++;
+  suggested=null;
+  $('confirm-year').hidden=true;
   $('decode-status').textContent = '';
   $('decode').disabled = false;
 }
@@ -47,6 +49,8 @@ async function decode(online) {
     button.disabled = true;
     msg.textContent = online ? 'Checking the masked vehicle pattern with NHTSA…' : 'Checking saved patterns…';
     const knownYear = $('vin-year').value;
+    const candidateYears=candidatesForCode(pattern[9]);
+    if (knownYear && !candidateYears.includes(Number(knownYear))) throw Error('Check the model year against position 10 and the vehicle registration. This year does not match the code.');
     let vehicle;
     if (online) {
       vehicle = await decodePattern(pattern,knownYear);
@@ -59,6 +63,15 @@ async function decode(online) {
       }
     }
     if (call !== decodeVersion) return;
+    if (!candidateYears.includes(Number(vehicle.year))) throw Error('Check the model year against the vehicle registration. The proposed year conflicts with the model-year code.');
+    if (online && !knownYear) {
+      clearVehicle();
+      suggested=vehicle;
+      msg.textContent='NHTSA suggests '+vehicle.year+' '+vehicle.make+' '+vehicle.model+'. Position 10 gives these possible years within the supported range: '+candidateYears.join(' or ')+'. Check the model year on your registration before applying the suggestion.';
+      $('confirm-year').textContent='Use confirmed '+vehicle.year+' model year';
+      $('confirm-year').hidden=false;
+      return;
+    }
     make.value = vehicle.make;
     model.value = vehicle.model;
     year.value = vehicle.year;
@@ -144,6 +157,15 @@ if (make && model && year && status && results && more) {
     $('vin-year').addEventListener('input', cancelDecode);
     $('decode').addEventListener('click', () => decode(true));
     $('local').addEventListener('click', () => decode(false));
+    $('confirm-year').addEventListener('click',()=>{
+      if(!suggested)return;
+      const vehicle=suggested;
+      cancelDecode();
+      make.value=vehicle.make;model.value=vehicle.model;year.value=vehicle.year;
+      $('vin-year').value=vehicle.year;$('exact').checked=true;
+      $('decode-status').textContent='Confirmed model year '+vehicle.year+' for '+vehicle.make+' '+vehicle.model+'. Check the manufacturer for outstanding repairs on this individual vehicle.';
+      loadMake();
+    });
     $('sample').addEventListener('click', () => {
       $('vin').value = '5UXWX7C5*BA';
       $('vin-year').value = '2011';

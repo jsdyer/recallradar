@@ -37,3 +37,10 @@ export async function decodePattern(pattern, year = '', fetcher = fetch) {
   }
   return {make: item.Make.trim(), model: item.Model.trim(), year: item.ModelYear};
 }
+
+// Table VII, 49 CFR 565.15. The tenth character repeats across 30-year cycles.
+export function candidatesForCode(code,lastYear = new Date().getUTCFullYear()+1) {
+  const at="ABCDEFGHJKLMNPRSTVWXY123456789".indexOf(code);
+  if (typeof code!=="string" || code.length!==1 || at<0) return [];
+  return [1980+at,2010+at].filter(year=>year>=1981 && year<=Math.min(2039,lastYear));
+}

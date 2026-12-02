@@ -1,0 +1,105 @@
+{
+  "checked_at": "2026-12-02T09:05:18Z",
+  "notices": 6,
+  "models": 20,
+  "records": [
+    {
+      "seat": "Evenflo Revolve360 Slim",
+      "subject": "French label",
+      "published": "2025-08-18",
+      "start": "2023-05",
+      "end": "2025-06",
+      "models": [
+        "36812449C",
+        "36812449CPOP",
+        "36812450C",
+        "36812467C",
+        "36812470C",
+        "36812470CV"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/evenflo-revolve360-slim-car-seats-non-compliance-french-label",
+      "source_sha256": "9ca24523b447dfd02e5c7366e539784027b9e013448da85a0fb3330984ba454e"
+    },
+    {
+      "seat": "Evenflo Revolve360 Slim",
+      "subject": "Chest acceleration",
+      "published": "2025-07-23",
+      "start": "2023-05",
+      "end": "2025-06",
+      "models": [
+        "36812449C",
+        "36812449CPOP",
+        "36812450C",
+        "36812467C",
+        "36812470C",
+        "36812470CV"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/evenflo-revolve360-slim-car-seats-non-compliance-chest-acceleration",
+      "source_sha256": "ad0c362b8908296908a8a7a6c0e2e628fbed79a65c337e06908bae9cb4937ec8"
+    },
+    {
+      "seat": "Evenflo Revolve360 Slim",
+      "subject": "Access to headrest foam",
+      "published": "2025-10-27",
+      "start": "2023-05",
+      "end": "2025-06",
+      "models": [
+        "36812449C",
+        "36812449CPOP",
+        "36812450C",
+        "36812467C",
+        "36812470C",
+        "36812470CV"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/safety-alerts-notices-child-car-seats/evenflo-revolve360-slim-convertible-car-seats-headrest-foam-access",
+      "source_sha256": "3ea7a14aa245c1c946cc7481bb8fdf41c93bce229477a0dfbf1961e62053e837"
+    },
+    {
+      "seat": "Diono LiteClik30 XT SafePlus",
+      "subject": "Carry handle instructions",
+      "published": "2026-02-11",
+      "start": "2024-07-24",
+      "end": "2024-10-12",
+      "models": [
+        "56100-NA-01",
+        "56101-NA-01",
+        "56102-NA-01",
+        "56103-NA-01",
+        "56104-NA-01",
+        "56105-NA-01"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/safety-alerts-notices-child-car-seats/diono-liteclik30-xt-safeplus-infant-car-seats-non-compliance-handle-position-instructions",
+      "source_sha256": "ad89988e5dc5a31c958e5bbba39642c6d26c0718ce1e0641f8a1640fe2ad563a"
+    },
+    {
+      "seat": "Cybex Aton G Swivel",
+      "subject": "Harness anchor hooks",
+      "published": "2025-03-19",
+      "start": "2023-06-03",
+      "end": "2024-05-10",
+      "models": [
+        "522004175",
+        "522004177",
+        "522004179",
+        "522004181",
+        "522004801",
+        "522004803"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/cybex-aton-g-swivel-car-seats-loose-detached-harness",
+      "source_sha256": "913cb7f4327f9a27bc15323a76d8319443e59829267770f470b8bb833cdbb41f"
+    },
+    {
+      "seat": "Evenflo REO",
+      "subject": "Headrest position",
+      "published": "2026-08-06",
+      "start": "2025-02",
+      "end": "2026-06",
+      "models": [
+        "CS260212521C",
+        "CS260212538C"
+      ],
+      "source": "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/safety-alerts-notices-child-car-seats/evenflo-reo-car-seats-non-compliance-change-position-headrest",
+      "source_sha256": "41c554d5b2e915d2d86aa20755a7e78ac04e79547d93d96c84196a774bf7f75e"
+    }
+  ]
+}
