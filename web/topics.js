@@ -1,0 +1,95 @@
+// Keep typed searches on this page. The server only receives a fixed snapshot request.
+const $ = id => document.getElementById(id);
+const clean = text => text.toLowerCase().normalize('NFKD').replace(/[\p{M}'’]/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
+const number = n => n.toLocaleString('en-CA');
+const batch = 12;
+let issue = '', limit = batch, rows;
+
+function element(tag, text) {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  return el;
+}
+
+function drawIssues(filtered) {
+  const counts = new Map();
+  for (const row of filtered) for (const key of row.issues) {
+    counts.set(key, (counts.get(key) || 0) + 1);
+  }
+  const top = [...counts].sort((a,b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0,4);
+  $('issues').replaceChildren();
+  for (const [key,count] of top) {
+    const button = element('button', '');
+    button.dataset.issue = key;
+    button.setAttribute('aria-pressed', String(key === issue));
+    const bar = document.createElement('span');
+    bar.className = 'issue-bar';
+    bar.style.width = (100 * count / filtered.length) + '%';
+    button.append(element('span',key), element('strong',number(count)),bar);
+    $('issues').append(button);
+  }
+  $('issues').closest('details').hidden = !top.length;
+}
+
+function render() {
+  const matches = rows.filter(row => !issue || row.issues.has(issue));
+  const shown = matches.slice(0,limit);
+  $('matches').textContent = (issue ? issue + ' · ' : '') +
+    (shown.length ? 'Showing ' + number(shown.length) + ' of ' + number(matches.length) + ' notices by last update.'
+      : 'No matches in this selection. Try fewer words, include archives or search the federal database.');
+  $('notices').replaceChildren(...shown.map(row => {
+    const item = element('li','');
+    item.className = 'topic-item';
+    const link = element('a',row.title);
+    link.href = row.url;
+    const meta = element('span',[row.archived ? 'Archived' : '',row.updated && 'Updated ' + row.updated,row.issue].filter(Boolean).join(' · '));
+    meta.className = 'muted';
+    item.append(link,document.createElement('br'),meta);
+    return item;
+  }));
+  $('more').hidden = shown.length === matches.length;
+}
+
+async function start() {
+  const response = await fetch('./notices.json');
+  if (!response.ok) throw Error('Snapshot unavailable');
+  const all = (await response.json()).map(row => ({
+    ...row, text:clean([row.title,row.issue,row.product,row.category].join(' ')),
+    issues:new Set(row.issue.split(' - ').map(v => v.trim()).filter(Boolean))
+  }));
+  function filter() {
+    const words = clean($('term').value).split(' ').filter(Boolean);
+    rows = all.filter(row => ($('archived').checked || !row.archived) && words.every(w => row.text.includes(w)));
+    issue = '';
+    limit = batch;
+    drawIssues(rows);
+    render();
+  }
+  $('term').oninput = $('archived').onchange = filter;
+  $('clear').onclick = () => {
+    $('term').value = '';
+    $('archived').checked = false;
+    filter();
+    $('term').focus();
+  };
+  $('issues').onclick = event => {
+    const button = event.target.closest('button');
+    if (!button) return;
+    issue = issue === button.dataset.issue ? '' : button.dataset.issue;
+    for (const b of $('issues').children) b.setAttribute('aria-pressed',String(b.dataset.issue === issue));
+    limit = batch;
+    render();
+  };
+  $('more').onclick = () => {
+    const first = limit;
+    limit += batch;
+    render();
+    $('notices').children[first].querySelector('a').focus();
+  };
+  filter();
+  $('scope').hidden = true;
+  $('topic-controls').hidden = false;
+}
+start().catch(() => {
+  $('matches').textContent = 'Filtering is unavailable. Use the links below or search the federal database.';
+});

@@ -72,3 +72,16 @@ h1 { overflow-wrap: anywhere; }
 .vin-fields input { min-height: 2.7rem; max-width: 100%; padding: .38rem .62rem; border: 1px solid var(--line); border-radius: 2px; background: var(--page); color: var(--ink); }
 
 #results article { overflow-wrap: anywhere; }
+
+.topic-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr)); gap:.6rem; list-style:none; padding:0; }
+.topic-grid li { margin:0; padding:.8rem; background:var(--panel); border:1px solid var(--line); }
+.topic-grid a, .topic-results a { font-weight:650; }
+.topic-results { list-style:none; padding:0; }
+.topic-results li { border-top:1px solid var(--line); padding-top:.7rem; }
+#topic-controls details { margin-top:.9rem; }
+#topic-controls summary { cursor:pointer; font-weight:650; }
+#issues { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.45rem; }
+#issues button { display:flex; justify-content:space-between; gap:.45rem; text-align:left; position:relative; padding-bottom:.65rem; overflow-wrap:anywhere; }
+#issues button[aria-pressed=true] { background:var(--dark); color:var(--accent); }
+.issue-bar { position:absolute; bottom:0; left:0; height:.28rem; background:currentColor; }
+@media print { #topic-controls,#more { display:none; } }

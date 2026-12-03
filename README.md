@@ -43,6 +43,10 @@ The separate schedule guard remains a mitigation, not a scheduling guarantee. Th
 
 The [topic directory](https://coolcode.ca/recallradar/records/) groups notices under Health Canada’s own category labels. Each topic lists the twelve most recently updated non-archived notices. The search link opens the same complete category with brand, product and archive filters. A notice can appear in several groups. A topic appears in the result sitemap when its snapshot contains at least one notice. The existing daily workflow rebuilds these pages from the same source downloads. Edit `web/product-topics.json` to add another exact category label from the export.
 
+The directory at `records/` combines the categories in `web/product-topics.json`. Each category and the combined view have a local search, optional archived notices and four selectable issue counts. The build writes the source rows beside each page. A notice counts once in the directory even if it belongs to several categories. Each distinct issue on a notice counts once, so the bars can overlap and missing issue labels contribute only to the denominator. Open a result to verify the federal notice.
+
+Run `python3 tests/topics_browser.py` after the build to check the counts, filtering and static fallback. Set `CHROMIUM_PATH` to use an installed Chromium.
+
 ## Ready-to-use searches
 
 - [Ford F-150 Recalls in Canada](https://coolcode.ca/recallradar/ford-f150.html). See notices with an exact Ford F-150 model entry in the retained Transport Canada data. Choose a model year to narrow the list. Open the official notice to confirm applicable vehicles and repair instructions.

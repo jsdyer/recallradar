@@ -55,7 +55,7 @@ def main():
             assert all(raw not in u and '012345' not in u for u in requests)
             assert raw not in page.url and page.evaluate('localStorage.length + sessionStorage.length') == 0
             page.goto(url+'/?issuer=CFIA')
-            page.wait_for_function("document.querySelector('#items').children.length > 0")
+            page.locator('#items > *').first.wait_for()
             assert page.locator('#issuer').input_value() == 'CFIA'
             context.set_offline(False)
             page.goto(url+'/vehicle-history/')
