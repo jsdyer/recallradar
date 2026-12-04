@@ -77,3 +77,25 @@ test('exact model and date boundaries; partial month can remain unresolved',()=>
   assert.match(msg({...seat,start:'2023-05',end:'2025-06'},'2025-06-30'),/date match/);
   assert.equal(dateRange('2025-02-29'),null);
 });
+
+import {fields,summarize} from '../web/chart-model.mjs';
+test('linked charts retain alternative dates and labels, distinct issues and undated records',()=>{
+  const rows=[
+    {updated:'2025-02-04',issue:'Heat - Heat - Fire',transport:{vehicles:[['A']]}},
+    {updated:'2025-02-28',archived:true},
+    {updated:'2024-11-01',issue:'Heat'},
+    {updated:'',issue:'Heat'}
+  ].map(row=>({...row,groups:fields(row)}));
+  const result=summarize(rows,{year:'2025',month:'02',label:'Heat'});
+  assert.equal(result.denominator,2);
+  assert.deepEqual(result.labels,[['',1],['Fire',1],['Heat',1]]);
+  assert.equal(result.matches.length,1);
+  assert.equal(result.withVehicles,1);
+  assert.equal(result.archived,0);
+  assert.equal(result.years.get('unknown'),1);
+  assert.equal(result.years.get('2024'),1);
+  assert.equal(result.months.get('02'),1);
+  assert.equal(summarize(rows,{label:''}).archived,1);
+  assert.equal(summarize(rows,{year:'unknown'}).dated,0);
+  assert.equal(summarize(rows,{dimension:'org',label:'absent'}).matches.length,0);
+});

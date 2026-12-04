@@ -1,4 +1,5 @@
 """Build working, directly linkable views of the tool from its page template."""
+from collections import Counter
 from html import escape
 import json
 import re
@@ -23,6 +24,19 @@ def vehicle_preview(snapshot, vehicle):
     return "<p>" + heading + "</p>" + ("<ul>" + "".join(lines) + "</ul>" if lines else "")
 
 
+def chart_preview(snapshot):
+    rows = [row for row in snapshot["rows"] if not row.get("archived")]
+    years = Counter(row.get("updated", "")[:4] for row in rows)
+    missing = years.pop("", 0)
+    latest = sorted(years, reverse=True)[:5]
+    date = (snapshot.get("retrievedAt") or snapshot["built"])[:10]
+    entries = "".join(f"<li>{escape(year)} · {years[year]:,} notices</li>" for year in latest)
+    return (f'<div id="chart-preview"><h2>Canadian safety notices by last update year</h2>'
+            f'<p>The {escape(date)} snapshot includes {len(rows):,} notices outside the archive. '
+            f'{missing:,} have no usable update date. Recent years can be incomplete.</p>'
+            f'<ul>{entries}</ul><p>Enable JavaScript to explore dates, issues and issuing organizations.</p></div>')
+
+
 def publish_pages(stage, page, tool, snapshot):
     cases = json.loads((stage / "use-cases.json").read_text(encoding="utf-8"))
     for case in cases:
@@ -38,4 +52,5 @@ def publish_pages(stage, page, tool, snapshot):
         result = result.replace("<!-- case-context -->", '<p class="case-context">' + summary + ' <a href="./">Open the full tool</a></p>')
         result = result.replace('<div id="items"></div>', '<div id="items">' + vehicle_preview(snapshot, case["value"]) + '</div>')
         (stage / filename).write_text(add_search_metadata(result, preset), encoding="utf-8")
+    page = page.replace("<!-- chart-preview -->", chart_preview(snapshot))
     (stage / "index.html").write_text(add_search_metadata(page, tool), encoding="utf-8")

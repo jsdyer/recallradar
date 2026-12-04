@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Search Canadian product and vehicle recalls, confirm a decoded model year, or match a child car seat’s model and manufacture date to reviewed notices.",
+  "description": "Chart Canadian safety notices by month, issue, category and issuer. Open matching recalls, check a vehicle model year or look up a child car seat.",
   "category": "disclosures",
   "tags": [
     "health",
@@ -15,6 +15,7 @@
     "model",
     "tires",
     "alerts",
+    "recall trends",
     "toys",
     "electronics",
     "VIN",

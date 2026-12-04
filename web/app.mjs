@@ -1,3 +1,5 @@
+import {fields} from './chart-model.mjs';
+import {initCharts,chartRows,resetCharts} from './charts.mjs';
 import {vehicleMatches} from './vehicles.mjs';
 const $ = (id) => document.getElementById(id);
 const pageSize = 24;
@@ -79,7 +81,7 @@ function render() {
   const term = $('query').value.trim();
   $('save').disabled = !current.query.length || saved.includes(term) || saved.length >= 20;
   if (!items) return;
-  const matching = items.filter((item) => matches(item, current));
+  const matching = chartRows(items.filter((item) => matches(item, current)));
   const totalPages = Math.ceil(matching.length / pageSize);
   page = Math.min(page, Math.max(0, totalPages - 1));
   const start = page * pageSize;
@@ -105,6 +107,7 @@ function displayTerms() {
   $('saved').replaceChildren(...saved.map((term) => {
     const item = node('li', '', 'saved-term');
     item.append(button(term, () => {
+      resetCharts();
       $('query').value = term;
       $('issuer').value = '';
       $('category').value = '';
@@ -164,6 +167,7 @@ $('save').addEventListener('click', () => {
   }
 });
 $('reset').addEventListener('click', () => {
+  resetCharts();
   $('search').reset();
   syncFilters();
   populateYears();
@@ -190,7 +194,7 @@ async function loadSnapshot() {
 try {
   const snapshot = await loadSnapshot();
   items = snapshot.rows.map((item) => ({
-    ...item, categories: (item.category || '').split(' - ').map(label => label.trim()),
+    ...item, groups: fields(item), categories: (item.category || '').split(' - ').map(label => label.trim()),
     search: normalized([item.title, item.product, item.issue, item.number, item.category,
       ...(item.transport?.vehicles.flat() ?? [])].filter(Boolean).join(' ')),
   }));
@@ -210,6 +214,7 @@ try {
     $('issuer').value = 'TC';
   }
   populateYears();
+  initCharts(update,snapshot);
   const dataDate = snapshot.retrievedAt ? `Data retrieved ${snapshot.retrievedAt.slice(0, 10)} UTC.` : `Snapshot built ${snapshot.built}.`;
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
   render();

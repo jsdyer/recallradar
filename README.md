@@ -1,10 +1,20 @@
 # Recall Radar
 
 <!-- coolcode:guide -->
-Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications.
+Chart notices by last update year, then choose a month and an issue, product category or issuing organization. Read the matching notices below the charts. Include archived notices to see how coverage changes. Browse product topics to check the latest updated notices, or select a category and search for a product or brand. Save a search term, then revisit to check matching notices and read the issuing agency’s instructions. The watchlist runs when you visit and does not send background notifications.
 The separate vehicle-history search covers Transport Canada's monthly historical file by make, model and model year. Start with a saved vehicle pattern or choose to send a shortened pattern to NHTSA, then open the manufacturer’s VIN lookup for outstanding repairs. A model-year match in the Canadian archive can include a label notice or an already completed repair.
 A VIN decoder suggestion without a supplied model year requires confirmation against the registration before the Canadian model-year filters change. Search selected Transport Canada child-seat notices using an exact model number and manufacture date or month.
 <!-- /coolcode:guide -->
+
+## Explore notice charts
+
+[Open the charts](https://coolcode.ca/recallradar/#charts) or [start with food inspection notices](https://coolcode.ca/recallradar/?issuer=CFIA#charts). Try selecting a year, then a month. Choose a label to see its history and read the matching notices. Select it again to remove it. **Clear chart selections** keeps the search filters. Chart choices stay in the current page. Only issuer and category search presets are carried in the address.
+
+Each row contributes once to its most recent update date, including supplemental Transport Canada rows. Revisions can move notices between periods. An undated group retains records with missing or unusable dates. Each distinct label counts once per notice, with all matching notices in the selected period as the percentage denominator. The date chart respects the label selection, and the label chart respects the date selection. This keeps alternatives visible. The summary and results apply both.
+
+The counts include safety alerts as well as recalls. They cannot measure product risk, injury rates or the number of affected units. Reporting changes, partial periods and archived records affect comparisons. Recent vehicle details use the 60-day feed. The separate vehicle history and reviewed child-seat data are outside the charts.
+
+After building, run `python3 tests/charts_browser.py` with Playwright and Chromium. Set `CHROMIUM_PATH` to use an installed browser. Chart counting tests run with the existing `node --test tests/vehicle_search.mjs` check.
 
 ## Refresh the vehicle history
 
