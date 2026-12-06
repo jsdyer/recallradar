@@ -34,10 +34,15 @@ def main():
                 urls = page.locator('#notices a').evaluate_all('links => links.map(a=>a.href)')
                 assert urls == [r['url'] for r in subset if key in r['issue'].split(' - ')][:24]
                 first.click()
+            year = next(r['updated'][:4] for r in rows if r.get('updated'))
+            page.select_option('#updated-year',year)
+            expected = [r['url'] for r in rows if (r.get('updated') or '').startswith(year)]
+            assert page.locator('#notices a').evaluate_all('links=>links.map(a=>a.href)') == expected[:12]
             page.fill('#term', 'zzzzzzznoresult')
             assert 'No matches' in page.inner_text('#matches')
             page.click('#clear')
             assert not page.is_checked('#archived')
+            assert page.input_value('#updated-year') == ''
             assert page.locator('#notices a').count() == 12
             assert page.url == base + path
             page.close()

@@ -112,3 +112,7 @@ h1 { overflow-wrap: anywhere; }
   #timeline svg { height:4.5rem; }
   #chart-stats { grid-template-columns:1fr 1fr; }
 }
+
+.topic-item p{margin:.3rem 0}
+#matches:focus{outline:2px solid currentColor;outline-offset:4px}
+#updated-year{max-width:100%}

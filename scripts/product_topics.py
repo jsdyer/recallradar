@@ -28,7 +28,7 @@ def render(path, title, description, content):
 <link rel="stylesheet" href="{depth}style.css"><script defer src="{depth}topics.js"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="recallradar"><a class="skip" href="#main">Skip to notices</a>
 <header><div class="wrap">{link(depth,"Recall Radar")}{link("https://coolcode.ca/","CoolCode.ca")}</div></header>
-<main class="wrap" id="main"><h1 class="topic-title">{escape(title)}</h1><p>{escape(description)}</p>{content}</main>
+<main class="wrap" id="main"><h1 class="topic-title">{escape(title)}</h1><p>{escape(description)}</p><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>{content}</main>
 <footer class="wrap">{link(SOURCE,"Government of Canada recalls and safety alerts")} · {link("https://coolcode.ca/report/?tool=recallradar","Report an issue")}</footer>
 </body></html>'''
 
@@ -46,16 +46,18 @@ def notice_browser(directory, rows):
         preview.append(f'<li class="topic-item">{link(row["url"],row["title"])}<br>'
                        f'<span class="muted">Updated {updated}{" · " + issue if issue else ""}</span></li>')
     return f"""<section class="panel" aria-labelledby="notice-heading">
-<h2 id="notice-heading">Recently updated notices</h2>
+<h2 id="notice-heading">Find a notice</h2>
 <div hidden id="topic-controls">
 <div class="filters"><label class="keywords">Search by product, brand or issue
-<input type="search" autocomplete="off" id="term"></label><button id="clear">Clear filters</button></div>
+<input type="search" autocomplete="off" id="term"></label>
+<label>Last updated in<select id="updated-year"><option value="">All years</option></select></label><button id="clear">Clear filters</button></div>
 <label><input type="checkbox" id="archived"> Include archived notices</label>
+<p><a href="#matches">Jump to matching notices</a> · <a href="https://recalls-rappels.canada.ca/en">Check the federal database</a></p>
 <details open><summary>Most frequently listed issues</summary>
 <p class="muted">Choose a bar to see the official notices behind it. Counts follow your search and archive setting. A notice can list several issues or none. Bar length shows the share of matching notices. Counts cannot measure product risk. <a href="./notices.json" download>Download this page’s source rows (JSON)</a>.</p>
 <div id="issues"></div></details></div>
 <p id="scope">Showing {len(preview)} of {len(current):,} non-archived notices by last update. Open a notice for affected models, lots and instructions.</p>
-<p id="matches" role="status"></p>
+<p id="matches" tabindex="-1" role="status"></p>
 <ul class="topic-results" id="notices">{''.join(preview)}</ul>
 <button hidden id="more">Show more notices</button></section>"""
 

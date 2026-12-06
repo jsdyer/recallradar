@@ -36,7 +36,7 @@ function render() {
   const shown = matches.slice(0,limit);
   $('matches').textContent = (issue ? issue + ' · ' : '') +
     (shown.length ? 'Showing ' + number(shown.length) + ' of ' + number(matches.length) + ' notices by last update.'
-      : 'No matches in this selection. Try fewer words, include archives or search the federal database.');
+      : 'No matches in this selection. Try all years, fewer words, archived notices or the federal database.');
   $('notices').replaceChildren(...shown.map(row => {
     const item = element('li','');
     item.className = 'topic-item';
@@ -44,7 +44,11 @@ function render() {
     link.href = row.url;
     const meta = element('span',[row.archived ? 'Archived' : '',row.updated && 'Updated ' + row.updated,row.issue].filter(Boolean).join(' · '));
     meta.className = 'muted';
-    item.append(link,document.createElement('br'),meta);
+    item.append(link);
+    if (row.product && clean(row.product) !== clean(row.title)) {
+      item.append(element('p',row.product));
+    } else item.append(document.createElement('br'));
+    item.append(meta);
     return item;
   }));
   $('more').hidden = shown.length === matches.length;
@@ -57,17 +61,23 @@ async function start() {
     ...row, text:clean([row.title,row.issue,row.product,row.category].join(' ')),
     issues:new Set(row.issue.split(' - ').map(v => v.trim()).filter(Boolean))
   }));
+  const yearOf = row => /^\d{4}/.exec(row.updated || '')?.[0] || '';
+  const year = $('updated-year');
+  for (const value of [...new Set(all.map(yearOf))].filter(Boolean).sort().reverse()) {
+    year.add(new Option(value,value));
+  }
   function filter() {
     const words = clean($('term').value).split(' ').filter(Boolean);
-    rows = all.filter(row => ($('archived').checked || !row.archived) && words.every(w => row.text.includes(w)));
+    rows = all.filter(row => (!year.value || yearOf(row) === year.value) && ($('archived').checked || !row.archived) && words.every(w => row.text.includes(w)));
     issue = '';
     limit = batch;
     drawIssues(rows);
     render();
   }
-  $('term').oninput = $('archived').onchange = filter;
+  $('term').oninput = $('archived').onchange = year.onchange = filter;
   $('clear').onclick = () => {
     $('term').value = '';
+    year.value = '';
     $('archived').checked = false;
     filter();
     $('term').focus();
