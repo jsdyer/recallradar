@@ -5,6 +5,7 @@ import csv
 from datetime import date, datetime, timezone
 import gzip
 import io
+from http.client import IncompleteRead
 import json
 from pathlib import Path
 import re
@@ -27,16 +28,51 @@ TRANSPORT_FIELDS = ('RECALL_NUMBER_NUM', 'MAKE_NAME_NM', 'MODEL_NAME_NM', 'YEAR'
                     'LAST_UPDATE_DATE', 'NOTIFICATION_TYPE_ETXT', 'CATEGORY_ETXT')
 
 
+def read_export(url, limit, chunk=None):
+    """Accept a full response or contiguous ranges of one strongly identified edition."""
+    data = bytearray()
+    tag = total = None
+    while True:
+        headers = {'User-Agent': 'CoolCode/1.0', 'Accept-Encoding': 'identity'}
+        if chunk:
+            end = min(len(data) + chunk, total or limit) - 1
+            headers['Range'] = f'bytes={len(data)}-{end}'
+            if tag:
+                headers['If-Range'] = tag
+        with urlopen(Request(url, headers=headers), timeout=35) as response:
+            if response.status == 200 and not data:
+                part = response.read(limit + 1)
+                if not 0 < len(part) <= limit or int(response.headers.get('Content-Length', len(part))) != len(part):
+                    raise ValueError('Unexpected download size')
+                return part
+            if not chunk or response.status != 206:
+                raise ValueError('Export changed or server did not return the requested range')
+            match = re.fullmatch(r'bytes (\d+)-(\d+)/(\d+)', response.headers.get('Content-Range', ''))
+            current = response.headers.get('ETag', '')
+            if not match or not re.fullmatch(r'"[^"]+"', current):
+                raise ValueError('Missing range or strong edition identifier')
+            start, stop, size = map(int, match.groups())
+            if ((tag is not None and (tag != current or total != size)) or not 0 < size <= limit
+                    or start != len(data) or stop != min(end, size - 1) or start > stop):
+                raise ValueError('Inconsistent export ranges')
+            tag, total = current, size
+            part = response.read(stop - start + 2)
+            if len(part) != stop - start + 1:
+                raise ValueError('Incomplete export range')
+            data.extend(part)
+            if len(data) == total:
+                return bytes(data)
+
+
 def download(url, limit):
     for attempt in range(3):
         try:
-            request = Request(url, headers={'User-Agent': 'CoolCode/1.0'})
-            with urlopen(request, timeout=35) as response:
-                data = response.read(limit + 1)
-            if not 0 < len(data) <= limit:
-                raise ValueError('Unexpected download size')
+            chunk = 4 * 1024 ** 2 if url == HEALTH and attempt else None
+            data = read_export(url, limit, chunk)
+            if url == HEALTH:
+                json.loads(data)  # A truncated response can still claim HTTP 200.
             return data
-        except (OSError, ValueError):
+        except (OSError, ValueError, IncompleteRead):
             if attempt == 2:
                 raise
             time.sleep(2 * (attempt + 1))
