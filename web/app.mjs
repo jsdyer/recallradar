@@ -1,3 +1,4 @@
+import {initTrends} from './trends.mjs';
 import {fields} from './chart-model.mjs';
 import {initCharts,chartRows,resetCharts} from './charts.mjs';
 import {vehicleMatches} from './vehicles.mjs';
@@ -8,7 +9,7 @@ const labels = { TC: 'Transport Canada', CFIA: 'Canadian Food Inspection Agency'
 const transportLink = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
 const format = new Intl.NumberFormat('en-CA');
 const normalized = (text) => text.toLowerCase().normalize('NFKD').replace(/\p{M}|['’]/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
-let items;
+let items, updateTrends;
 let page = 0;
 let saved = [];
 
@@ -81,7 +82,9 @@ function render() {
   const term = $('query').value.trim();
   $('save').disabled = !current.query.length || saved.includes(term) || saved.length >= 20;
   if (!items) return;
-  const matching = chartRows(items.filter((item) => matches(item, current)));
+  const filtered = items.filter((item) => matches(item, current));
+  const matching = chartRows(filtered);
+  updateTrends(filtered,current);
   const totalPages = Math.ceil(matching.length / pageSize);
   page = Math.min(page, Math.max(0, totalPages - 1));
   const start = page * pageSize;
@@ -147,9 +150,12 @@ function syncFilters() {
   else url.searchParams.delete('category');
   if ($('issuer').value) url.searchParams.set('issuer', $('issuer').value);
   else url.searchParams.delete('issuer');
+  if ($('archive').checked) url.searchParams.set('archived','1');
+  else url.searchParams.delete('archived');
   history.replaceState(null, '', url);
 }
 const presets = new URL(location.href).searchParams;
+$('archive').checked = presets.get('archived') === '1';
 const issuerPreset = presets.get('issuer');
 if (issuerPreset && [...$('issuer').options].some(option => option.value === issuerPreset)) $('issuer').value = issuerPreset;
 const categoryPreset = presets.get('category');
@@ -158,7 +164,7 @@ if (categoryPreset && Array.from($('category').options).some(option => option.va
 }
 $('category').addEventListener('change', () => { syncFilters(); update(); });
 $('issuer').addEventListener('change', () => { syncFilters(); update(); });
-$('archive').addEventListener('change', update);
+$('archive').addEventListener('change', () => { syncFilters(); update(); });
 $('save').addEventListener('click', () => {
   const term = $('query').value.trim();
   if (normalized(term) && !saved.includes(term) && saved.length < 20) {
@@ -169,9 +175,9 @@ $('save').addEventListener('click', () => {
 $('reset').addEventListener('click', () => {
   resetCharts();
   $('search').reset();
+  $('archive').checked = false;
   syncFilters();
   populateYears();
-  $('archive').checked = false;
   update();
   $('query').focus();
 });
@@ -195,6 +201,7 @@ try {
   const snapshot = await loadSnapshot();
   items = snapshot.rows.map((item) => ({
     ...item, groups: fields(item), categories: (item.category || '').split(' - ').map(label => label.trim()),
+    portalText: normalized([item.title,item.product,item.issue,item.number,item.category].filter(Boolean).join(' ')),
     search: normalized([item.title, item.product, item.issue, item.number, item.category,
       ...(item.transport?.vehicles.flat() ?? [])].filter(Boolean).join(' ')),
   }));
@@ -215,9 +222,14 @@ try {
   }
   populateYears();
   initCharts(update,snapshot);
+  updateTrends = initTrends(snapshot,notice);
   const dataDate = snapshot.retrievedAt ? `Data retrieved ${snapshot.retrievedAt.slice(0, 10)} UTC.` : `Snapshot built ${snapshot.built}.`;
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
   render();
+  if (location.hash==='#trends') {
+    const exact = presets.get('trend') === $('trend-label').value && !$('trend-body').hidden;
+    $(exact ? 'trend-detail' : 'trends').scrollIntoView();
+  }
 } catch {
   $('status').textContent = 'The snapshot could not be loaded. Try reloading or open the official sources below.';
 }

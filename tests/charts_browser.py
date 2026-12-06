@@ -8,11 +8,67 @@ from playwright.sync_api import sync_playwright
 from vehicle_browser import ROOT, Quiet
 
 
+def check_trends(page, base, snapshot):
+    rows = snapshot['rows']
+    latest = min(max(r['updated'][:7] for r in rows if r.get('url') and r.get('updated')),
+                 (snapshot.get('retrievedAt') or snapshot['built'])[:7])
+    year, month = map(int, latest.split('-'))
+    end = month - 1
+    if not end:
+        year -= 1
+        end = 12
+    page.goto(base + '?group=issue&trend=Salmonella#trends')
+    page.wait_for_selector('#trend-label')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+    assert page.locator('#trends').evaluate('el=>el.open')
+    def matching(y, archived):
+        return [r for r in rows if r.get('url') and (archived or not r.get('archived')) and
+                r.get('updated', '')[:4] == str(y) and int(r['updated'][5:7]) <= end]
+    def salmonella(y, archived=False):
+        return [r for r in matching(y, archived) if 'Salmonella' in r['issue'].split(' - ')]
+    if any(salmonella(y) for y in range(year-2,year+1)):
+        assert page.input_value('#trend-label') == 'Salmonella'
+        for i,y in enumerate(range(year-2,year+1)):
+            hits = salmonella(y)
+            cell = page.locator('.trend-years > div').nth(i)
+            assert f'{len(hits):,} of {len(matching(y,False)):,}' in cell.inner_text()
+            if hits:
+                cell.locator('button').click()
+                assert page.locator('#trend-records h3 a').evaluate_all('links=>links.map(a=>a.href)') == [r['url'] for r in hits[:12]]
+        page.check('#archive')
+        assert 'archived=1' in page.locator('#trend-link').get_attribute('href')
+        assert f'{len(salmonella(year,True)):,} of {len(matching(year,True)):,}' in page.inner_text('#trend-detail')
+    page.check('#trend-steady')
+    for text in page.locator('#trend-ranks strong').all_text_contents():
+        a,b,c = [int(n.replace(',', '')) for n in text.split(' → ')]
+        assert a < b < c or a > b > c
+    page.uncheck('#trend-steady')
+    page.select_option('#trend-group','category')
+    page.locator('#trend-ranks button').first.click()
+    label = page.input_value('#trend-label')
+    page.locator('#trend-link').click()
+    page.wait_for_selector('#trend-label')
+    assert page.input_value('#trend-label') == label
+    assert page.input_value('#trend-group') == 'category'
+    page.select_option('#trend-period','annual')
+    assert 'Jan–Dec' in page.inner_text('#trend-message')
+    page.fill('#query','zzzznoresult')
+    assert not page.is_visible('#trend-body')
+    page.fill('#query','food')
+    assert not page.is_visible('#trend-link')
+    page.click('#reset')
+    assert page.input_value('#trend-group') == 'issue'
+    page.select_option('#vehicle',index=1)
+    assert '60-day' in page.inner_text('#trend-message')
+    assert not page.is_visible('#trend-body')
+
+
 def main():
     server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Quiet, directory=ROOT/'dist'))
     Thread(target=server.serve_forever, daemon=True).start()
     base = f'http://127.0.0.1:{server.server_port}/'
-    rows = json.loads((ROOT/'dist/notices.json').read_text())['rows']
+    snapshot = json.loads((ROOT/'dist/notices.json').read_text())
+    rows = snapshot['rows']
     current = [r for r in rows if not r.get('archived')]
     with sync_playwright() as pw:
         browser = pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH'))
@@ -49,6 +105,7 @@ def main():
             assert page.inner_text('#status') == f'{len(rows):,} matching notices'
             page.fill('#query','zzzznoresult')
             assert page.inner_text('#status') == '0 matching notices'
+            check_trends(page, base, snapshot)
             assert not errors, errors
             page.close()
         page = browser.new_page(java_script_enabled=False)

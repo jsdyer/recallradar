@@ -6,6 +6,14 @@ The separate vehicle-history search covers Transport Canada's monthly historical
 A VIN decoder suggestion without a supplied model year requires confirmation against the registration before the Canadian model-year filters change. Search selected Transport Canada child-seat notices using an exact model number and manufacture date or month.
 <!-- /coolcode:guide -->
 
+## Which labels appear more or less often?
+
+[Compare three years](https://coolcode.ca/recallradar/#trends). Try [Salmonella](https://coolcode.ca/recallradar/?group=issue&trend=Salmonella#trends), [airbags](https://coolcode.ca/recallradar/?group=issue&trend=Airbag#trends) or [toys and games](https://coolcode.ca/recallradar/?group=category&trend=Toys%20and%20games#trends). Select a year to read the matching notices. The Salmonella example also counts titles or product fields containing “pistachio” or “pistache”, ignoring case. That word match does not establish a common cause.
+
+The comparison uses the same calendar months in three years, stopping before both the retrieval month and the latest observed portal month. Alternatively use the three prior calendar years. If an entire month has no dated portal rows across the snapshot, the comparison is withheld. A month with records can still have incomplete coverage. Revisions move notices between periods. A fall in notices cannot establish a change in safety.
+
+Search filters apply independently of the date and label charts. For historical consistency only portal notices and their searchable fields count. The rolling vehicle feed cannot support a model comparison here. Each distinct label counts once per notice. Shares use all filtered portal notices in the period, including unlabelled rows. The lists rank the largest absolute count changes between the final two periods in each direction. The earliest period helps identify a temporary peak. Restrict either ranking to changes that continued in the same direction in both comparisons. The menu still includes all labels. Use the comparison link to reopen the chosen label, period mode, category, issuer and archive setting. Typed terms stay local, so this link is hidden during a text search.
+
 ## Explore notice charts
 
 [Open the charts](https://coolcode.ca/recallradar/#charts) or [start with food inspection notices](https://coolcode.ca/recallradar/?issuer=CFIA#charts). Try selecting a year, then a month. Choose a label to see its history and read the matching notices. Select it again to remove it. **Clear chart selections** keeps the search filters. Chart choices stay in the current page. Only issuer and category search presets are carried in the address.

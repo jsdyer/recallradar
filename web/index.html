@@ -16,7 +16,7 @@
 <body data-tool-id="recallradar">
 <a class="skip" href="#main">Skip to search</a>
 <header><div class="wrap"><a href="../">CoolCode.ca</a><a href="https://github.com/jsdyer/recallradar">Source code</a></div></header>
-<section class="hero"><div class="wrap"><p class="tool-name">Recall Radar</p><h1>Canadian Recall Search by Vehicle, Product or Brand</h1><!-- case-context --><nav class="task-entries" aria-label="Start here"><a href="#query">Choose a vehicle or search notices</a><a href="#charts">Chart notices by date and issue</a><a href="./records/">Browse product recall topics</a><a href="./ford-f150.html">Ford F-150 Recalls in Canada</a><a href="./ford-escape.html">Ford Escape Recalls in Canada</a><a href="./vehicle-history/#vin-check">Check a used vehicle by VIN or model year</a></nav><p>Look up Canadian safety notices for food, household products, electronics and vehicles. Save the products you want to check again.</p></div></section>
+<section class="hero"><div class="wrap"><p class="tool-name">Recall Radar</p><h1>Canadian Recall Search by Vehicle, Product or Brand</h1><!-- case-context --><nav class="task-entries" aria-label="Start here"><a href="#query">Choose a vehicle or search notices</a><a href="#charts">Chart notices by date and issue</a><a href="#trends">What’s rising or falling?</a><a href="./records/">Browse product recall topics</a><a href="./ford-f150.html">Ford F-150 Recalls in Canada</a><a href="./ford-escape.html">Ford Escape Recalls in Canada</a><a href="./vehicle-history/#vin-check">Check a used vehicle by VIN or model year</a></nav><p>Look up Canadian safety notices for food, household products, electronics and vehicles. Save the products you want to check again.</p></div></section>
 <main id="main" class="wrap"><p><a href="./car-seats/">Check a child car seat by model and manufacture date</a> · <a href="./vehicle-history/">Check a vehicle model year</a> · <a href="https://coolcode.ca/carbench/">Compare vehicles in CarBench</a></p>
 <section class="panel" aria-labelledby="search-title">
 <h2 id="search-title">Search recalls</h2>
@@ -39,7 +39,7 @@
 <div id="chart-controls" hidden>
 <p id="chart-date" class="muted"></p>
 <h2 id="chart-total" role="status"></h2><div id="chart-stats"></div>
-<p><a href="#results-title">Read these notices ↓</a> · <a href="#breakdown-heading">Explore labels ↓</a> · <a href="#search-title">Change search filters ↑</a></p><div class="chart-grid">
+<p><a href="#trends">Compare the biggest changes across years ↓</a> · <a href="#results-title">Read these notices ↓</a> · <a href="#breakdown-heading">Explore labels ↓</a> · <a href="#search-title">Change search filters ↑</a></p><div class="chart-grid">
 <section aria-labelledby="timeline-heading">
 <h3 id="timeline-heading" tabindex="-1">Last update by year</h3>
 <p id="timeline-note"></p>
@@ -53,6 +53,32 @@
 </section></div>
 <p class="muted">Counts describe notices in the current snapshot. A notice can cover many products. Counts cannot establish how often products fail or how serious an issue is. Archive exclusions and changes in reporting affect comparisons. Listed vehicle details cover the recent 60-day feed. The separate historical vehicle and reviewed child-seat collections are outside these charts.</p>
 </div></details>
+<details class="panel" id="trends">
+<summary>Which issues are showing up more or less often?<span id="trend-preview"></span></summary>
+<p>Compare notices by <strong>last update</strong> in Health Canada’s recalls and safety alerts portal. One event can lead to many notices, and revisions can move them between years. Fewer notices alone cannot tell us whether products got safer.</p>
+<p><a href="#search-title">Search filters</a> apply here. The chart selections above stay separate. <a href="#results-title">Skip to search results ↓</a></p>
+<noscript>Enable JavaScript to compare periods and open their notices.</noscript>
+<div class="trend-controls" hidden>
+<label>Months to compare<select id="trend-period"></select></label>
+<label>Group changes by<select id="trend-group"><option value="issue">Reported issue</option><option value="category">Product category</option><option value="org">Issuer or branch</option></select></label>
+</div>
+<p id="trend-message" role="status"></p>
+<div id="trend-body" hidden>
+<p>Choose one of the largest changes by notice count, or pick any label below. Labels can overlap. Small counts can swing sharply.</p>
+<label class="steady"><input type="checkbox" id="trend-steady"> Limit the rankings to labels that moved the same way twice</label>
+<div id="trend-ranks"></div>
+<div id="trend-ideas" class="row"></div>
+<label>See three years for<select id="trend-label"></select></label>
+<div id="trend-detail" tabindex="-1"></div>
+<p class="trend-links"><a id="trend-link">Link to this comparison</a> <a href="#trends">Compare other labels ↑</a></p>
+<div id="trend-records" hidden></div>
+</div>
+<details class="trend-method"><summary>What counts and what can change?</summary>
+<p>We count recall and safety notices in the Health Canada portal once per distinct label. A share divides that count by all matching portal notices in the same months, including those without a label. Zero means no matches in this snapshot. The data lack a consistent count of products sold, injuries and exposure, so a safety rate cannot be calculated.</p>
+<p>The latest comparison stops before the snapshot month and the newest month with a dated portal notice. The full-year option uses the three preceding calendar years. Undated notices cannot enter either comparison. Reporting delays, label changes and archiving can affect the counts. Try including archived notices in the search filters.</p>
+<p>We leave out supplemental Transport Canada rows and vehicle detail matches from its rolling 60-day feed. Portal notices issued by Transport Canada still count. Open any year above to check the official notices.</p>
+</details>
+</details>
 <div class="row chart-actions"><strong id="chart-active"></strong><button id="clear-chart" type="button" hidden>Clear chart selections</button><a href="#results-title" id="chart-jump"></a><a href="#search-title">Edit search filters</a></div>
 <section class="panel" aria-labelledby="results-title"><h2 id="results-title" tabindex="-1">Matching notices</h2><div id="items"></div><div class="row pages"><button id="back" type="button" disabled>Previous</button><span id="page" role="status"></span><button id="next" type="button" disabled>Next</button></div></section>
 <section class="panel source" aria-labelledby="sources-title"><h2 id="sources-title">Sources and coverage</h2><p id="updated" class="muted"></p><p>Vehicle model details come from Transport Canada’s 60-day feed. A match uses the recall number from the official notice. Check the official notice or vehicle identification number search for affected products and instructions.</p>

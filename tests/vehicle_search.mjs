@@ -99,3 +99,32 @@ test('linked charts retain alternative dates and labels, distinct issues and und
   assert.equal(summarize(rows,{year:'unknown'}).dated,0);
   assert.equal(summarize(rows,{dimension:'org',label:'absent'}).matches.length,0);
 });
+
+import {periods,compare,pattern} from '../web/trend-model.mjs';
+test('compare only matching elapsed months and flag absent portal months',()=>{
+  const rows=['2023-01','2024-01','2025-01','2025-02'].map(m=>({updated:m+'-03',url:'portal'}));
+  rows.push({updated:'2025-05-01'}); // supplemental vehicle row cannot move the cutoff
+  const [recent,annual]=periods(rows,'2025-06-01');
+  assert.deepEqual(recent,{key:'recent',years:[2023,2024,2025],endMonth:1,missing:[]});
+  assert.deepEqual(annual.years,[2022,2023,2024]);
+  assert.ok(annual.missing.includes('2022-12'));
+  assert.equal(periods(rows,'2025-01-10').length,1);
+  assert.deepEqual(periods([], '2025-01-10'),[]);
+});
+
+test('trend counts deduplicate labels, retain unlabelled denominators and exclude supplemental or undated rows',()=>{
+  const row=(updated,issue,url='portal')=>({updated,url,groups:fields({issue})});
+  const rows=[row('2023-01-01','Fire'),row('2024-01-01','Heat - Heat - Fire'),
+    row('2024-02-02','Heat'),row('2025-01-03','Fire'),row('2025-01-03','Fire'),
+    row('2025-01-04',''),row('2025-03-01','Heat'),row('2025-01-02','Heat',''),row('','Heat')];
+  const {totals,up,down}=compare(rows,{years:[2023,2024,2025],endMonth:2},'issue');
+  assert.deepEqual(totals,[1,2,3]);
+  assert.deepEqual(up[0].counts,[1,1,2]);
+  assert.deepEqual(up[0].shares,[1,0.5,2/3]);
+  assert.deepEqual(down[0].counts,[0,2,0]);
+  assert.equal(down[0].delta,-2);
+  assert.equal(pattern(down[0].counts),'A rise followed by a fall');
+  assert.equal(pattern([45,32,18]),'Fewer notices in both comparisons');
+  assert.equal(pattern([18,20,37]),'More notices in both comparisons');
+  assert.equal(compare(rows.slice(0,1),{years:[2023,2024,2025],endMonth:2},'issue').results[0].shares[2],null);
+});
