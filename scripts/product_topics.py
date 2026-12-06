@@ -25,6 +25,7 @@ def render(path, title, description, content):
 <title>{escape(title)} · Recall Radar</title><meta name="description" content="{escape(description,quote=True)}">
 <link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}">
+<link rel="icon" type="image/svg+xml" href="{depth}tool-icon.svg">
 <link rel="stylesheet" href="{depth}style.css"><script defer src="{depth}topics.js"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="recallradar"><a class="skip" href="#main">Skip to notices</a>
 <header><div class="wrap">{link(depth,"Recall Radar")}{link("https://coolcode.ca/","CoolCode.ca")}</div></header>
