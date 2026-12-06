@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Chart Canadian safety notices by month, issue, category and issuer. Open matching recalls, check a vehicle model year or look up a child car seat.",
+  "description": "Compare Canadian recall and safety notices over the same months in three years. Explore the Salmonella spike or check a vehicle or child car seat.",
   "category": "disclosures",
   "tags": [
     "health",
