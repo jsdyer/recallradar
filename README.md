@@ -71,3 +71,11 @@ The independent weekly checker downloads the six federal notices and verifies th
 Category pages filter by the year the publisher last updated each notice. All years includes rows without an update date. Search terms and filters remain in the browser. Open the linked federal record to check the full details.
 
 The daily build checks Health Canada's JSON before accepting the download. If a response is cut short, retries request 4 MiB ranges from the same official URL. Every range must match the requested bytes, total size and strong ETag for one edition. An invalid or incomplete export stops publication and leaves the last deployment available.
+
+### Navigation on subpages
+
+Keep the CoolCode tool home link and search on independently opened records
+and guides. Pages without the shared layout use `/assets/tool-finder.js` alone,
+which adds no visit counter. After editing a template, run
+`python3 scripts/build.py` and publish through the existing main branch
+workflow. Check a nested page on CoolCode after deployment.
