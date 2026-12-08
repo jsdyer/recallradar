@@ -27,6 +27,8 @@ After building, run `python3 tests/charts_browser.py` with Playwright and Chromi
 
 ## Refresh the vehicle history
 
+The daily Pages job checks the full vehicle file once per UTC month from the fifth onward. It retries after a failed check and keeps the last successful archive available. Notice Garage reads this same copy. The retrieval date reports when we downloaded the file. Check current notices and manufacturer records for newer information.
+
 Run `python3 scripts/refresh_vehicle_history.py` to download and process the current Transport Canada monthly CSV. For a local copy use `--file /path/to/vrdb_full_monthly.csv`. The download is approximately 204 MB and is partitioned by make for the browser. Review the resulting `web/vehicle-history/data/` changes, run the normal checks and publish `main`. This manual archive refresh is separate from the daily recent-notices collector.
 
 ## Checking a used vehicle

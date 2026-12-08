@@ -23,6 +23,10 @@ def write_json(path, value):
     temporary.replace(path)
 
 
+def due(previous, today):
+    return today.day >= 5 and previous[:7] < today.isoformat()[:7]
+
+
 def import_file(path):
     groups = defaultdict(dict)
     with Path(path).open(encoding='utf-8-sig', newline='') as handle:
@@ -43,6 +47,10 @@ def import_file(path):
     if count < 15000 or 'FORD' not in groups or 'TOYOTA' not in groups:
         raise ValueError('The recall history is unexpectedly small; previous data was kept')
     dest = ROOT / 'web/vehicle-history/data'
+    if (dest / 'index.json').exists():
+        previous = json.loads((dest / 'index.json').read_text())
+        if count < previous['campaigns_by_make'] * 0.95 or len(groups) < len(previous['makes']) * 0.95:
+            raise ValueError('Review the drop in historical coverage')
     dest.mkdir(parents=True, exist_ok=True)
     index = []
     for make, campaigns in sorted(groups.items()):
@@ -65,11 +73,19 @@ def refresh(path=None):
         archive = Path(temporary) / 'recalls.csv'
         request = urllib.request.Request(URL, headers={'User-Agent': 'CoolCode.ca vehicle recall history'})
         with urllib.request.urlopen(request, timeout=300) as response, archive.open('wb') as output:
+            if response.status != 200:
+                raise ValueError('Incomplete monthly export')
             shutil.copyfileobj(response, output)
+            if int(response.headers.get('Content-Length', output.tell())) != output.tell():
+                raise ValueError('Truncated monthly export')
         import_file(archive)
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
     parser.add_argument('--file', help='Use a downloaded Transport Canada monthly CSV')
-    refresh(parser.parse_args().file)
+    parser.add_argument('--if-due', action='store_true')
+    args = parser.parse_args()
+    previous = json.loads((ROOT / 'web/vehicle-history/data/index.json').read_text())['retrieved']
+    if not args.if_due or due(previous, datetime.now(timezone.utc).date()):
+        refresh(args.file)

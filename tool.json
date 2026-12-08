@@ -29,7 +29,7 @@
   "data_info": {
     "mode": "snapshot",
     "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date.",
-    "cadence": "Daily current notices; weekly child-seat source check; historical vehicle archive refreshed manually",
+    "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history",
     "probes": [
       {
         "url": "https://coolcode.ca/recallradar/data-status.json",

@@ -32,3 +32,11 @@ class Changes(unittest.TestCase):
         self.assertEqual(v["changes"][0]["fields"]["product"], ["a", "a and b"])
         self.assertEqual(v["changes"][0]["before"], "2")
         self.assertEqual(len(v["mentions"]), 1)
+
+class Monthly(unittest.TestCase):
+    def test_due(self):
+        from datetime import date
+        from scripts.refresh_vehicle_history import due
+        self.assertFalse(due("2026-12-10", date(2027,1,4)))
+        self.assertTrue(due("2026-12-10", date(2027,1,5)))
+        self.assertFalse(due("2027-01-05", date(2027,1,31)))

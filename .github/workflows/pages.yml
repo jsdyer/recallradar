@@ -30,6 +30,13 @@ jobs:
         run: python3 -m unittest discover -s tests
       - name: Verify model and year matching
         run: node --test tests/vehicle_search.mjs
+      - name: Check the monthly vehicle archive when due
+        run: |
+          if ! python3 scripts/refresh_vehicle_history.py --if-due; then
+            git restore -- web/vehicle-history/data
+            git clean -f -- web/vehicle-history/data/
+            echo "::warning::Monthly vehicle import failed. Keeping the dated archive and retrying next run."
+          fi
       - name: Build the static application
         run: |
           if test -f requirements.txt; then
@@ -42,7 +49,7 @@ jobs:
       - name: Keep verified history for the next collection
         if: github.ref == 'refs/heads/main'
         run: |
-          git add history/
+          git add history/ web/vehicle-history/data/
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
