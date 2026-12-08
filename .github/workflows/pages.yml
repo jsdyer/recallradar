@@ -17,11 +17,14 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v6
         with:
-          persist-credentials: false
+          persist-credentials: true
       - uses: actions/configure-pages@v5
       - name: Verify product topic pages
         run: python3 -m unittest discover -s tests
@@ -34,8 +37,18 @@ jobs:
             . "$RUNNER_TEMP/app-venv/bin/activate"
             python3 -m pip install -r requirements.txt
           fi
-          python3 scripts/build.py
+          python3 scripts/build.py --retain
           test -s dist/index.html
+      - name: Keep verified history for the next collection
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git add history/
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Retain observed public record changes'
+            git push origin HEAD:main
+          fi
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

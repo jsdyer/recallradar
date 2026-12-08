@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Expanded recalls and revised notices | Recall Radar</title>
+    <meta
+      name="description"
+      content="Search Canadian recall titles for expansions and compare changes to the same notice between saved Health Canada exports."
+    />
+    <link rel="canonical" href="https://coolcode.ca/recallradar/changes/" />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      main {
+        max-width: 50rem;
+        overflow-wrap: anywhere;
+      }
+      article {
+        padding: 1rem 0;
+        border-top: 1px solid #8996a5;
+      }
+      input,
+      select {
+        max-width: 100%;
+      }
+      del,
+      ins {
+        display: block;
+        padding: 0.4rem;
+      }
+      ins {
+        border-left: 4px solid #26856b;
+        text-decoration: none;
+      }
+    </style>
+    <script type="module" src="./changes.mjs"></script>
+    <script defer src="/assets/tool-finder.js"></script>
+  </head>
+  <body data-tool-id="recallradar">
+    <main class="wrap">
+      <a href="../">← Recall Radar</a>
+      <h1>Did the recall grow?</h1>
+      <p>
+        Start with notices whose titles mention an expansion. Switch to recorded
+        edits to compare wording under the same Health Canada notice number.
+        These lists can overlap. A wording change alone cannot establish which
+        products were added.
+      </p>
+      <p>
+        Open the official notice for current instructions and affected lots. The
+        export can omit lot details, edits between checks and updates issued
+        under a new number. Older, archived notices are included.
+      </p>
+      <label
+        >Show
+        <select id="mode">
+          <option value="mentions">Expansion wording in titles</option>
+          <option value="changes">Recorded edits</option>
+          <option value="product">Product wording changed</option>
+        </select></label
+      >
+      <label
+        >Filter by name or notice number <input id="term" type="search"
+      /></label>
+      <p id="status" role="status">Reading notices…</p>
+      <section id="results"></section>
+      <button id="more" hidden>Show more</button>
+      <p>
+        <a href="records.json">Download comparisons and title matches</a> ·
+        <a href="https://recalls-rappels.canada.ca/en"
+          >Health Canada recalls and safety alerts</a
+        >
+        · <a href="https://github.com/jsdyer/recallradar">Collection method</a>
+      </p>
+    </main>
+  </body>
+</html>

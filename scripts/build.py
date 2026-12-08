@@ -15,6 +15,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from notice_history import publish as publish_history
 from seat_pages import build_seats
 from product_topics import publish_topics
 from public_pages import publish_pages
@@ -150,6 +151,7 @@ def main():
     args = argparse.ArgumentParser()
     args.add_argument('--health-file', type=Path)
     args.add_argument('--transport-file', type=Path)
+    args.add_argument('--retain',action='store_true')
     sources = args.parse_args()
     health = sources.health_file.read_bytes() if sources.health_file else download(HEALTH, 64 * 1024 ** 2)
     transport_input = sources.transport_file.read_bytes() if sources.transport_file else download(TRANSPORT, 8 * 1024 ** 2)
@@ -162,6 +164,7 @@ def main():
     with tempfile.TemporaryDirectory(dir=ROOT) as work:
         stage = Path(work) / 'site'
         shutil.copytree(ROOT / 'web', stage)
+        publish_history(ROOT,stage,snapshot,sources.retain)
         page = (stage / 'index.html').read_text(encoding='utf-8')
         page = page.replace("<!-- product-categories -->", publish_topics(stage, snapshot))
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)

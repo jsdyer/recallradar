@@ -4,6 +4,7 @@
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
 Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
 For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices.
+Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice.
 <!-- /coolcode:guide -->
 
 ## Which labels appear more or less often?
