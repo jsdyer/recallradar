@@ -27,3 +27,4 @@
   .views a{padding:.55rem .35rem;flex:1 1 0;font-size:.96rem}
   .filters label{flex:1 1 8rem}
 }
+#reports,#notices {scroll-margin-top:5rem}

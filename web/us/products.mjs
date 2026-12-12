@@ -9,8 +9,8 @@ const node = (tag, text = "", cls = "") => {
 const normalize = text => text.normalize("NFKD").toLowerCase().replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "");
 const tokens = input => input.trim().split(/\s+/).map(normalize).filter(Boolean);
 const match = (text, words) => words.every(word => text.includes(word));
-const number = date => date.slice(0, 4);
-const distinctYears = entries => Array.from(new Set(entries.map(number))).sort().reverse();
+const yearOf = date => date.slice(0, 4);
+const distinctYears = entries => Array.from(new Set(entries.map(yearOf))).sort().reverse();
 
 async function data(name) {
   const result = await fetch("./data/" + name);
@@ -123,11 +123,18 @@ function bar(label, count, max, action) {
 
 async function reports() {
   const {counts, from, checked, reports} = await (await data("reports.json")).json();
-  byId("report-date").textContent = format(reports) + " reports published since " + from +
-    ". Checked " + checked.slice(0, 10) + " UTC. Older totals are saved snapshots and can miss later revisions.";
+  byId("report-date").textContent = format(reports) + " reports published from " + from +
+    " through " + checked.slice(0, 10) + " (UTC check). The latest month is partial." +
+    " Older counts can miss later revisions.";
   const category = byId("category"), period = byId("period");
   const years = distinctYears(counts.map(r => r[1]));
   years.forEach(y => period.add(new Option(y, y)));
+  if (years.length === 1) {
+    period.value = years[0];
+    period.closest("label").hidden = true;
+    byId("report-help").textContent = "Choose a category to see its monthly counts.";
+    period.options[1].defaultSelected = true;
+  }
   let limit = 10, selected = "";
   const increment = (group, key, n) => group.set(key, (group.get(key) || 0) + n);
   function draw() {
@@ -139,14 +146,14 @@ async function reports() {
       if (selected ? label !== selected : !match(normalize(label), query)) continue;
       if (year && !date.startsWith(year)) continue;
       increment(groups, label, count);
-      increment(series, year ? date : number(date), count);
+      increment(series, year ? date : yearOf(date), count);
       total += count;
     }
     byId("report-count").textContent = total ? format(total) + (total === 1 ? " report" : " reports") + " · " +
       (selected || (format(groups.size) + (groups.size === 1 ? " category" : " categories"))) :
       "No reports match these filters. Try a broader category or a different year.";
     byId("breakout").hidden = !total;
-    byId("all-periods").hidden = !year;
+    byId("all-periods").hidden = !year || years.length === 1;
     if (!total) return;
     const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const max = Math.max(...series.values());
