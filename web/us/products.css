@@ -1,0 +1,29 @@
+.hero {padding-block:1.6rem}
+.hero h1 {font-size:clamp(2.2rem,6vw,4rem)}
+.hero p {max-width:68ch}
+.hero .tool-name {margin:0 0 .45rem}
+.views {display:flex; align-items:stretch; text-align:center; font-weight:700}
+.views a {display:grid;align-items:center; padding:.65rem 1rem; border:1px solid var(--line); border-bottom:none; text-decoration:none}
+.views a+a {border-left:none}
+.views a[aria-current] {background:var(--panel); box-shadow:inset 0 .22rem var(--green);color:var(--ink)}
+.views a:hover {text-decoration:underline}
+.filters label {min-width:0}
+.filters input,.filters select {width:100%}
+#notice-count,#report-count {padding-top:.95rem; border-top:1px solid var(--line); overflow-wrap:anywhere}
+#reports .breakout {display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:2rem}
+.breakout h3 {font-size:1.02rem;margin-bottom:.75rem}
+.bar {width:100%;display:grid;grid-template-columns:1fr auto;column-gap:.5rem;font-size:.96rem;align-items:center;text-align:start;margin:.4rem 0;padding:.44rem;overflow-wrap:anywhere;font-weight:500}
+.bar strong {font-variant-numeric:tabular-nums}
+.bar meter {display:block;grid-column:1/-1;width:100%;accent-color:var(--green);margin-top:.18rem}
+.bar meter::-webkit-meter-bar {background:var(--line);border:none}
+.bar meter::-webkit-meter-optimum-value {background:var(--green)}
+.card h3 {font-size:1.12rem;max-width:76ch}
+.card p {max-width:84ch}
+.card .copy {min-height:2rem; padding:.2rem .5rem; font-size:.9rem}
+.card .meta {font-weight:650}
+.card summary {color:var(--green);font-weight:600}
+@media(max-width:720px){
+  #reports .breakout{grid-template-columns:minmax(0,1fr);gap:1.2rem}
+  .views a{padding:.55rem .35rem;flex:1 1 0;font-size:.96rem}
+  .filters label{flex:1 1 8rem}
+}

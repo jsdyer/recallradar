@@ -147,3 +147,9 @@ h1 { overflow-wrap: anywhere; }
 .steady {margin:.75rem 0}
 .steady input {width:1.1rem;height:1.1rem;vertical-align:middle}
 .trend-links {display:flex;flex-wrap:wrap;gap:.6rem 1.25rem}
+
+.markets { background: var(--dark); color: var(--accent); }
+.markets .wrap { display:flex; gap:1.45rem; border-block:1px solid #8ca98966; }
+.markets a { display:block; padding:.6rem 0; font-weight:650; color:#f3f2e2; text-decoration:none; border-bottom:3px solid transparent; }
+.markets a[aria-current], .markets a:hover { color:var(--accent); border-bottom-color:currentColor; }
+.markets a:focus-visible { outline-color:var(--accent); }

@@ -1,7 +1,13 @@
 """Collect CPSC recall notices and aggregate SaferProducts reports separately."""
 import base64
+import csv
+import gzip
+from html import unescape
+import io
+import re
+import time
 from collections import Counter
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -11,7 +17,10 @@ from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 REPORTS = "https://www.saferproducts.gov/WebApi/Cpsc.Cpsrms.Web.Api.svc/"
-RECALLS = "https://www.saferproducts.gov/RestWebServices/Recall"
+INDEX = "https://www.cpsc.gov/Recalls"
+RSS = "https://www.cpsc.gov/Newsroom/CPSC-RSS-Feed/Recalls-RSS"
+EXPORTS = "https://www.cpsc.gov/s3fs-public/recall-data/"
+FILES = {"Recall": "recalls_recall_listing.csv", "Warning": "product_safety_warning_listing.csv"}
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -49,13 +58,18 @@ def pages(key, collection, fields, query, max_pages=200):
     base = REPORTS + collection
     offset = 0
     size = 1000
-    for _ in range(max_pages):
+    start = time.monotonic()
+    for page in range(max_pages):
+        if time.monotonic() - start > 240:
+            raise Unavailable("time budget exceeded")
         params = {"$select": ",".join(fields), **query, "$top": size, "$skip": offset}
         url = base + "?" + urlencode(params, safe="$,")
         root = ET.fromstring(fetch(url, key, accept="application/atom+xml"))
         if root.tag != "{http://www.w3.org/2005/Atom}feed":
             raise Unavailable("unexpected feed")
         entries = root.findall("{*}entry")
+        if page == 0:
+            print(f"Read {len(entries)} {collection} records on the first page.", flush=True)
         for record in entries:
             props = record.find(".//{*}properties")
             if props is None:
@@ -71,33 +85,57 @@ def pages(key, collection, fields, query, max_pages=200):
     raise Unavailable("unexpected pagination")
 
 
-def report_totals(key, today):
-    first = date(today.year - 4, 1, 1)
+def previous_month(day):
+    return (day.replace(day=1) - timedelta(days=1)).replace(day=1)
+
+
+def report_totals(key, today, prior=None):
+    """Refresh recent months and one older month per check. Keep earlier totals explicitly dated."""
+    earliest = date(today.year - 4, 1, 1)
+    first = previous_month(today)
+    counts, ids = Counter(), set()
+    if prior:
+        first = max(earliest, min(first, previous_month(date.fromisoformat(prior["checked"][:10]))))
+        for label, period, n in prior["counts"]:
+            if earliest.isoformat()[:7] <= period < first.isoformat()[:7]:
+                counts[(label, period)] += n
     categories = {r["ProductCategoryId"]: r["ProductCategoryPublicName"].strip()
                   for r in pages(key, "ProductCategories", ("ProductCategoryId", "ProductCategoryPublicName"), {})}
     if not categories:
         raise Unavailable("no public product categories")
     print(f"Read {len(categories)} public categories.")
-    counts, ids = Counter(), set()
     fields = ("IncidentReportId", "IncidentReportPublicationDate", "ProductCategoryId")
-    records = pages(key, "IncidentDetails", fields, {
-        "$filter": f"IncidentReportPublicationDate ge datetime'{first.isoformat()}T00:00:00'",
-        "$orderby": "IncidentReportPublicationDate desc,IncidentReportId",
-    }, 650)
-    for row in records:
-        ident = row["IncidentReportId"]
-        published = date.fromisoformat(row["IncidentReportPublicationDate"][:10])
-        if not ident or published < first or published > today:
-            raise Unavailable("invalid report or publication date")
-        if ident in ids:
-            raise Unavailable("duplicate report")
-        ids.add(ident)
-        category = categories.get(row["ProductCategoryId"]) or "Unclassified"
-        counts[(category, published.isoformat()[:7])] += 1
+
+    def collect(start, end):
+        bounds = (f"IncidentReportPublicationDate ge datetime'{start.isoformat()}T00:00:00' and "
+                  f"IncidentReportPublicationDate lt datetime'{end.isoformat()}T00:00:00'")
+        records = pages(key, "IncidentDetails", fields, {
+            "$filter": bounds, "$orderby": "IncidentReportPublicationDate desc,IncidentReportId",
+        }, 200)
+        for row in records:
+            ident = row["IncidentReportId"]
+            published = date.fromisoformat(row["IncidentReportPublicationDate"][:10])
+            if not ident or not start <= published < end:
+                raise Unavailable("invalid report or publication date")
+            if ident in ids:
+                raise Unavailable("duplicate report")
+            ids.add(ident)
+            category = categories.get(row["ProductCategoryId"]) or "Unclassified"
+            counts[(category, published.isoformat()[:7])] += 1
+
+    collect(first, today + timedelta(days=1))
     if not ids:
         raise Unavailable("no reports")
-    print(f"Aggregated {len(ids):,} distinct public reports.")
-    return {"from": first.isoformat(), "reports": len(ids),
+    start = first
+    if prior:
+        start = max(earliest, min(first, date.fromisoformat(prior["from"])))
+        if start > earliest:
+            collect(previous_month(start), start)
+            start = previous_month(start)
+    if not any(label != "Unclassified" for label, _ in counts):
+        raise Unavailable("unrecognized categories")
+    print(f"Aggregated {len(ids):,} distinct public reports in refreshed months.")
+    return {"from": start.isoformat(), "refreshedFrom": first.isoformat(), "reports": sum(counts.values()),
             "counts": [[label, period, count] for (label, period), count in sorted(counts.items())]}
 
 
@@ -114,12 +152,122 @@ def save(name, data, checked):
     pending.replace(path)
 
 
+def clean(text):
+    return " ".join(unescape(text or "").split())
+
+
+def publication(text):
+    return datetime.strptime(clean(text), "%B %d, %Y").date().isoformat()
+
+
+def parse_notices(raw, kind):
+    """Keep public product descriptions for model-number searches, exclude incident fields."""
+    recall = kind == "Recall"
+    title = "Recall Heading" if recall else "Product Safety Warning Title"
+    when = "Date" if recall else "Product Safety Warning Date"
+    number = "Recall Number" if recall else "Product Safety Warning Number"
+    rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""))
+    if not {title, when, number, "Description", "Name of product", "Hazard Description"}.issubset(rows.fieldnames or ()):
+        raise Unavailable("unexpected export")
+    for row in rows:
+        if recall and not row[title] and row.get("Product Safety Warning Number"):
+            continue  # The dedicated warning file has the full announcement.
+        if None in row or None in row.values():
+            raise Unavailable("invalid notice")
+        yield {"type": kind, "date": publication(row[when]), "number": clean(row[number]),
+               "title": clean(row[title]) or clean(row["Name of product"]) or "CPSC notice " + clean(row[number]), "product": clean(row["Name of product"]),
+               "description": clean(row["Description"]), "hazard": clean(row["Hazard Description"]),
+               "firms": " · ".join(filter(None, [clean(row.get(k)) for k in ("Manufacturers", "Importers", "Distributors")]))}
+
+
+def headlines():
+    """Supplement lagging exports. Only link to published CPSC recall/warning pages."""
+    try:
+        feed = ET.fromstring(fetch(RSS, accept="application/rss+xml,*/*"))
+        for item in feed.findall("./channel/item"):
+            yield (item.findtext("link", ""), item.findtext("title", ""), item.findtext("pubDate", ""))
+    except Exception:
+        print("::warning::Recent CPSC RSS headlines unavailable.")
+    try:
+        index = fetch(INDEX, accept="text/html").decode("utf-8")
+        for part in index.split('class="recall-list__date">')[1:]:
+            anchor = re.search(r'class="recall-list__title">\s*<a [^>]*href="(/(?:Recalls|Warnings)/[^"]+)"[^>]*>([^<]+)</a>', part)
+            if anchor:
+                yield ("https://www.cpsc.gov" + anchor[1], anchor[2], part.split("<", 1)[0])
+    except Exception:
+        print("::warning::Recent CPSC listing unavailable.")
+
+
+def add_headlines(entries, latest, extra):
+    def identity(kind, day, title):
+        return kind, day, re.sub(r"[\W_]+", "", title).casefold()
+
+    lookup = {identity(n["type"], n["date"], n["title"]): n for n in entries}
+    urls = set()
+    for url, title, stamp in extra:
+        match = re.fullmatch(r"https://www\.cpsc\.gov/(Recalls|Warnings)/[0-9]{4}/[\w.%~-]+", url)
+        if not match or url in urls or not clean(title):
+            continue
+        kind = match[1][:-1]
+        try:
+            day = publication(stamp)
+        except ValueError:
+            continue
+        urls.add(url)
+        key = identity(kind, day, clean(title))
+        if key in lookup:
+            lookup[key]["link"] = url
+        elif day > latest[kind]:
+            entry = {"type": kind, "date": day, "title": clean(title), "link": url}
+            lookup[key] = entry
+            entries.append(entry)
+
+
+def collect_notices(checked):
+    entries, latest = [], {}
+    for kind, filename in FILES.items():
+        raw = fetch(EXPORTS + filename, accept="text/csv,*/*", limit=50_000_000)
+        notices = list(parse_notices(raw, kind))
+        if len(notices) < (9_000 if kind == "Recall" else 300):
+            raise Unavailable("incomplete exports")
+        latest[kind] = max(n["date"] for n in notices)
+        entries.extend(notices)
+    add_headlines(entries, latest, headlines())
+    entries.sort(key=lambda n: n["date"], reverse=True)
+    status = TARGET / "status.json"
+    if status.exists():
+        previous = json.loads(status.read_text())
+        if len(entries) < previous["notices"] * .99 or entries[0]["date"] < previous["latest"]:
+            raise Unavailable("incomplete refresh")
+    if entries[0]["date"] > checked.date().isoformat():
+        raise Unavailable("future notice")
+    data = {"latest": entries[0]["date"], "exports": latest, "notices": len(entries)}
+    TARGET.mkdir(parents=True, exist_ok=True)
+    archive = TARGET / "notices.json.gz"
+    payload = json.dumps({**data, "rows": entries}, ensure_ascii=False, separators=(",", ":")).encode()
+    pending = archive.with_suffix(".tmp")
+    pending.write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))
+    pending.replace(archive)
+    save("status", data, checked)
+    print(f"Prepared {len(entries):,} CPSC notices and warnings.")
+
+
+
 def main():
     checked = datetime.now(timezone.utc)
+    try:
+        collect_notices(checked)
+    except Exception as exc:
+        print(f"::warning::CPSC refresh failed ({type(exc).__name__}). Retaining previous notices.")
     key = os.getenv("SAFERPRODUCTS_APP_KEY", "").strip()
     if key:
         try:
-            save("reports", report_totals(key, checked.date()), checked)
+            existing = TARGET / "reports.json"
+            prior = json.loads(existing.read_text()) if existing.is_file() else None
+            if prior and prior["checked"][:10] == checked.date().isoformat() and os.getenv("GITHUB_EVENT_NAME") == "push":
+                print("Incident reports are already current for this UTC date.")
+                return
+            save("reports", report_totals(key, checked.date(), prior), checked)
         except Unavailable as exc:
             print(f"::warning::SaferProducts unavailable ({exc}). Retaining earlier totals if present.")
         except Exception as exc:

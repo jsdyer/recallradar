@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19221d">
+<meta name="description" content="Find U.S. consumer product recalls and safety warnings by product, model or brand. Explore separate SaferProducts incident counts by category and publication month.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://coolcode.ca/recallradar/tool-icon.svg https://coolcode.ca/assets/catalogue-marks.webp; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<title>U.S. Consumer Product Recalls and Incident Reports · Recall Radar · CoolCode</title>
+<link rel="canonical" href="https://coolcode.ca/recallradar/us/">
+<link rel="icon" type="image/svg+xml" href="../tool-icon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./products.css">
+<script type="module" src="./products.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="recallradar">
+<a class="skip" href="#main">Skip to search</a>
+<header><div class="wrap"><a href="../../">CoolCode.ca</a><a href="https://github.com/jsdyer/recallradar">Source code</a></div></header>
+<nav aria-label="Recall Radar markets" class="markets"><div class="wrap"><a href="../">Canada</a><a href="./" aria-current="page">U.S. products</a></div></nav>
+<section class="hero"><div class="wrap"><p class="tool-name">Recall Radar</p><h1>U.S. consumer products</h1>
+<p>Check a product against federal notices or explore what people have reported about a product category.</p></div></section>
+<main class="wrap" id="main">
+<nav class="views" aria-label="U.S. data"><a href="#notices" aria-current="page">Recalls &amp; warnings</a><a href="#reports">Incident reports</a></nav>
+<noscript>Enable JavaScript for local search, or go to <a href="https://www.cpsc.gov/Recalls">CPSC</a> and <a href="https://www.saferproducts.gov/PublicSearch">SaferProducts</a>.</noscript>
+<section id="notices" aria-labelledby="lookup" class="panel">
+<h2 id="lookup">Find a recall or safety warning</h2>
+<form class="filters" id="lookup-form">
+<label class="keywords">Product, brand, model, hazard or number<input id="term" type="search" autocomplete="off" maxlength="120" placeholder="e.g. stroller, IKEA, KH158 or 27-109"></label>
+<label>Notice type<select id="kind"><option value="">Both types</option><option value="Recall">Recalls</option><option value="Warning">Safety warnings</option></select></label>
+<label>Published in<select id="year"><option value="">All years</option></select></label>
+<button type="submit">Search</button>
+</form>
+<div class="row options"><button type="button" id="reset">Clear</button><span>Try</span><button data-term="portable charger">Portable charger</button><button data-term="stroller">Stroller</button></div>
+<p class="muted" id="edition"></p>
+<p>Check the <a href="https://www.cpsc.gov/Recalls">U.S. Consumer Product Safety Commission (CPSC)</a> for the latest notices, exact models and instructions. Missing results do not establish product safety.</p>
+<h3 tabindex="-1" id="notice-count" role="status">Loading notices…</h3>
+<div id="results"></div>
+<div class="row pages" id="pagination" hidden><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+</section>
+<section id="reports" aria-labelledby="group" class="panel" hidden>
+<h2 id="group">Which products appear in incident reports?</h2>
+<p>These are reports published by <a href="https://www.saferproducts.gov/PublicSearch">SaferProducts.gov</a>. A report does not mean a product has been recalled. CPSC does not guarantee that submissions are accurate or complete.</p>
+<form class="filters" id="report-form">
+<label class="keywords">Product category<input type="search" id="category" autocomplete="off" maxlength="120" placeholder="e.g. batteries, chairs or bicycles"></label>
+<label>Published in<select id="period"><option value="">All available years</option></select></label>
+<button type="submit">Find categories</button><button type="button" id="clear">Clear</button>
+</form>
+<p id="report-date" class="muted"></p>
+<h3 id="report-count" role="status">Loading categories…</h3>
+<div id="breakout" hidden>
+<p>Choose a category to see its history. Choose a year to see monthly counts.</p>
+<div class="breakout">
+<section aria-labelledby="period-title"><h3 id="period-title">By year</h3><div id="series"></div><button id="all-periods" hidden>All years</button></section>
+<section aria-labelledby="categories-title"><h3 id="categories-title">By category</h3><div id="groups"></div><button id="more" hidden>Show more categories</button></section>
+</div>
+</div>
+<p class="muted">Each report counts once by publication date, which can be later than the incident. The latest period is incomplete. Counts depend on how many products are in use and how often people report problems. They cannot measure risk.</p>
+</section>
+</main>
+</body></html>

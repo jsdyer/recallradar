@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Compare Canadian recall and safety notices over the same months in three years. Explore the Salmonella spike or check a vehicle or child car seat.",
+  "description": "Explore Canadian recalls by model, brand and date. Search U.S. product recalls and warnings or chart public incident reports by category.",
   "category": "disclosures",
   "tags": [
     "health",
@@ -19,7 +19,10 @@
     "toys",
     "electronics",
     "VIN",
-    "used vehicle"
+    "used vehicle",
+    "CPSC",
+    "SaferProducts",
+    "US product safety"
   ],
   "icon": "shield-alert",
   "url": "/recallradar/",
@@ -28,7 +31,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date.",
+    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month.",
     "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history",
     "probes": [
       {
@@ -55,6 +58,32 @@
             "notices"
           ],
           "unit": "reviewed notices"
+        }
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/status.json",
+        "path": [
+          "checked"
+        ],
+        "label": "U.S. notices checked",
+        "count_at": {
+          "path": [
+            "notices"
+          ],
+          "unit": "notices"
+        }
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/reports.json",
+        "path": [
+          "checked"
+        ],
+        "label": "U.S. incident reports checked",
+        "count_at": {
+          "path": [
+            "reports"
+          ],
+          "unit": "reports"
         }
       }
     ]
