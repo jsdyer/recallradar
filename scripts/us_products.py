@@ -5,8 +5,7 @@ from datetime import date, datetime, timezone
 import json
 import os
 from pathlib import Path
-from urllib.parse import urlencode, urljoin, urlsplit
-import re
+from urllib.parse import urlencode
 import xml.etree.ElementTree as ET
 from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -48,24 +47,28 @@ TARGET = Path(__file__).resolve().parents[1] / "web" / "us" / "data"
 
 def pages(key, collection, fields, query, max_pages=200):
     base = REPORTS + collection
-    url = base + "?" + urlencode({"$select": ",".join(fields), **query}, safe="$,")
-    seen = set()
-    while url:
-        if url in seen or len(seen) >= max_pages or url.split("?", 1)[0] != base:
-            raise Unavailable("unexpected pagination")
-        seen.add(url)
+    offset = 0
+    size = 1000
+    for _ in range(max_pages):
+        params = {"$select": ",".join(fields), **query, "$top": size, "$skip": offset}
+        url = base + "?" + urlencode(params, safe="$,")
         root = ET.fromstring(fetch(url, key, accept="application/atom+xml"))
         if root.tag != "{http://www.w3.org/2005/Atom}feed":
             raise Unavailable("unexpected feed")
-        for record in root.findall("{*}entry"):
+        entries = root.findall("{*}entry")
+        for record in entries:
             props = record.find(".//{*}properties")
             if props is None:
                 raise Unavailable("missing fields")
             yield {field: props.findtext("{*}" + field, "") or "" for field in fields}
-        links = [link.attrib["href"] for link in root.findall("{*}link") if link.get("rel") == "next"]
-        if len(links) > 1:
-            raise Unavailable("multiple continuations")
-        url = urljoin(base, links[0]) if links else None
+        # Only use a continuation to detect additional pages. Never send a key to its address.
+        more = any(link.get("rel") == "next" for link in root.findall("{*}link"))
+        if len(entries) < size and not more:
+            return
+        if not entries:
+            raise Unavailable("empty continuation")
+        offset += len(entries)
+    raise Unavailable("unexpected pagination")
 
 
 def report_totals(key, today):
