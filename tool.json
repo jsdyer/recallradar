@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Explore Canadian recalls by model, brand and date. Search U.S. product recalls and warnings or chart public incident reports by category.",
+  "description": "Explore Canadian recalls by model, brand and date. Compare product notices with U.S. incident reports or chart complaints before a vehicle recall.",
   "category": "disclosures",
   "tags": [
     "health",
@@ -22,7 +22,11 @@
     "used vehicle",
     "CPSC",
     "SaferProducts",
-    "US product safety"
+    "US product safety",
+    "NHTSA",
+    "vehicle complaints",
+    "product incidents",
+    "recall timelines"
   ],
   "icon": "shield-alert",
   "url": "/recallradar/",
@@ -31,7 +35,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month.",
+    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011.",
     "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history",
     "probes": [
       {
@@ -85,6 +89,19 @@
           ],
           "unit": "reports"
         }
+      },
+      {
+        "url": "https://coolcode.ca/recallradar/us/data/nhtsa/index.json",
+        "path": [
+          "checked"
+        ],
+        "label": "U.S. vehicle complaints checked",
+        "count_at": {
+          "path": [
+            "reports"
+          ],
+          "unit": "reports by model year"
+        }
       }
     ]
   },
@@ -93,7 +110,9 @@
     "title": "Canadian consumer product recall topics",
     "additional_paths": [
       "vehicle-history/",
-      "car-seats/"
+      "car-seats/",
+      "us/",
+      "timelines/"
     ]
   }
 }

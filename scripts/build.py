@@ -167,6 +167,9 @@ def main():
         us_archive = stage / 'us' / 'data' / 'notices.json.gz'
         if us_archive.is_file():
             us_archive.with_suffix('').write_bytes(gzip.decompress(us_archive.read_bytes()))
+        for shard in (stage / 'us/data/nhtsa').glob('*.json.gz'):
+            shard.with_suffix('').write_bytes(gzip.decompress(shard.read_bytes()))
+            shard.unlink()
         publish_history(ROOT,stage,snapshot,sources.retain)
         page = (stage / 'index.html').read_text(encoding='utf-8')
         page = page.replace("<!-- product-categories -->", publish_topics(stage, snapshot))

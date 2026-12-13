@@ -90,7 +90,7 @@ def previous_month(day):
 
 
 def report_totals(key, today, prior=None):
-    """Refresh recent months and one older month per check. Keep earlier totals explicitly dated."""
+    """Refresh recent months and up to six older months per check. Keep earlier totals explicitly dated."""
     earliest = date(today.year - 4, 1, 1)
     first = previous_month(today)
     counts, ids = Counter(), set()
@@ -130,12 +130,15 @@ def report_totals(key, today, prior=None):
     if prior:
         start = max(earliest, min(first, date.fromisoformat(prior["from"])))
         if start > earliest:
-            collect(previous_month(start), start)
-            start = previous_month(start)
+            back = start
+            for _ in range(6):
+                back = max(earliest, previous_month(back))
+            collect(back, start)
+            start = back
     if not any(label != "Unclassified" for label, _ in counts):
         raise Unavailable("unrecognized categories")
     print(f"Aggregated {len(ids):,} distinct public reports in refreshed months.")
-    return {"from": start.isoformat(), "refreshedFrom": first.isoformat(), "reports": sum(counts.values()),
+    return {"batch": 6, "from": start.isoformat(), "refreshedFrom": first.isoformat(), "reports": sum(counts.values()),
             "counts": [[label, period, count] for (label, period), count in sorted(counts.items())]}
 
 
@@ -254,6 +257,13 @@ def collect_notices(checked):
 
 
 def main():
+    try:
+        import vehicle_complaints
+        vehicle_complaints.refresh()
+    except Exception as exc:
+        if not (TARGET / "nhtsa/index.json").is_file():
+            raise RuntimeError("First NHTSA import failed") from exc
+        print(f"::warning::NHTSA refresh unavailable ({type(exc).__name__}). Keeping previous vehicle counts.")
     checked = datetime.now(timezone.utc)
     try:
         collect_notices(checked)
@@ -264,7 +274,7 @@ def main():
         try:
             existing = TARGET / "reports.json"
             prior = json.loads(existing.read_text()) if existing.is_file() else None
-            if prior and prior["checked"][:10] == checked.date().isoformat() and os.getenv("GITHUB_EVENT_NAME") == "push":
+            if prior and prior.get("batch") == 6 and prior["checked"][:10] == checked.date().isoformat() and os.getenv("GITHUB_EVENT_NAME") == "push":
                 print("Incident reports are already current for this UTC date.")
                 return
             save("reports", report_totals(key, checked.date(), prior), checked)

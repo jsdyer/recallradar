@@ -70,6 +70,8 @@ def publish_topics(stage, snapshot):
     directory = stage / "records"
     directory.mkdir()
     paths = ["records/"]
+    if (stage / "timelines/index.html").is_file():
+        paths.extend(["timelines/", "us/"])
     entries = []
     date = (snapshot.get("retrievedAt") or snapshot["built"])[:10]
     date_note = ("Snapshot retrieved " if snapshot.get("retrievedAt") else "Snapshot built ") + date + "."

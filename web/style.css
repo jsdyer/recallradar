@@ -153,3 +153,4 @@ h1 { overflow-wrap: anywhere; }
 .markets a { display:block; padding:.6rem 0; font-weight:650; color:#f3f2e2; text-decoration:none; border-bottom:3px solid transparent; }
 .markets a[aria-current], .markets a:hover { color:var(--accent); border-bottom-color:currentColor; }
 .markets a:focus-visible { outline-color:var(--accent); }
+.markets .wrap { flex-wrap:wrap; row-gap:0; }

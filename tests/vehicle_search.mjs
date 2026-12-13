@@ -128,3 +128,19 @@ test('trend counts deduplicate labels, retain unlabelled denominators and exclud
   assert.equal(pattern([18,20,37]),'More notices in both comparisons');
   assert.equal(compare(rows.slice(0,1),{years:[2023,2024,2025],endMonth:2},'issue').results[0].shares[2],null);
 });
+
+import {period,iso,months,countAround,keyword,canadianMatches} from '../web/timelines/timeline.mjs';
+test('the recall month is isolated on both sides of New Year',()=>{
+  const ref=period('2021-01-27');
+  const rows=[[202012,1,3],[202101,2,1],[202102,3,0]];
+  assert.deepEqual(months(ref-1,ref+1).map(iso),['2020-12','2021-01','2021-02']);
+  assert.deepEqual(countAround(rows,1,ref),[1,2,3]);
+  assert.deepEqual(countAround(rows,2,ref),[3,1,0]);
+});
+test('name matching ignores punctuation, checks years and keeps trims separate',()=>{
+  const campaigns=[{variants:[['F150',2018],['F-150 LIGHTNING',2022]]}];
+  assert.equal(canadianMatches(campaigns,'F-150','2018').length,1);
+  assert.equal(canadianMatches(campaigns,'F-150','2022').length,0);
+  assert.ok(keyword('Battery')('Lithium Batteries'));
+  assert.ok(!keyword('bicycle child')('Bicycles'));
+});

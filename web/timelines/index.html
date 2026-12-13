@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19221d">
+<meta name="description" content="Explore Canadian product notices beside U.S. incident counts or chart complaints before a Canadian or U.S. vehicle recall." >
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://coolcode.ca/recallradar/tool-icon.svg https://coolcode.ca/assets/catalogue-marks.webp; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'">
+<title>Product incidents and vehicle complaints · Recall Radar · CoolCode</title>
+<link rel="canonical" href="https://coolcode.ca/recallradar/timelines/">
+<link rel="icon" type="image/svg+xml" href="../tool-icon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../us/products.css">
+<link rel="stylesheet" href="./timeline.css">
+<script type="module" src="./explore.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="recallradar">
+<a class="skip" href="#main">Skip to search</a>
+<header><div class="wrap"><a href="../../">CoolCode.ca</a><a href="https://github.com/jsdyer/recallradar">Source code</a></div></header>
+<nav aria-label="Recall Radar markets" class="markets"><div class="wrap"><a href="../">Canada</a><a href="../us/">U.S. products</a><a id="productTab" href="./#products">Product timelines</a><a id="vehicleTab" href="./#vehicles">Before a vehicle recall</a></div></nav>
+<section class="hero"><div class="wrap"><p class="tool-name">Recall Radar</p>
+<h1 id="title">Safety timelines</h1><p id="intro">Explore product incidents and vehicle complaints alongside recalls.</p></div></section>
+<main class="wrap" id="main">
+<noscript>Turn on JavaScript to draw the charts. You can also visit <a href="https://recalls-rappels.canada.ca/en">Canadian recalls and safety alerts</a>.</noscript>
+<p id="state" role="status"></p>
+<section id="product" hidden>
+<div class="panel">
+<form id="search" class="filters">
+<label class="keywords">Product words<input type="search" id="q" maxlength="75" placeholder="Try bicycle or stroller"></label>
+<button class="primary">Explore</button>
+<label>Period<select id="range"></select></label>
+</form>
+<div class="row"><span>Try</span><button data-term="battery">Batteries</button><button data-term="bicycle">Bicycles</button><button data-term="stroller">Strollers</button><button data-term="refrigerator">Refrigerators</button><button data-term="">All products</button></div>
+<p class="muted">Search matches product and title words in notices, and category names in U.S. reports. The same word can describe different products. Counts cannot measure risk.</p>
+<div id="pstats" class="figures" role="status"></div>
+<p id="pscope"></p>
+</div>
+<div class="panel">
+<h2>When did they appear?</h2>
+<p>Choose a row to see the notices and report categories below. Each column uses its own scale. A dash marks months outside the local archive.</p>
+<div id="pchart"></div>
+<div id="matches"></div>
+<p id="freshness" class="muted"></p>
+<details><summary>What each series measures</summary>
+<p>Canada counts records in the Consumer product safety section of <a href="https://recalls-rappels.canada.ca/en">Health Canada</a>, including archived notices, by last update. This can be much later than the recall. U.S. notices include recalls and warnings by publication date from the <a href="https://www.cpsc.gov/Recalls">CPSC</a>.</p>
+<p>Reports count separate public <a href="https://www.saferproducts.gov/PublicSearch">SaferProducts.gov</a> submissions in the month they were published. The incident may have happened earlier. CPSC does not guarantee accuracy or completeness. A report does not establish a defect or connect a product to a particular recall. Exposure and reporting patterns differ.</p>
+<a href="../us/#reports">Browse incident categories</a> · <a href="../records/">Browse Canadian product topics</a></details>
+</div></section>
+<section id="vehicle" hidden>
+<div class="panel">
+<div class="row"><span>Try</span><button data-car="HONDA|CIVIC|2016">2016 Civic</button><button data-car="TOYOTA|RAV4|2019">2019 RAV4</button><button data-car="FORD|F-150|2018">2018 F-150</button></div>
+<div class="filters">
+<label>Make<select id="make"></select></label><label>Model<select id="model"></select></label><label>Model year<select id="year"></select></label>
+</div>
+<div id="selection" hidden>
+<div class="filters"><label>Recall to compare<select id="recall"></select></label></div>
+<p id="campaign"></p>
+<div class="filters">
+<label>Complaint component<select id="part"></select></label>
+<label>Count by<select id="basis"><option value="1">NHTSA receipt month</option><option value="2">Reported incident month</option></select></label>
+</div>
+<div id="vstats" class="figures" role="status"></div><p id="vscope"></p>
+<p class="muted">A shared model name does not establish matching parts, a verified problem or a link to this recall. U.S. complaints can cover entirely different issues. Check your vehicle with the manufacturer.</p>
+</div></div>
+<div class="panel" id="timeline" hidden>
+<h2>Monthly U.S. complaints</h2>
+<div class="filters"><label>Chart window<select id="window"><option value="12">12 months each side</option><option value="24">24 months each side</option><option value="0">All available months</option></select></label></div>
+<div id="vchart"></div>
+<p class="muted" id="vedition"></p>
+<details><summary>How dates and models are matched</summary>
+<p>Model years from 2011 onward come from <a href="https://www.nhtsa.gov/nhtsa-datasets-and-apis">NHTSA’s complaints and recall files</a>. Transport Canada matches use the same make, year and model, ignoring model punctuation and spacing. Names and trims can differ across borders. A missing match does not establish safety.</p>
+<p>Canada uses the <a href="https://open.canada.ca/data/en/dataset/1ec92326-47ef-4110-b7ca-959fab03f96d">Transport Canada</a> recall date. The U.S. marker is when NHTSA received the manufacturer’s recall report. It can differ from the date owners were notified. Complaints in the marker month are separate because the chart cannot determine their order.</p>
+<p>One complaint can mention several components. It counts once per vehicle selection and once within each listed component. Incident dates are reported by the submitter. Missing dates, dates before 2010 and incidents after complaint receipt are excluded from the incident view. Late reports can change earlier totals. No ownership or distance denominator is available.</p></details>
+</div></section>
+<a id="share" hidden>Link to this comparison</a>
+</main></body></html>
