@@ -24,3 +24,5 @@ summary {cursor:pointer;font-weight:650}
   #vchart .chartrow {grid-template-columns:4.5em minmax(0,1fr) 4.4em}
   .chartrow.marked,.chartrow[aria-pressed="true"]{box-shadow:none}
 }
+
+#campaign {overflow-wrap:anywhere}

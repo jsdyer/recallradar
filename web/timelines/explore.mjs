@@ -61,8 +61,8 @@ function list(heading,values,render){
   more.onclick=append;append();
 }
 async function products(){
-  const [health,cpsc,reports]=await Promise.all([load('../notices.json'),load('../us/data/notices.json'),load('../us/data/reports.json')]);
-  const ca=health.rows.filter(r=>r.org==='Consumer product safety' && r.updated);
+  const [health,cpsc,reports]=await Promise.all([load('./canada.json'),load('../us/data/notices.json'),load('../us/data/reports.json')]);
+  const ca=health.rows;
   const us=cpsc.rows;
   const end=period(reports.checked),start=period(reports.from);
   const first=[Math.min(...ca.map(r=>period(r.updated))),Math.min(...us.map(r=>period(r.date))),start];
@@ -163,6 +163,7 @@ async function cars(){
     const n=anchors.filter(row=>row[0]==='Canada').length;
     $('campaign').replaceChildren('Matched '+n+' Canadian and '+(anchors.length-n)+' U.S. campaigns. ',
       link('Canadian vehicle history','../vehicle-history/?'+new URLSearchParams({make,model,year})));
+    if(anchor) $('campaign').prepend(tag('strong',anchor[0]+' '+anchor[1]+' · '+anchor[3]+'. '));
     if(anchor && anchor[0]==='U.S.') $('campaign').append(' · ',link('NHTSA campaign '+recall,'https://www.nhtsa.gov/recalls?nhtsaId='+recall));
     $('vstats').hidden=!anchor;
     if(anchor) stats('vstats',['Before '+iso(when),'Same month','Later months'],countAround(rows,+basis,when));

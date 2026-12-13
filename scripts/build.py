@@ -176,6 +176,14 @@ def main():
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)
         build_vehicle_history(stage)
         build_seats(stage)
+        timeline_data = {
+            'built': snapshot['built'],
+            'rows': [{key: row.get(key, '') for key in ('title', 'product', 'updated', 'url')}
+                     for row in snapshot['rows']
+                     if row.get('org') == 'Consumer product safety' and row.get('updated')],
+        }
+        (stage / 'timelines/canada.json').write_text(
+            json.dumps(timeline_data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).encode()
         (stage / 'notices.json').write_bytes(payload)
         (stage / 'notices.json.gz').write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))

@@ -6,6 +6,7 @@ import re
 import shutil
 import sqlite3
 import tempfile
+import time
 import zipfile
 from datetime import date, datetime, timezone
 from pathlib import Path
@@ -157,8 +158,12 @@ def refresh():
         paths = []
         for url in FILES:
             p = Path(w) / url.split('/')[-1]
+            started = time.monotonic()
+            print('Downloading NHTSA '+p.name,flush=True)
             with urlopen(Request(url,headers={'User-Agent':'CoolCode Recall Radar (+https://coolcode.ca/recallradar/)'}),timeout=120) as source, p.open('wb') as output:
                 while block := source.read(1024*1024):
+                    if time.monotonic()-started > 420:
+                        raise TimeoutError('Slow NHTSA archive transfer')
                     if output.tell() > 650_000_000:
                         raise ValueError('Unexpected download size')
                     output.write(block)
