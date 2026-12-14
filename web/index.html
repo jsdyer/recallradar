@@ -30,7 +30,12 @@
 <button type="submit">Search</button>
 </form>
 <div class="row options"><label><input id="archive" type="checkbox"> Include archived notices</label><button id="save" type="button" disabled>Save search term</button><button id="reset" type="button">Reset</button></div>
-<div id="watchlist" hidden><h3>Saved search terms</h3><p class="muted">Stored on this device and checked when you open Recall Radar.</p><ul id="saved"></ul></div>
+<div id="watchlist" hidden><h3>Saved search terms</h3><p class="muted">Stored on this device and checked when you open Recall Radar.</p><ul id="saved"></ul>
+<h3>Since your last check</h3>
+<p id="watch-status" role="status">Waiting for the notice snapshot…</p>
+<p class="muted">Any saved term counts. Each notice counts once. Adding or removing a term starts a new comparison. Missing matches can reflect archiving or a rolling vehicle feed. Always verify products and lot codes in the official notice.</p>
+<div id="watch-summary"></div></div>
+<p>No background alerts. <strong><a href="https://recalls-rappels.canada.ca/en/subscribe">Subscribe to official recall emails</a></strong> · <a href="./changes/?show=changes">Review recorded changes by notice</a></p>
 <p><a href="#results-title">Skip charts and read matching notices ↓</a></p><p id="search-selection" hidden></p><p id="status" role="status">Loading the published notice snapshot…</p>
 </section>
 <details class="panel chart-panel" id="charts" open>

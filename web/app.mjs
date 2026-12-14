@@ -1,3 +1,4 @@
+import {checkWatch} from './changes/watch.mjs';
 import {initTrends} from './trends.mjs';
 import {fields} from './chart-model.mjs';
 import {initCharts,chartRows,resetCharts} from './charts.mjs';
@@ -9,7 +10,7 @@ const labels = { TC: 'Transport Canada', CFIA: 'Canadian Food Inspection Agency'
 const transportLink = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
 const format = new Intl.NumberFormat('en-CA');
 const normalized = (text) => text.toLowerCase().normalize('NFKD').replace(/\p{M}|['’]/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
-let items, updateTrends;
+let items, updateTrends, checkedAt;
 let page = 0;
 let saved = [];
 
@@ -133,6 +134,7 @@ function storeTerms() {
   try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
   catch { storageUnavailable = true; }
   displayTerms();
+  if (items) checkWatch(saved,items,checkedAt,normalized);
   render();
   if (storageUnavailable) $('status').textContent = 'Saved search terms are available for this tab. This browser could not store them.';
 }
@@ -226,6 +228,8 @@ try {
   const dataDate = snapshot.retrievedAt ? `Data retrieved ${snapshot.retrievedAt.slice(0, 10)} UTC.` : `Snapshot built ${snapshot.built}.`;
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
   render();
+  checkedAt=snapshot.retrievedAt;
+  if (saved.length) checkWatch(saved,items,checkedAt,normalized);
   if (location.hash==='#trends') {
     const exact = presets.get('trend') === $('trend-label').value && !$('trend-body').hidden;
     $(exact ? 'trend-detail' : 'trends').scrollIntoView();

@@ -1,80 +1,45 @@
-const get = (id) => document.getElementById(id),
-  el = (tag, s) => {
-    const e = document.createElement(tag);
-    e.textContent = s;
-    return e;
-  };
-const mode = get("mode"),
-  term = get("term"),
-  q = new URLSearchParams(location.search);
-if (["product", "changes"].includes(q.get("show"))) mode.value = q.get("show");
-term.value = q.get("q") || "";
-let limit = 30;
+import {groupEdits} from './history.mjs';
+import {el, official, historyView} from './view.mjs';
+
+const get = id=>document.getElementById(id);
+const mode = get('mode'), term = get('term'), q = new URLSearchParams(location.search);
+if (['product','changes'].includes(q.get('show'))) mode.value=q.get('show');
+term.value=q.get('q') || '';
+let limit=30;
 try {
-  const res = await fetch("./records.json");
+  const res=await fetch('./records.json');
   if (!res.ok) throw Error();
-  const data = await res.json();
+  const data=await res.json();
+  const groups=groupEdits(data.changes);
   function draw() {
-    const mentions = mode.value === "mentions",
-      rows = (mentions ? data.mentions : data.changes).filter(
-        (r) =>
-          (mode.value !== "product" || r.fields.product) &&
-          JSON.stringify([r.id, r.title, r.fields])
-            .toLowerCase()
-            .includes(term.value.trim().toLowerCase()),
-      );
-    get("status").textContent =
-      rows.length +
-      " matches. " +
-      (data.first
-        ? "Comparison coverage from " +
-          data.first.slice(0, 10) +
-          " through " +
-          data.last.slice(0, 10) +
-          ". Earlier titles can still appear."
-        : "No dated comparisons in this copy.");
-    get("results").replaceChildren();
-    for (const r of rows.slice(0, limit)) {
-      const a = el("article", ""),
-        link = el("a", r.title);
-      link.href = r.url;
-      a.append(
-        link,
-        el(
-          "p",
-          "Notice " +
-            r.id +
-            " · " +
-            (mentions
-              ? "Updated " + r.updated + (r.archived ? " · Archived" : "")
-              : "Compared " + r.before + " to " + r.after),
-        ),
-      );
-      for (const [field, pair] of Object.entries(r.fields || {}))
-        a.append(
-          el("strong", field),
-          el("del", String(pair[0]) || "(blank)"),
-          el("ins", String(pair[1]) || "(blank)"),
-        );
-      get("results").append(a);
+    const mentions=mode.value==='mentions';
+    const search=term.value.trim().toLowerCase();
+    // Filter the group, never an individual revision, to keep intermediate versions.
+    const rows=(mentions ? data.mentions : groups).filter(row=>
+      (mode.value!=='product' || row.fields.has('product')) &&
+      [row.id,row.title,...(row.edits || []).flatMap(edit=>[edit.title,JSON.stringify(edit.fields)])]
+        .some(value=>value.toLowerCase().includes(search)));
+    const edits=mentions ? '' : ' · '+rows.reduce((n,row)=>n+row.edits.length,0)+' recorded edits';
+    get('status').textContent=rows.length+' distinct notices'+edits+'. '+
+      (data.first ? 'Comparison coverage from '+data.first.slice(0,10)+' through '+data.last.slice(0,10)+
+        '. Earlier titles can still appear.' : 'No dated comparisons in this copy.');
+    get('results').replaceChildren();
+    for (const row of rows.slice(0,limit)) {
+      const article=el('article','');
+      article.append(official(row),el('p','Notice '+row.id+
+        (mentions ? ' · Updated '+row.updated+(row.archived?' · Archived':'') : '')));
+      if (!mentions) article.append(historyView(row));
+      get('results').append(article);
     }
-    get("more").hidden = rows.length <= limit;
+    get('more').hidden=rows.length<=limit;
   }
-  term.oninput = mode.onchange = () => {
-    limit = 30;
-    history.replaceState(
-      null,
-      "",
-      "?" + new URLSearchParams({ show: mode.value, q: term.value }),
-    );
+  term.oninput=mode.onchange=()=>{
+    limit=30;
+    history.replaceState(null,'','?'+new URLSearchParams({show:mode.value,q:term.value}));
     draw();
   };
-  get("more").onclick = () => {
-    limit += 30;
-    draw();
-  };
+  get('more').onclick=()=>{limit+=30;draw();};
   draw();
 } catch {
-  get("status").textContent =
-    "Could not load the comparison file. Check the official portal below.";
+  get('status').textContent='Could not load the comparison file. Check the official portal below.';
 }

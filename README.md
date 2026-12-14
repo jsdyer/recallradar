@@ -4,9 +4,17 @@
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
 Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
 For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices.
-Open Expanded recalls to search older titles or compare product wording between daily checks. Confirm affected lots in the official notice.
+Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice.
 Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall.
 <!-- /coolcode:guide -->
+
+## Saved searches and recorded edits
+
+[Recorded edits](https://coolcode.ca/recallradar/changes/?show=changes) counts distinct Health Canada IDs and individual edits. Filtering includes intervening wording. First and latest values refer to the first and last recorded edit of each field. Added wording lists tokens new to the title or product field, including codes if present. It cannot establish affected batches. The export lacks a complete lot list. Review the official record and [subscribe to federal email alerts](https://recalls-rappels.canada.ca/en/subscribe).
+
+Save a search on the home page to start a local comparison. The union of non-archived matches across all saved terms counts each ID once. Existing IDs that start matching are distinguished from new IDs. Records can stop matching after an edit, archival or departure from the rolling vehicle feed. A missing match does not establish withdrawal. The archive compares portal titles, products, issues, categories and archive flags only. Edits between captures or changes to supplementary vehicle details may go unseen.
+
+The page reads the public history only for a saved watch. A successful visit stores the dated baseline of IDs, matching IDs and available matching official links under `coolcode:recallradar:watch-check:v1`. Editing saved terms restarts comparison. Removing the final term clears the baseline. No background checks run. An unchanged snapshot yields zero new changes. Older or inconsistent snapshots do not advance the baseline. Missing browser storage limits comparisons. No collector or schedule change is needed. After building, run `node --test tests/vehicle_search.mjs` and `CHROMIUM_PATH=/path/to/chromium python3 tests/watch_browser.py` with Python Playwright. This replays the retained edit archive with a synthetic common search label.
 
 ## U.S. product search
 

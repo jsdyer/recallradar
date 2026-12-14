@@ -154,3 +154,11 @@ h1 { overflow-wrap: anywhere; }
 .markets a[aria-current], .markets a:hover { color:var(--accent); border-bottom-color:currentColor; }
 .markets a:focus-visible { outline-color:var(--accent); }
 .markets .wrap { flex-wrap:wrap; row-gap:0; }
+
+#watchlist, .wording { overflow-wrap:anywhere }
+#watch-summary details, .wording { padding:.75rem 0; border-top:1px solid var(--line) }
+#watch-summary article { margin:1rem 0; padding:.8rem; background:var(--page) }
+#watch-summary summary, .wording strong { font-weight:700 }
+.wording p { margin:.4rem 0; padding:.5rem; border-left:.25rem solid var(--line) }
+.wording p+p { border-left-color:var(--green) }
+.wording small { font-weight:650; color:var(--green) }

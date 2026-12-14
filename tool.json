@@ -26,7 +26,9 @@
     "NHTSA",
     "vehicle complaints",
     "product incidents",
-    "recall timelines"
+    "recall timelines",
+    "saved search",
+    "revised notices"
   ],
   "icon": "shield-alert",
   "url": "/recallradar/",

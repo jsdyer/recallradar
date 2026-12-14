@@ -144,3 +144,27 @@ test('name matching ignores punctuation, checks years and keeps trims separate',
   assert.ok(keyword('Battery')('Lithium Batteries'));
   assert.ok(!keyword('bicycle child')('Bicycles'));
 });
+
+import {groupEdits, digest, additions} from '../web/changes/history.mjs';
+const revisions = [
+  {id:'4', before:'2', after:'3',fields:{product:['Jam, lot AB-02','Jam']}},
+  {id:'4', before:'1', after:'2',fields:{product:['Jam','Jam, lot AB-02']}}
+];
+test('groups a revision and reversal as one notice without discarding added wording',()=>{
+  const [group]=groupEdits(revisions);
+  assert.equal(group.edits.length,2);
+  assert.deepEqual(group.fields.get('product'),['Jam','Jam']);
+  assert.deepEqual(additions(...group.edits[0].fields.product),['lot','AB-02']);
+  assert.equal(groupEdits(revisions,'2')[0].edits.length,1);
+});
+test('return digest distinguishes changes, new IDs, newly matching and departed matches',()=>{
+  const before={at:'1',ids:['4','5','6','7'],matches:['4','5','6']};
+  const after={at:'3',ids:['4','6','7','8'],matches:['4','7','8']};
+  const result=digest(before,after,revisions,[{id:'6',archived:true}]);
+  assert.deepEqual(result.revised.map(r=>r.id),['4','7']);
+  assert.equal(result.revised[0].group.edits.length,2);
+  assert.deepEqual(result.new.map(r=>r.id),['8']);
+  assert.deepEqual(result.lost.map(r=>r.reason),['Absent from this snapshot','Now archived']);
+  for (const start of [null,after]) assert.deepEqual(digest(start,after,revisions,[]),{new:[],revised:[],lost:[]});
+  assert.throws(()=>digest(after,before,revisions,[]));
+});
