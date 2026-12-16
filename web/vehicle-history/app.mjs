@@ -144,7 +144,11 @@ if (make && model && year && status && results && more) {
     if (!response.ok) throw new Error('Unavailable');
     index = await response.json();
     const parameters = new URLSearchParams(location.search);
-    if (parameters.has('make')) make.value = parameters.get('make');
+    // A make-only link must not silently apply the demo Ford F-150 filter.
+    if (parameters.has('make')) {
+      make.value = parameters.get('make');
+      model.value = '';
+    }
     if (parameters.has('model')) model.value = parameters.get('model');
     if (parameters.has('year')) year.value = parameters.get('year');
     for (const entry of index.makes) { const option = document.createElement('option'); option.value = entry.make; $('makes').append(option); }

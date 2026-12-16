@@ -6,6 +6,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import tempfile
@@ -27,6 +28,18 @@ def due(previous, today):
     return today.day >= 5 and previous[:7] < today.isoformat()[:7]
 
 
+# Transport Canada's older tire campaigns use a literal T as the last
+# character. Keep the full source identifier, including any leading zeroes.
+CAMPAIGN_PATTERN = r'[0-9]{6}[0-9T]'
+
+
+def campaign_id(value):
+    number = (value or '').strip()
+    if not re.fullmatch(CAMPAIGN_PATTERN, number):
+        raise ValueError('Unrecognized Transport Canada recall number. Review the file before replacing the archive.')
+    return number
+
+
 def import_file(path):
     groups = defaultdict(dict)
     with Path(path).open(encoding='utf-8-sig', newline='') as handle:
@@ -36,9 +49,9 @@ def import_file(path):
             raise ValueError('The full recall file is missing required columns')
         for row in reader:
             make = row['MAKE_NAME_NM'].strip()
-            number = row['RECALL_NUMBER_NUM'].strip()
-            if not make or not number.isascii() or not number.isdigit():
-                continue
+            number = campaign_id(row['RECALL_NUMBER_NUM'])
+            if not make:
+                raise ValueError('Missing make in the Transport Canada archive')
             campaign = groups[make].setdefault(number, {'number': number, 'date': row['RECALL_DATE_DTE'].strip(), 'system': row['SYSTEM_TYPE_ETXT'].strip(), 'description': row['COMMENT_ETXT'].strip(), 'variants': set()})
             model = row['MODEL_NAME_NM'].strip()
             year = row['YEAR'].strip().removesuffix('.0')

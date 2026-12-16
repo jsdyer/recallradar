@@ -76,6 +76,11 @@ def main():
             page.click('#seat-lookup button')
             assert page.locator('#matches article').count()==3
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+            page.goto(url+'/vehicle-history/?make=MOTOMASTER&year=1978')
+            page.get_by_role('heading', name='Transport Canada 197801T', exact=False).wait_for()
+            assert page.locator('#model').input_value()==''
+            assert 'SAFETY-99 E78-14' in page.locator('#results').inner_text()
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
             context.close()
         browser.close()
     server.shutdown()

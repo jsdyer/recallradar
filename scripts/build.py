@@ -15,6 +15,7 @@ import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
+from refresh_vehicle_history import CAMPAIGN_PATTERN, campaign_id
 from notice_history import publish as publish_history
 from seat_pages import build_seats
 from product_topics import publish_topics
@@ -96,9 +97,7 @@ def transport_details(data):
         raise ValueError('Missing fields in Transport Canada CSV.')
     recalls = defaultdict(lambda: {'vehicles': set(), 'types': set(), 'categories': set(), 'date': '', 'updated': ''})
     for row in reader:
-        number = clean(row[TRANSPORT_FIELDS[0]])
-        if not re.fullmatch(r'[0-9]{7}', number):
-            continue
+        number = campaign_id(row[TRANSPORT_FIELDS[0]])
         entry = recalls[number]
         make, model, year = (clean(row[key]) for key in TRANSPORT_FIELDS[1:4])
         if make or model or year:
@@ -128,7 +127,7 @@ def merged_snapshot(health, transport):
             continue
         item = {'id': identity, 'title': title, 'url': url, 'org': org, 'product': product, 'issue': issue,
                 'category': category, 'updated': iso(updated), 'archived': archived == '1'}
-        if org == 'TC' and (match := re.fullmatch(r'Transport Canada Recall - (\d{7}) - .+', title)):
+        if org == 'TC' and (match := re.fullmatch(rf'Transport Canada Recall - ({CAMPAIGN_PATTERN}) - .+', title)):
             number = match.group(1)
             item['number'] = number
             if number in transport:
