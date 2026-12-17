@@ -226,6 +226,23 @@ def add_headlines(entries, latest, extra):
             entries.append(entry)
 
 
+def notice_sources(entries, latest):
+    """Account for each row by origin. An export row may also have a headline link."""
+    result = {}
+    for kind in ("Recall", "Warning"):
+        rows = [r for r in entries if r["type"] == kind]
+        exported = [r["date"] for r in rows if "number" in r]
+        newer = [r for r in rows if "number" not in r]
+        if (not exported or max(exported) != latest[kind]
+                or any(r["date"] <= latest[kind] or not r.get("link") for r in newer)):
+            raise Unavailable("notice sources disagree")
+        result[kind] = {"exported": len(exported), "added": len(newer),
+                        "latestAdded": max((r["date"] for r in newer), default=None)}
+    if sum(v["exported"] + v["added"] for v in result.values()) != len(entries):
+        raise Unavailable("unexpected notice type")
+    return result
+
+
 def collect_notices(checked):
     entries, latest = [], {}
     for kind, filename in FILES.items():
@@ -246,12 +263,13 @@ def collect_notices(checked):
         raise Unavailable("future notice")
     data = {"latest": entries[0]["date"], "exports": latest, "notices": len(entries)}
     TARGET.mkdir(parents=True, exist_ok=True)
+    sources = notice_sources(entries, latest)
     archive = TARGET / "notices.json.gz"
     payload = json.dumps({**data, "rows": entries}, ensure_ascii=False, separators=(",", ":")).encode()
     pending = archive.with_suffix(".tmp")
     pending.write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))
     pending.replace(archive)
-    save("status", data, checked)
+    save("status", {**data, "sources": sources}, checked)
     print(f"Prepared {len(entries):,} CPSC notices and warnings.")
 
 

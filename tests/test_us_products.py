@@ -10,6 +10,19 @@ from scripts import us_products as products
 
 
 class Products(unittest.TestCase):
+    def test_lagging_exports_and_new_official_headlines(self):
+        day = "2026-12-10"
+        latest = dict(Recall=day, Warning=day)
+        rows = [dict(type=k, date=day, number="123", link="also in headlines") for k in latest]
+        rows.append(dict(type="Recall", date="2026-12-17", link="new recall"))
+        self.assertEqual(products.notice_sources(rows, latest), {
+            "Recall": dict(exported=1, added=1, latestAdded="2026-12-17"),
+            "Warning": dict(exported=1, added=0, latestAdded=None)})
+        for change in [dict(date=day), dict(type="unknown"), dict(link="")]:
+            with self.assertRaises(products.Unavailable):
+                products.notice_sources(rows[:2] + [dict(rows[2], **change)], latest)
+
+
     def test_auth_cannot_follow_a_continuation_or_redirect(self):
         self.assertIsNone(products.NoRedirect().redirect_request(None))
         with self.assertRaises(products.Unavailable):
