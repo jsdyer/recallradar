@@ -2,7 +2,8 @@ import {checkWatch} from './changes/watch.mjs';
 import {initTrends} from './trends.mjs';
 import {fields} from './chart-model.mjs';
 import {initCharts,chartRows,resetCharts} from './charts.mjs';
-import {vehicleMatches} from './vehicles.mjs';
+import {vehicleMatches, modelLookup, vehicleQuery, vehicleNotice} from './vehicles.mjs';
+import {showHistory} from './model-history.mjs';
 const $ = (id) => document.getElementById(id);
 const pageSize = 24;
 const storageKey = 'coolcode-recallradar-watch-v1';
@@ -35,18 +36,21 @@ function button(label, action, accessibleName) {
 }
 
 function filters() {
-  return { query: normalized($('query').value).split(' ').filter(Boolean),
+  const term = normalized($('query').value);
+  return { query: term.split(' ').filter(Boolean), recent: vehicleQuery(term, recentModels),
     category: $('category').value ? $('category').selectedOptions[0].textContent : '',
     issuer: $('issuer').value, vehicle: $('vehicle').value, year: $('model-year').value, archived: $('archive').checked };
 }
 
-function matches(item, { query, issuer, archived, vehicle, year, category }) {
+function matches(item, { query, recent, issuer, archived, vehicle, year, category }) {
   if (category && !item.categories.includes(category)) return false;
   if (!vehicleMatches(item, vehicle, year)) return false;
+  if (vehicle && recent && (vehicle !== recent.make + ' ' + recent.model
+    || (year && recent.year && year !== recent.year))) return false;
   if (!archived && item.archived) return false;
   if (issuer === 'other' && (item.org === 'TC' || item.org === 'CFIA')) return false;
   if (issuer && issuer !== 'other' && issuer !== item.org) return false;
-  return query.every((term) => item.search.includes(term));
+  return vehicleNotice(item, query, recent);
 }
 
 function notice(item) {
@@ -83,6 +87,7 @@ function render() {
   const term = $('query').value.trim();
   $('save').disabled = !current.query.length || saved.includes(term) || saved.length >= 20;
   if (!items) return;
+  showHistory($('vehicle-result'), term, current);
   const filtered = items.filter((item) => matches(item, current));
   const matching = chartRows(filtered);
   updateTrends(filtered,current);
@@ -90,14 +95,15 @@ function render() {
   page = Math.min(page, Math.max(0, totalPages - 1));
   const start = page * pageSize;
   $('items').replaceChildren(...matching.slice(start, start + pageSize).map(notice));
-  $('status').textContent = `${format.format(matching.length)} matching notices`;
-  if (!matching.length) $('items').append(node('p', 'No notices match the current terms and filters.', 'muted'));
+  $('status').textContent = `${format.format(matching.length)} matching ${matching.length === 1 ? 'notice' : 'notices'}`;
+  if (!matching.length) $('items').append(node('p', 'No notices match the current terms and filters. Vehicle details here cover 60 days. Check the separate monthly archive for older campaigns.', 'muted'));
   $('page').textContent = totalPages ? `Page ${format.format(page + 1)} of ${format.format(totalPages)}` : '';
   $('back').disabled = page === 0;
   $('next').disabled = page + 1 >= totalPages;
 }
 
 const vehicleYears = new Map();
+let recentModels = new Map();
 function populateYears() {
   const years = [...(vehicleYears.get($('vehicle').value) || [])].sort().reverse();
   $('model-year').replaceChildren(new Option('Any model year', ''), ...years.map(year => new Option(year, year)));
@@ -134,7 +140,7 @@ function storeTerms() {
   try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
   catch { storageUnavailable = true; }
   displayTerms();
-  if (items) checkWatch(saved,items,checkedAt,normalized);
+  if (items) checkWatch(saved,items,checkedAt,normalized,recentModels);
   render();
   if (storageUnavailable) $('status').textContent = 'Saved search terms are available for this tab. This browser could not store them.';
 }
@@ -203,6 +209,7 @@ try {
   const snapshot = await loadSnapshot();
   items = snapshot.rows.map((item) => ({
     ...item, groups: fields(item), categories: (item.category || '').split(' - ').map(label => label.trim()),
+    variantText: item.transport?.vehicles.map(row => normalized(row.join(" "))),
     portalText: normalized([item.title,item.product,item.issue,item.number,item.category].filter(Boolean).join(' ')),
     search: normalized([item.title, item.product, item.issue, item.number, item.category,
       ...(item.transport?.vehicles.flat() ?? [])].filter(Boolean).join(' ')),
@@ -215,6 +222,7 @@ try {
       if (year) vehicleYears.get(label).add(String(year));
     }
   }
+  recentModels = modelLookup(items.flatMap(item => item.transport?.vehicles || []));
   const startingVehicle = document.body.dataset.vehicle;
   if (startingVehicle && !vehicleYears.has(startingVehicle)) vehicleYears.set(startingVehicle, new Set());
   for (const model of [...vehicleYears.keys()].sort()) $('vehicle').append(new Option(model, model));
@@ -229,7 +237,7 @@ try {
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
   render();
   checkedAt=snapshot.retrievedAt;
-  if (saved.length) checkWatch(saved,items,checkedAt,normalized);
+  if (saved.length) checkWatch(saved,items,checkedAt,normalized,recentModels);
   if (location.hash==='#trends') {
     const exact = presets.get('trend') === $('trend-label').value && !$('trend-body').hidden;
     $(exact ? 'trend-detail' : 'trends').scrollIntoView();

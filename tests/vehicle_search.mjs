@@ -168,3 +168,25 @@ test('return digest distinguishes changes, new IDs, newly matching and departed 
   for (const start of [null,after]) assert.deepEqual(digest(start,after,revisions,[]),{new:[],revised:[],lost:[]});
   assert.throws(()=>digest(after,before,revisions,[]));
 });
+
+import {modelLookup, vehicleQuery, vehicleNotice} from '../web/vehicles.mjs';
+test('typed make, model and year must occur together even without punctuation',()=>{
+  const lookup = modelLookup(notice.transport.vehicles);
+  for (const term of ['Ford F150 2025','2025 FORD F-150','ford f 150 2025']) {
+    assert.equal(vehicleNotice(notice, [], vehicleQuery(term, lookup)), true);
+    assert.equal(vehicleQuery(term, lookup).model,'F-150');
+  }
+  assert.equal(vehicleNotice(notice, [], vehicleQuery('Ford F150 2024', lookup)),false);
+  assert.equal(vehicleNotice(notice, [], vehicleQuery('FORD Escape 2025', lookup)),false);
+  assert.equal(vehicleQuery('Ford F1500', lookup),null);
+  assert.equal(vehicleQuery('5UXWX7C56BA012345', lookup),null);
+  assert.equal(matchesVariant(['F-150','2020'],'F150','2020'),true);
+  assert.equal(matchesVariant(['CX-30','2020'],'CX3','2020',true),false);
+});
+
+test('unstructured searches cannot join two vehicle rows within a single notice',()=>{
+  const row = {search:'brake ford f 150 2025 ford escape 2024', portalText:'brake ford',
+    variantText:['ford f 150 2025','ford escape 2024']};
+  assert.equal(vehicleNotice(row,['brake','escape','2025'],null),false);
+  assert.equal(vehicleNotice(row,['brake','escape','2024'],null),true);
+});

@@ -162,3 +162,7 @@ h1 { overflow-wrap: anywhere; }
 .wording p { margin:.4rem 0; padding:.5rem; border-left:.25rem solid var(--line) }
 .wording p+p { border-left-color:var(--green) }
 .wording small { font-weight:650; color:var(--green) }
+
+#vehicle-result { margin: 1rem 0; padding: .9rem 1rem; border: 2px solid currentColor; border-radius: .6rem; overflow-wrap: anywhere; }
+#vehicle-result a { font-weight: 750; }
+#vehicle-result p { margin: .35rem 0 0; }

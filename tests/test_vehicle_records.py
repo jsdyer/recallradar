@@ -6,10 +6,20 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
-from vehicle_history_pages import build_vehicle_history
+from vehicle_history_pages import build_vehicle_history, model_counts
 
 
 class VehicleRecords(unittest.TestCase):
+    def test_years_and_model_punctuation_do_not_double_count(self):
+        records = [
+            {'variants': [['CX-3', '2020'], ['CX3', '2020'], ['CX-3', '2021'], ['CX-30','2021']]},
+            {'variants': [['CX-3','2020'], ['CX-3','']]},
+        ]
+        self.assertEqual(dict(model_counts(records)), {
+            'CX-3': {'all': 2, '2020': 2, '2021': 1},
+            'CX-30': {'all': 1, '2021': 1},
+        })
+
     def test_example_links_and_neutral_record_labels(self):
         with tempfile.TemporaryDirectory() as temp:
             stage = Path(temp)

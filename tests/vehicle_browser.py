@@ -2,6 +2,8 @@
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import os
+import json
+from playwright.sync_api import expect
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright
@@ -25,6 +27,27 @@ def main():
             page = context.new_page()
             requests = []
             page.on('request', lambda req: requests.append(req.url))
+            page.goto(url+'/')
+            # Read the source shard independently, outside the generated index.
+            root = ROOT/'dist/vehicle-history/data'
+            makes = json.loads((root/'index.json').read_text())['makes']
+            honda = next(m for m in makes if m['make'] == 'HONDA')
+            records = json.loads((root/honda['file']).read_text())
+            count = sum(['CIVIC','2019'] in row['variants'] for row in records)
+            assert count > 0
+            page.fill('#query', 'Ford F150')
+            expect(page.locator('#vehicle-result a')).to_contain_text('FORD F-150')
+            initial = page.locator('#status').inner_text()
+            page.fill('#query', 'Ford F-150')
+            assert page.locator('#status').inner_text() == initial
+            page.fill('#query', '2019 Honda Civic')
+            expect(page.locator('#vehicle-result a')).to_contain_text(f'2019 HONDA CIVIC · {count} archive record')
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            page.click('#vehicle-result a')
+            expect(page.locator('#status')).to_contain_text(f'{count} matching records')
+            assert page.locator('#year').input_value() == '2019'
+            assert page.locator('#exact').is_checked()
+            expect(page.locator('#results article').first).to_contain_text('CIVIC 2019')
             page.goto(url+'/vehicle-history/', wait_until='domcontentloaded')
             page.click('#sample')
             page.wait_for_function("document.querySelector('#decode-status').textContent.includes('BMW') && document.querySelector('#status').textContent.includes('11 matching records')")

@@ -5,7 +5,8 @@ export function matchesVariant(variant, model, year, exact = false) {
   const requested = model.trim().toLocaleLowerCase('en-CA');
   const sameModel = exact && requested
     ? listed.replace(/[^\p{L}\p{N}]/gu, '') === requested.replace(/[^\p{L}\p{N}]/gu, '')
-    : listed.includes(requested);
+    : listed.includes(requested) || (/[\p{L}\p{N}]/u.test(requested)
+      && listed.replace(/[^\p{L}\p{N}]/gu, '').includes(requested.replace(/[^\p{L}\p{N}]/gu, '')));
   return sameModel && (!year || String(variant[1]) === year);
 }
 
@@ -150,6 +151,7 @@ if (make && model && year && status && results && more) {
       model.value = '';
     }
     if (parameters.has('model')) model.value = parameters.get('model');
+    if (model.value && parameters.get('exact') === '1') $('exact').checked = true;
     if (parameters.has('year')) year.value = parameters.get('year');
     for (const entry of index.makes) { const option = document.createElement('option'); option.value = entry.make; $('makes').append(option); }
     const metadata = document.createElement('p'); metadata.textContent = `Transport Canada monthly file retrieved ${index.retrieved}.`; status.before(metadata);

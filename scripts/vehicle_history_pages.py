@@ -9,9 +9,42 @@ BASE = 'https://coolcode.ca/recallradar/vehicle-history/'
 EXAMPLES = [('bmw-x3-2011', 'BMW', 'X3', '2011'), ('ford-f150-2020', 'FORD', 'F-150', '2020'), ('honda-civic-2018', 'HONDA', 'CIVIC', '2018'), ('toyota-corolla-2020', 'TOYOTA', 'COROLLA', '2020'), ('volvo-200-series-1975', 'VOLVO', '200 SERIES', '1975')]
 
 
+def model_counts(records):
+    """Count once per campaign, even when multiple years or model spellings match."""
+    models = {}
+    for record in records:
+        seen = set()
+        for model, year in record['variants']:
+            key = ''.join(c for c in model.lower() if c.isalnum())
+            if not key:
+                continue
+            _, counts = models.setdefault(key, (model, {}))
+            for bucket in ('all', year):
+                if bucket and (key, bucket) not in seen:
+                    counts[bucket] = counts.get(bucket, 0) + 1
+                    seen.add((key, bucket))
+    return list(models.values())
+
+
+def model_index(directory, index):
+    rows, campaigns = [], 0
+    for entry in index['makes']:
+        records = json.loads((directory / 'data' / entry['file']).read_text(encoding='utf-8'))
+        if len(records) != entry['count'] or len({r['number'] for r in records}) != len(records):
+            raise ValueError('Vehicle campaign count mismatch for ' + entry['make'])
+        campaigns += len(records)
+        for model, counts in model_counts(records):
+            rows.append([entry['make'], model, counts])
+    if campaigns != index['campaigns_by_make'] or not rows:
+        raise ValueError('Vehicle index does not match the monthly file')
+    (directory / 'models.json').write_text(json.dumps(
+        {'retrieved': index['retrieved'], 'rows': rows}, separators=(',', ':')), encoding='utf-8')
+
+
 def build_vehicle_history(stage):
     directory = Path(stage) / 'vehicle-history'
     index = json.loads((directory / 'data/index.json').read_text(encoding='utf-8'))
+    model_index(directory, index)
     makes = {item['make']: item for item in index['makes']}
     manufacturer_links = json.loads((directory / 'manufacturers.json').read_text(encoding='utf-8'))
     routes, links = [], []

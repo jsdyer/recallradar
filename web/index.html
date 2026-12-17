@@ -21,14 +21,16 @@
 <main id="main" class="wrap"><p><a href="/noticegarage/">Compare vehicles in Notice Garage</a> · <a href="/deviceledger/">Medical device licences</a> · <a href="/foodlicence/">Food business licences</a> · <a href="/recallradar/changes/">Expanded recalls and recorded edits</a> · <a href="./car-seats/">Check a child car seat by model and manufacture date</a> · <a href="./vehicle-history/">Check a vehicle model year</a> · <a href="https://coolcode.ca/carbench/">Compare vehicles in CarBench</a></p>
 <section class="panel" aria-labelledby="search-title">
 <h2 id="search-title">Search recalls</h2>
+<p>Vehicle details in the notice list cover 60 days. For older recalls, type a make and model here (try <strong>2019 Honda Civic</strong>) or <a href="./vehicle-history/#history-search">browse the monthly vehicle archive</a>.</p>
 <form id="search" class="filters">
 <label class="keywords">Product, brand, model or recall number<input id="query" type="search" maxlength="150" autocomplete="off" placeholder="Try Whirlpool, Ford Escape, or lithium"></label>
 <label>Consumer product category<select id="category"><option value="">All categories</option><!-- product-categories --></select></label>
 <label>Issuer<select id="issuer"><option value="">All issuers</option><option value="TC">Transport Canada</option><option value="CFIA">Canadian Food Inspection Agency</option><option value="other">Health Canada and other issuers</option></select></label>
-<label>Vehicle make and model<select id="vehicle"><option value="">All listed vehicles and products</option></select></label>
+<label>Vehicle make and model (60 days)<select id="vehicle"><option value="">All listed vehicles and products</option></select></label>
 <label>Model year<select id="model-year" disabled><option value="">Any model year</option></select></label>
 <button type="submit">Search</button>
 </form>
+<div id="vehicle-result" role="status" hidden></div>
 <div class="row options"><label><input id="archive" type="checkbox"> Include archived notices</label><button id="save" type="button" disabled>Save search term</button><button id="reset" type="button">Reset</button></div>
 <div id="watchlist" hidden><h3>Saved search terms</h3><p class="muted">Stored on this device and checked when you open Recall Radar.</p><ul id="saved"></ul>
 <h3>Since your last check</h3>

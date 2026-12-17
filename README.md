@@ -1,6 +1,7 @@
 # Recall Radar
 
 <!-- coolcode:guide -->
+Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer.
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
 Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
 For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices.
@@ -47,6 +48,8 @@ After building, run `python3 tests/charts_browser.py` with Playwright and Chromi
 Treat the Transport Canada recall number as text. The monthly CSV includes seven-digit numbers and historical tire campaigns with six digits followed by T, such as [MOTOMASTER 197801T](https://coolcode.ca/recallradar/vehicle-history/?make=MOTOMASTER&year=1978). The importer preserves this suffix and stops on unfamiliar identifiers so the previous complete archive remains available during review.
 
 The daily Pages job checks the full vehicle file once per UTC month from the fifth onward. It retries after a failed check and keeps the last successful archive available. Notice Garage reads this same copy. The retrieval date reports when we downloaded the file. Check current notices and manufacturer records for newer information.
+
+The normal build also writes `vehicle-history/models.json` from the same per-make files, checking campaign totals. This optional index is fetched on demand. Only a selected public make, model and optional year travel to the vehicle history page. The archive and the notice list can overlap, so their counts must never be added.
 
 Run `python3 scripts/refresh_vehicle_history.py` to download and process the current Transport Canada monthly CSV. For a local copy use `--file /path/to/vrdb_full_monthly.csv`. The download is approximately 204 MB and is partitioned by make for the browser. Review the resulting `web/vehicle-history/data/` changes, run the normal checks and publish `main`. This manual archive refresh is separate from the daily recent-notices collector.
 
