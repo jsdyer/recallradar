@@ -1,7 +1,9 @@
 # Recall Radar
 
+[Check a package](https://coolcode.ca/recallradar/food/)
+
 <!-- coolcode:guide -->
-Open [Check a package](https://coolcode.ca/recallradar/food/) to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety.
+Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety.
 Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer.
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
 Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
