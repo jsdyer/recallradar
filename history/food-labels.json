@@ -101,6 +101,171 @@
       }
     ]
   },
+  "82663": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Sunchang Ssamjang (seasoned bean paste)",
+      "title": "Chungjungwon brand Sunchang Ssamjang (seasoned bean paste) recalled due to undeclared peanut",
+      "updated": "2026-09-23",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/chungjungwon-brand-sunchang-ssamjang-seasoned-bean-paste-recalled-due-undeclared"
+    },
+    "rows": [
+      {
+        "brand": "Chungjungwon (Korean characters only)",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Sunchang Ssamjang (seasoned bean paste)",
+        "size": "14 kg",
+        "upc": "8 801052 773261"
+      }
+    ]
+  },
+  "82667": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Roasted Broadbeans (Ketchup and Salt & Pepper flavors)",
+      "title": "Go! Beanz brand Roasted Broadbeans (Ketchup and Salt & Pepper flavors) recalled due to undeclared milk",
+      "updated": "2026-09-24",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/go-beanz-brand-roasted-broadbeans-ketchup-and-salt-pepper-flavors-recalled-due"
+    },
+    "rows": [
+      {
+        "brand": "Go! Beanz",
+        "codes": "9 90313 51500 4",
+        "product": "Roasted Broadbeans Ketchup",
+        "size": "28 g",
+        "upc": "Best before: JUN/14/2028\nLOT: JSCA26005"
+      },
+      {
+        "brand": "Go! Beanz",
+        "codes": "6 28678 44082 8",
+        "product": "Roasted Broadbeans Salt & Pepper",
+        "size": "28 g",
+        "upc": "Best Before MAY/21/2028\nLOT: JSCA26004"
+      }
+    ]
+  },
+  "82685": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Roasted Broad Beans",
+      "title": "Nutraphase brand Clean Beans Roasted Broad Beans Ketchup flavour recalled due to undeclared milk",
+      "updated": "2026-09-28",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/nutraphase-brand-clean-beans-roasted-broad-beans-ketchup-flavour-recalled-due"
+    },
+    "rows": [
+      {
+        "brand": "Nutraphase",
+        "codes": "BEST BEFORE JUL/18/2027 LOT: NECA2507G",
+        "product": "Clean Beans Roasted Broad Beans Ketchup",
+        "size": "85 g",
+        "upc": "6 28618 00297 3"
+      }
+    ]
+  },
+  "82687": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Vegan Protein Puff Chili & Lime Flavored",
+      "title": "Smarter Snacks brand Vegan Protein Puff Chili & Lime Flavored recalled due to undeclared milk",
+      "updated": "2026-09-29",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/smarter-snacks-brand-vegan-protein-puff-chili-lime-flavored-recalled-due-undeclared-0"
+    },
+    "rows": [
+      {
+        "brand": "Smarter Snacks",
+        "codes": "05/05/2026\nSS 125 L1;\n04/17/2026\nSS 107 L1",
+        "product": "Vegan Protein Puff Chili & Lime Flavored",
+        "size": "50 g",
+        "upc": "8 684041 306837"
+      }
+    ]
+  },
+  "82689": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Vegan Protein Puff Chili & Lime Flavored",
+      "title": "Smarter Snacks brand Vegan Protein Puff Chili & Lime Flavored contains undeclared milk",
+      "updated": "2026-09-28",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/smarter-snacks-brand-vegan-protein-puff-chili-lime-flavored-contains-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "Smarter Snacks",
+        "codes": "05/05/2026\nSS 125 L1",
+        "product": "Vegan Protein Puff Chili & Lime Flavored",
+        "size": "50 g",
+        "upc": "8 684041 306837"
+      }
+    ]
+  },
+  "82692": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Norovirus",
+      "product": "Frozen raspberries, frozen berry mix, frozen smoothie mix, protein power pod raspberry",
+      "title": "Certain Summerhill Market brand raspberries and raspberry-containing products recalled due to norovirus",
+      "updated": "2026-09-29",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-summerhill-market-brand-raspberries-and-raspberry-containing-products-recalled"
+    },
+    "rows": []
+  },
+  "82723": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Vegan Protein Puff Chili & Lime Flavored",
+      "title": "Smarter Snacks brand Vegan Protein Puff Chili & Lime Flavored recalled due to undeclared milk",
+      "updated": "2026-10-03",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/smarter-snacks-brand-vegan-protein-puff-chili-lime-flavored-recalled-due-undeclared-1"
+    },
+    "rows": [
+      {
+        "brand": "Smarter Snacks",
+        "codes": "All lots where milk is not declared on the label",
+        "product": "Vegan Protein Puff Chili & Lime Flavored",
+        "size": "50 g",
+        "upc": "8 684041 306837"
+      }
+    ]
+  },
+  "82728": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Wheat - Gluten",
+      "product": "Taeyangcho Gochujang (Hot Pepper Paste)",
+      "title": "Taeyangcho Gochujang (Hot Pepper Paste) recalled due to undeclared wheat",
+      "updated": "2026-10-03",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/taeyangcho-gochujang-hot-pepper-paste-recalled-due-undeclared-wheat"
+    },
+    "rows": [
+      {
+        "brand": "N/A (Korean characters only)",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Taeyangcho Gochujang (Hot Pepper Paste)",
+        "size": "170 g",
+        "upc": "8 801075 012323"
+      },
+      {
+        "brand": "N/A (Korean characters only)",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Taeyangcho Gochujang (Hot Pepper Paste)",
+        "size": "500 g",
+        "upc": "8 801075 012316"
+      },
+      {
+        "brand": "N/A (Korean characters only)",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Taeyangcho Gochujang (Hot Pepper Paste)",
+        "size": "1 kg",
+        "upc": "8 801075 012620"
+      }
+    ]
+  },
   "82733": {
     "checked": "2026-12-21",
     "edition": {
