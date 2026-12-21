@@ -82,6 +82,25 @@
       }
     ]
   },
+  "82762": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Medium Sugar",
+      "title": "Redpath brand Medium Sugar recalled due to pieces of metal",
+      "updated": "2026-10-09",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/redpath-brand-medium-sugar-recalled-due-pieces-metal"
+    },
+    "rows": [
+      {
+        "brand": "Redpath",
+        "codes": "R6275",
+        "product": "Medium Sugar",
+        "size": "20 kg",
+        "upc": "00062847030053"
+      }
+    ]
+  },
   "82764": {
     "checked": "2026-12-21",
     "edition": {
@@ -101,6 +120,178 @@
       }
     ]
   },
+  "82765": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Other",
+      "product": "Freeze-dried Potato Bourguignon",
+      "title": "SLY brand Freeze-dried Potato Bourguignon recalled due to undeclared pea protein",
+      "updated": "2026-10-19",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sly-brand-freeze-dried-potato-bourguignon-recalled-due-undeclared-pea-protein"
+    },
+    "rows": [
+      {
+        "brand": "SLY",
+        "codes": "Best before: 2031.07.30\nLot #: 280726",
+        "product": "Freeze-dried Potato Bourguignon",
+        "size": "145 g",
+        "upc": "6 28719 84004 7"
+      }
+    ]
+  },
+  "82767": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Mustard",
+      "product": "Turkey Gravy",
+      "title": "Kevin’s Natural Foods brand Turkey Gravy recalled due to undeclared mustard",
+      "updated": "2026-10-09",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/kevin-s-natural-foods-brand-turkey-gravy-recalled-due-undeclared-mustard-0"
+    },
+    "rows": [
+      {
+        "brand": "Kevin's Natural Foods",
+        "codes": "BB: 2026 DE 07; BB: 2026 DE 12 and where mustard is not declared on the label",
+        "product": "Turkey Gravy",
+        "size": "1.33 L",
+        "upc": "8 10264 02763 3"
+      }
+    ]
+  },
+  "82779": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Various organic cheeses",
+      "title": "Various brands of organic cheeses recalled due to Listeria monocytogenes",
+      "updated": "2026-10-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-organic-cheeses-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Farm Boy",
+        "codes": "BB: 2027 JL 30\n243E",
+        "product": "Organic Swiss Cheese",
+        "size": "190 g",
+        "upc": "8 08912 02276 5"
+      },
+      {
+        "brand": "Farm Boy",
+        "codes": "BB: 2027 JL 30\n811D",
+        "product": "Organic Medium Cheddar Cheese",
+        "size": "200 g",
+        "upc": "8 08912 02279 6"
+      },
+      {
+        "brand": "Farm Boy",
+        "codes": "BB: 2027 JL 30\n562D",
+        "product": "Organic Old Cheddar Cheese",
+        "size": "200 g",
+        "upc": "8 08912 02278 9"
+      },
+      {
+        "brand": "Farm Boy",
+        "codes": "BB: 2027 JL 30\nG6D",
+        "product": "Organic Extra Sharp Cheddar Cheese",
+        "size": "200 g",
+        "upc": "8 08912 01237 7"
+      },
+      {
+        "brand": "Farm Boy",
+        "codes": "BB: 2027 JL 30\n392Z",
+        "product": "Organic 3 Year Old Cheddar Cheese",
+        "size": "195 g",
+        "upc": "8 08912 01236 0"
+      },
+      {
+        "brand": "Life Smart",
+        "codes": "BB: 2027 MR 30\n401E",
+        "product": "Organic Part Skim Mozzarella Cheese",
+        "size": "200 g",
+        "upc": "0 59749 99105 6"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "BB: 2027 JL 30\n243E",
+        "product": "Organic Swiss Cheese",
+        "size": "200 g",
+        "upc": "7 78177 49960 5"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "S146E\nBB: 2026 DE 04",
+        "product": "Organic Cheddar Cheese - Shredded Old",
+        "size": "2 kg",
+        "upc": "7 78177 82933 4"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "S150E\nBB: 2026 DE 11; BB: 2027 JA 17",
+        "product": "Organic Mozza - Cheddar Shredded Cheese Blend",
+        "size": "200 g",
+        "upc": "7 78177 49950 6"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "S161E\nBB: 2026 DE 25",
+        "product": "Organic Mozzarella Cheese - Shredded Partially Skimmed",
+        "size": "1 kg",
+        "upc": "7 78177 82938 9"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "S164E\nBB: 2026 DE 25",
+        "product": "Organic Swiss Cheese - Shredded",
+        "size": "1 kg",
+        "upc": "7 78177 82960 0"
+      },
+      {
+        "brand": "L'Ancêtre",
+        "codes": "S177E\nBB: 2027 JA 24",
+        "product": "Organic Cheddar Cheese - Shredded Medium",
+        "size": "2 kg",
+        "upc": "7 78177 85132 8"
+      }
+    ]
+  },
+  "82799": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Peanut",
+      "product": "White Lotus Seed Paste Mooncake with 2 Egg Yolks",
+      "title": "Certain White Lotus Seed Paste Mooncake with 2 Egg Yolks recalled due to undeclared peanut",
+      "updated": "2026-10-16",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-white-lotus-seed-paste-mooncake-2-egg-yolks-recalled-due-undeclared-peanut"
+    },
+    "rows": [
+      {
+        "brand": "None (Chinese characters only)",
+        "codes": "Best before 2026-NO-30",
+        "product": "White Lotus Seed Paste Mooncake with 2 Egg Yolks",
+        "size": "600 g (4 x 150 g)",
+        "upc": "4 897002 743648"
+      }
+    ]
+  },
+  "82809": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Gluten",
+      "product": "Sprouted Whole Wheat Flour",
+      "title": "One Degree Organic Foods brand Sprouted Whole Wheat Flour recalled due to misleading gluten free claim",
+      "updated": "2026-10-19",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/one-degree-organic-foods-brand-sprouted-whole-wheat-flour-recalled-due-misleading"
+    },
+    "rows": [
+      {
+        "brand": "One Degree Organic Foods",
+        "codes": "BEST BY 19 AUG 2027;\n01 SEP 2027; 08 SEP\n2027; 21 SEP 2027; 05\nOCT 2027",
+        "product": "Sprouted Whole Wheat Flour",
+        "size": "907 g",
+        "upc": "6 75625 10414 5"
+      }
+    ]
+  },
   "82810": {
     "checked": "2026-12-21",
     "edition": {
@@ -117,6 +308,65 @@
         "product": "French Onion Soup",
         "size": "None",
         "upc": "6 28250 50659 4"
+      }
+    ]
+  },
+  "82848": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Jack’d Up Bites Crispy Protein Bites - Jalapeno",
+      "title": "Plantropy brand Jack’d Up Bites Crispy Protein Bites - Jalapeno recalled due to undeclared milk",
+      "updated": "2026-10-23",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/plantropy-brand-jack-bites-crispy-protein-bites-jalapeno-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDJA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Jalapeno",
+        "size": "40 g",
+        "upc": "6 28693 63539 4"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDJA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Jalapeno",
+        "size": "40 g",
+        "upc": "6 28693 63539 4"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDJB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Jalapeno",
+        "size": "100 g",
+        "upc": "6 28693 63508 0"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDJB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Jalapeno",
+        "size": "100 g",
+        "upc": "6 28693 63508 0"
+      }
+    ]
+  },
+  "82850": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Apple & Wild Blueberry Freeze-dried Fruit Sticks",
+      "title": "Neo Chips brand Apple & Wild Blueberry Freeze-dried Fruit Sticks recalled due to pieces of dried stem fragments",
+      "updated": "2026-10-26",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/neo-chips-brand-apple-wild-blueberry-freeze-dried-fruit-sticks-recalled-due-pieces"
+    },
+    "rows": [
+      {
+        "brand": "Neo Chips",
+        "codes": "262241, 262281, 262521",
+        "product": "Apple & Wild Blueberry Freeze-dried Fruit Sticks",
+        "size": "12 g",
+        "upc": "6 28634 95522 2"
       }
     ]
   },
@@ -1260,25 +1510,6 @@
       }
     ]
   },
-  "83132": {
-    "checked": "2026-12-21",
-    "edition": {
-      "issue": "Peanut",
-      "product": "Hot Date Hummus",
-      "title": "Hanes Hummus brand Hot Date Hummus recalled due to undeclared peanut",
-      "updated": "2026-12-18",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/hanes-hummus-brand-hot-date-hummus-recalled-due-undeclared-peanut"
-    },
-    "rows": [
-      {
-        "brand": "Hanes Hummus",
-        "codes": "2026169",
-        "product": "Hot Date Hummus",
-        "size": "283 g",
-        "upc": "6 27843 60828 8"
-      }
-    ]
-  },
   "83133": {
     "checked": "2026-12-21",
     "edition": {
@@ -1295,39 +1526,6 @@
         "product": "Spicy Chili Sauce",
         "size": "450 g",
         "upc": "6 958031 501611"
-      }
-    ]
-  },
-  "83137": {
-    "checked": "2026-12-21",
-    "edition": {
-      "issue": "Milk",
-      "product": "Our Arancinis – Dried Tomatoes and Basil",
-      "title": "État Végétal brand Our Arancinis – Dried Tomatoes and Basil recalled due to undeclared milk",
-      "updated": "2026-12-18",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/etat-vegetal-brand-our-arancinis-dried-tomatoes-and-basil-recalled-due-undeclared-milk"
-    },
-    "rows": [
-      {
-        "brand": "État Végétal",
-        "codes": "Sell By 20270520\n26140",
-        "product": "Our Arancinis – Dried Tomatoes and Basil",
-        "size": "300 g",
-        "upc": "6 28942 13588 0"
-      },
-      {
-        "brand": "État Végétal",
-        "codes": "Sell By 20270520\n26140",
-        "product": "Our Arancinis – Dried Tomatoes and Basil",
-        "size": "1 kg",
-        "upc": "6 28942 13586 6"
-      },
-      {
-        "brand": "État Végétal",
-        "codes": "BB: 2027 MA 20\nLot: 26140",
-        "product": "Arancinis - Tomatoes",
-        "size": "5 kg",
-        "upc": "00990312070115"
       }
     ]
   }
