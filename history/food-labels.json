@@ -1,4 +1,23 @@
 {
+  "77435": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Organic Roasted Black Soybeans",
+      "title": "T&T brand Organic Roasted Black Soybeans recalled due to undeclared milk",
+      "updated": "2026-11-07",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/tt-brand-organic-roasted-black-soybeans-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "T&T",
+        "codes": "2027JA26\n2027JN09\n2027JN10",
+        "product": "Organic Roasted Black Soybeans",
+        "size": "300 g",
+        "upc": "7 76703 33812 1"
+      }
+    ]
+  },
   "78452": {
     "checked": "2026-12-21",
     "edition": {
@@ -82,6 +101,176 @@
       }
     ]
   },
+  "82810": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Wheat - Gluten",
+      "product": "French Onion Soup",
+      "title": "Soup Time brand French Onion Soup recalled due to undeclared wheat",
+      "updated": "2026-10-29",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/soup-time-brand-french-onion-soup-recalled-due-undeclared-wheat"
+    },
+    "rows": [
+      {
+        "brand": "Soup Time",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "French Onion Soup",
+        "size": "None",
+        "upc": "6 28250 50659 4"
+      }
+    ]
+  },
+  "82859": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Non harmful (quality or spoilage)",
+      "product": "Shaft Cocktail Canadian Hard Coffee",
+      "title": "Buck Wild brand Shaft Cocktail Canadian Hard Coffee recalled due to container integrity defects and spoilage",
+      "updated": "2026-10-27",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/buck-wild-brand-shaft-cocktail-canadian-hard-coffee-recalled-due-container-integrity"
+    },
+    "rows": [
+      {
+        "brand": "Buck Wild",
+        "codes": "ABL26147; ABL26149",
+        "product": "Shaft Cocktail Canadian Hard Coffee",
+        "size": "250 mL",
+        "upc": "9 90312 84552 2"
+      },
+      {
+        "brand": "Buck Wild",
+        "codes": "26147; 26149",
+        "product": "Shaft Cocktail Canadian Hard Coffee",
+        "size": "4 X 250 mL",
+        "upc": "9 90312 84553 9"
+      }
+    ]
+  },
+  "82881": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Grated Carrots",
+      "title": "Certain Grated Carrots recalled due to pieces of metal",
+      "updated": "2026-10-29",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-grated-carrots-recalled-due-pieces-metal"
+    },
+    "rows": [
+      {
+        "brand": "None",
+        "codes": "Best before: 28 « octobre » 2026",
+        "product": "7068 - Grated Carrots",
+        "size": "1 kg",
+        "upc": "00650746298553"
+      },
+      {
+        "brand": "None",
+        "codes": "Best before: 28 « octobre » 2026",
+        "product": "65163 - Grated Carrots",
+        "size": "5 x 1.82 kg",
+        "upc": "8926930012574"
+      },
+      {
+        "brand": "None",
+        "codes": "Best before: 28 « octobre » 2026",
+        "product": "65167 - Grated Carrots",
+        "size": "5 x 1.82 kg",
+        "upc": "10620868203022"
+      },
+      {
+        "brand": "None",
+        "codes": "Best before: 28 « octobre » 2026",
+        "product": "65165 - Grated Carrots 1/16",
+        "size": "100 x 2.27 kg",
+        "upc": "None"
+      }
+    ]
+  },
+  "82883": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Sesame seeds",
+      "product": "Sunchanggung 990 Ssamjang (Seasoned Soybean Paste)",
+      "title": "Sunchanggung 990 Ssamjang (Seasoned Soybean Paste) recalled due to undeclared sesame",
+      "updated": "2026-10-29",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sunchanggung-990-ssamjang-seasoned-soybean-paste-recalled-due-undeclared-sesame"
+    },
+    "rows": [
+      {
+        "brand": "N/A (Korean characters only)",
+        "codes": "All codes where sesame is not declared on the label",
+        "product": "Sunchanggung 990 Ssamjang (Seasoned Soybean Paste)",
+        "size": "170 g",
+        "upc": "8 801039 008478"
+      }
+    ]
+  },
+  "82892": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Egg - Soy",
+      "product": "Snow Crab Flavoured Surimi Stick",
+      "title": "Snow Crab Flavoured Surimi Stick recalled due to undeclared egg and soy",
+      "updated": "2026-10-30",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/snow-crab-flavoured-surimi-stick-recalled-due-undeclared-egg-and-soy"
+    },
+    "rows": [
+      {
+        "brand": "None (Chinese characters only)",
+        "codes": "20260802\n20270201\nJ016 D02",
+        "product": "Snow Crab Flavoured Surimi Stick",
+        "size": "200 g",
+        "upc": "6 926104 942661"
+      }
+    ]
+  },
+  "82904": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Dry mixes",
+      "title": "BSA Wiberg brand dry mixes recalled due to pieces of metal",
+      "updated": "2026-11-04",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/bsa-wiberg-brand-dry-mixes-recalled-due-pieces-metal"
+    },
+    "rows": [
+      {
+        "brand": "BSA Wiberg",
+        "codes": "Lot: 103414810\nLot: 103402393",
+        "product": "USCL Maple Sugar Seasoning",
+        "size": "20 kg",
+        "upc": "Contains: 00823650049560"
+      },
+      {
+        "brand": "BSA Wiberg",
+        "codes": "Lot: 103409217",
+        "product": "Caramelized Onion, Balsamic Vinegar and Mustard Sausage",
+        "size": "0.57 kg",
+        "upc": "Contains: 00823650016951"
+      },
+      {
+        "brand": "BSA Wiberg",
+        "codes": "Lot: 103418111",
+        "product": "Oyster Sauce",
+        "size": "20 kg",
+        "upc": "Contains: 00823650001056"
+      },
+      {
+        "brand": "BSA Wiberg",
+        "codes": "Lot: 103418113",
+        "product": "Hoisin Sauce",
+        "size": "20 kg",
+        "upc": "Contains: 00823650004132"
+      },
+      {
+        "brand": "BSA Wiberg",
+        "codes": "Lot: 103424444",
+        "product": "Whisky BBQ Flavoured Dry Rub",
+        "size": "20 kg",
+        "upc": "Contains: 00823650017163"
+      }
+    ]
+  },
   "82913": {
     "checked": "2026-12-21",
     "edition": {
@@ -92,6 +281,25 @@
       "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-alcoholic-and-non-alcoholic-beer-recalled-due-pieces-metal"
     },
     "rows": []
+  },
+  "82925": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Non harmful (quality or spoilage)",
+      "product": "Cabernet Sauvignon Light",
+      "title": "Jackson-Triggs brand Cabernet Sauvignon Light recalled due to yeast",
+      "updated": "2026-11-06",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/jackson-triggs-brand-cabernet-sauvignon-light-recalled-due-yeast"
+    },
+    "rows": [
+      {
+        "brand": "Jackson-Triggs",
+        "codes": "L261007 1N",
+        "product": "Cabernet Sauvignon Light",
+        "size": "750 ml",
+        "upc": "063657040447"
+      }
+    ]
   },
   "82929": {
     "checked": "2026-12-21",
