@@ -1,4 +1,23 @@
 {
+  "78452": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Chemical",
+      "product": "Organic Turmeric Powder",
+      "title": "Cold Grind brand Organic Turmeric Powder may be unsafe due to non-permitted colour",
+      "updated": "2026-11-12",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-may-be-unsafe-due-non-permitted-colour"
+    },
+    "rows": [
+      {
+        "brand": "Cold Grind",
+        "codes": "All packages",
+        "product": "Organic Turmeric Powder",
+        "size": "50 g",
+        "upc": "6 28110 34220 1"
+      }
+    ]
+  },
   "81287": {
     "checked": "2026-12-21",
     "edition": {
@@ -60,6 +79,222 @@
         "product": "Organic Natural Hing",
         "size": "100 g",
         "upc": "8 45382 03418 8"
+      }
+    ]
+  },
+  "82913": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Alcoholic and non-alcoholic beer",
+      "title": "Various brands of alcoholic and non-alcoholic beer recalled due to pieces of metal",
+      "updated": "2026-11-09",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-alcoholic-and-non-alcoholic-beer-recalled-due-pieces-metal"
+    },
+    "rows": []
+  },
+  "82929": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Jack’d Up Bites Crispy Protein Bites - Ketchup, Jack’d Up Bites Crispy Protein Bites - Sour Cream & Onion",
+      "title": "Certain Plantropy brand Jack’d Up Bites Crispy Protein Bites recalled due to undeclared milk",
+      "updated": "2026-11-13",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-plantropy-brand-jack-bites-crispy-protein-bites-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDKA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Ketchup",
+        "size": "40 g",
+        "upc": "6 28693 63537 0"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDKA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Ketchup",
+        "size": "40 g",
+        "upc": "6 28693 63537 0"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDKB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Ketchup",
+        "size": "100 g",
+        "upc": "6 28693 63514 1"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDKB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Ketchup",
+        "size": "100 g",
+        "upc": "6 28693 63514 1"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDSA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Sour Cream & Onion",
+        "size": "40 g",
+        "upc": "6 28693 63538 7"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDSA25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Sour Cream & Onion",
+        "size": "40 g",
+        "upc": "6 28693 63538 7"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRCDSB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Sour Cream & Onion",
+        "size": "100 g",
+        "upc": "6 28693 63510 3"
+      },
+      {
+        "brand": "Plantropy",
+        "codes": "TRUDSB25356\nBest Before 2027 DE 21",
+        "product": "Jack’d Up Bites Crispy Protein Bites - Sour Cream & Onion",
+        "size": "100 g",
+        "upc": "6 28693 63510 3"
+      }
+    ]
+  },
+  "82940": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Nuit Blanche White IPA and Désirée Session IPA",
+      "title": "Archibald brand Nuit Blanche White IPA and Désirée Session IPA recalled due to pieces of metal",
+      "updated": "2026-11-12",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/archibald-brand-nuit-blanche-white-ipa-and-desiree-session-ipa-recalled-due-pieces"
+    },
+    "rows": [
+      {
+        "brand": "Archibald",
+        "codes": "All codes\nstarting with J28Q61",
+        "product": "Nuit Blanche White IPA",
+        "size": "473 ml",
+        "upc": "8 76976 00075 3"
+      },
+      {
+        "brand": "Archibald",
+        "codes": "All cans with\ncodes starting with\nJ28Q61",
+        "product": "Nuit Blanche White IPA",
+        "size": "4 x 473 ml",
+        "upc": "8 76976 00078 4"
+      },
+      {
+        "brand": "Archibald",
+        "codes": "K07Q61 1323A to K07Q61 1340A",
+        "product": "Désirée Session IPA",
+        "size": "473 ml",
+        "upc": "8 76976 00076 0"
+      },
+      {
+        "brand": "Archibald",
+        "codes": "All cans with codes K07Q61 1323A to K07Q61 1340A",
+        "product": "Désirée Session IPA",
+        "size": "4 x 473 ml",
+        "upc": "8 76976 00079 1"
+      }
+    ]
+  },
+  "82943": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Brown Rice",
+      "title": "Producers brand Brown Rice recalled due to presence of insects",
+      "updated": "2026-11-13",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/producers-brand-brown-rice-recalled-due-presence-insects"
+    },
+    "rows": [
+      {
+        "brand": "Producers",
+        "codes": "11/09/26, 13326PRM\n11/10/26, 13426PRM\n12/12/26, 16626PRM\n12/14/26, 16826PRM",
+        "product": "Brown Rice",
+        "size": "22.6 kg",
+        "upc": "0 72806 00225 0"
+      }
+    ]
+  },
+  "82958": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Wheat - Gluten",
+      "product": "Baba's Borscht Soup, Wardy's Bow Valley Beef Barley",
+      "title": "Soup Time brand Baba's Borscht Soup and Wardy's Bow Valley Beef Barley recalled due to undeclared wheat",
+      "updated": "2026-11-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/soup-time-brand-baba-s-borscht-soup-and-wardy-s-bow-valley-beef-barley-recalled-due"
+    },
+    "rows": [
+      {
+        "brand": "Soup Time",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Baba's Borscht Soup",
+        "size": "None",
+        "upc": "6 28250 50614 3"
+      },
+      {
+        "brand": "Soup Time",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Wardy's Bow Valley Beef Barley",
+        "size": "None",
+        "upc": "6 28250 50600 6"
+      }
+    ]
+  },
+  "82966": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Sesame seeds",
+      "product": "Kathi Rolls",
+      "title": "Certain Ashoka brand Kathi Rolls recalled due to undeclared sesame",
+      "updated": "2026-11-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-ashoka-brand-kathi-rolls-recalled-due-undeclared-sesame"
+    },
+    "rows": [
+      {
+        "brand": "Ashoka",
+        "codes": "All codes where sesame\nis not declared on the\nlabel",
+        "product": "Aloo Matar Kathi Roll",
+        "size": "200 g",
+        "upc": "8 901552 018777"
+      },
+      {
+        "brand": "Ashoka",
+        "codes": "All codes where sesame\nis not declared on the\nlabel",
+        "product": "Vegetable Kathi Roll",
+        "size": "200 g",
+        "upc": "8 901552 017893"
+      },
+      {
+        "brand": "Ashoka",
+        "codes": "All codes where sesame\nis not declared on the\nlabel",
+        "product": "Masala Paneer Kathi Roll",
+        "size": "200 g",
+        "upc": "8 901552 017909"
+      }
+    ]
+  },
+  "82967": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Peanut - Tree nut",
+      "product": "Dubai Chocolate Style Dessert - Dark (Pistachio-flavored frozen dessert coated with dark chocolate flavour glaze and “Kataifi”)",
+      "title": "Sorbelicious Dessert brand Dubai Chocolate Style Dessert - Dark recalled due to undeclared hazelnut and peanut",
+      "updated": "2026-11-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/sorbelicious-dessert-brand-dubai-chocolate-style-dessert-dark-recalled-due-undeclared"
+    },
+    "rows": [
+      {
+        "brand": "Sorbelicious Dessert",
+        "codes": "Best before 07.02.2028\nFrozen on 07.02.2026\nLot No. L226-065",
+        "product": "Dubai Chocolate Style Dessert - Dark (Pistachio-flavored frozen dessert coated with dark chocolate flavour glaze and “Kataifi”)",
+        "size": "600 ml",
+        "upc": "9 90006 10035 7"
       }
     ]
   },
