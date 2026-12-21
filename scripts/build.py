@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 
 from refresh_vehicle_history import CAMPAIGN_PATTERN, campaign_id
 from notice_history import publish as publish_history
+from food_labels import publish as publish_food_labels
 from seat_pages import build_seats
 from product_topics import publish_topics
 from public_pages import publish_pages
@@ -170,6 +171,7 @@ def main():
             shard.with_suffix('').write_bytes(gzip.decompress(shard.read_bytes()))
             shard.unlink()
         publish_history(ROOT,stage,snapshot,sources.retain)
+        publish_food_labels(ROOT, stage, snapshot, sources.retain)
         page = (stage / 'index.html').read_text(encoding='utf-8')
         page = page.replace("<!-- product-categories -->", publish_topics(stage, snapshot))
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)

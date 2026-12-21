@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Explore Canadian recalls by model, brand and date. Compare product notices with U.S. incident reports or chart complaints before a vehicle recall.",
+  "description": "Compare a food barcode and lot with selected Canadian recall notices. Search brands or vehicle models, chart issues and compare U.S. reports.",
   "category": "disclosures",
   "tags": [
     "health",
@@ -28,7 +28,13 @@
     "product incidents",
     "recall timelines",
     "saved search",
-    "revised notices"
+    "revised notices",
+    "UPC",
+    "lot code",
+    "barcode",
+    "food safety",
+    "best before",
+    "CFIA"
   ],
   "icon": "shield-alert",
   "url": "/recallradar/",
@@ -37,8 +43,8 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011.",
-    "cadence": "Daily notices, weekly child-seat source check and monthly vehicle history",
+    "detail": "Health Canada notices and recent Transport Canada recalls, with a separately dated archive of historical vehicle recalls. A separate reviewed Transport Canada set identifies child seats by exact model and manufacture date. U.S. CPSC recalls and warnings are separate from counts of SaferProducts reports by publication month. Monthly U.S. vehicle complaint counts by receipt or incident month accompany Canadian and U.S. recall campaigns for model years since 2011. A limited set of CFIA food notices includes individual package rows and dated stamps. Other non-archived food notices are searchable by title.",
+    "cadence": "Daily notices and batches of food tables, weekly child-seat source check and monthly vehicle history",
     "probes": [
       {
         "url": "https://coolcode.ca/recallradar/data-status.json",

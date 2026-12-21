@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#19221d">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; img-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'">
+<title>Compare a food package with Canadian recall notices · Recall Radar</title>
+<meta name="description" content="Check a barcode, lot or date against selected Canadian food recall tables. See the exact product row, what is missing and the official notice.">
+<link rel="canonical" href="https://coolcode.ca/recallradar/food/">
+<link rel="icon" type="image/svg+xml" href="../tool-icon.svg">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="./food.css">
+<script type="module" src="./food.mjs"></script>
+</head>
+<body data-tool-id="recallradar">
+<a class="skip" href="#main">Skip to package</a>
+<header><div class="wrap"><a href="../">← Recall Radar</a><a href="https://github.com/jsdyer/recallradar">Source code</a></div></header>
+<section class="hero"><div class="wrap">
+<div><b class="tag">Canadian food notices</b><h1>Check a package</h1>
+<p>Different lots can share a barcode. Compare your printed stamp with the dates and codes on the original notice.</p></div>
+<div class="sticker" aria-hidden="true"><span>LOT &nbsp; 0907L/THA</span><svg viewBox="0 0 113 24" focusable="false" aria-hidden="true"><path stroke="currentColor" stroke-width="1" d="M9.5 0v24M11.5 0v24M14.5 0v24M17.5 0v24M18.5 0v24M22.5 0v24M25.5 0v24M27.5 0v24M32.5 0v24M36.5 0v24M37.5 0v24M39.5 0v24M43.5 0v24M44.5 0v24M46.5 0v24M48.5 0v24M51.5 0v24M52.5 0v24M53.5 0v24M55.5 0v24M57.5 0v24M59.5 0v24M60.5 0v24M61.5 0v24M63.5 0v24M66.5 0v24M67.5 0v24M68.5 0v24M71.5 0v24M73.5 0v24M75.5 0v24M76.5 0v24M77.5 0v24M80.5 0v24M81.5 0v24M82.5 0v24M84.5 0v24M87.5 0v24M90.5 0v24M94.5 0v24M95.5 0v24M96.5 0v24M99.5 0v24M101.5 0v24M103.5 0v24"/></svg><span>5 283000 904980</span></div>
+</div></section>
+<main id="main" class="wrap">
+<div class="caution"><div><strong>Limited coverage.</strong> A missing or different code cannot confirm safety. If you suspect a recall, check the official instructions before using the product.</div>
+<a href="https://recalls-rappels.canada.ca/en">Check federal recalls →</a></div>
+<noscript>Enable JavaScript to compare package details, or use the federal recalls link above.</noscript>
+<p id="totals" class="facts"></p>
+<div class="workbench">
+<section class="ticket" aria-labelledby="labeltitle">
+<div class="top"><h2 id="labeltitle">Your label</h2><button class="plain" type="button" id="clear">Clear</button></div>
+<form id="check" autocomplete="off" novalidate>
+<label for="number">Barcode number</label>
+<input id="number" type="text" inputmode="numeric" maxlength="32" spellcheck="false" placeholder="UPC, EAN or GTIN" aria-describedby="number-note">
+<small id="number-note">Enter all digits, including leading zeros.</small>
+<button id="pick" type="button" class="photo">Scan barcode photo</button>
+<input type="file" id="photo" hidden accept="image/jpeg,image/png,image/webp" aria-label="Choose barcode image">
+<p id="scan-status" role="status" hidden></p>
+<label for="lot">Lot or printed code <small>Optional</small></label>
+<input id="lot" maxlength="90" spellcheck="false" placeholder="e.g. 0907L/THA">
+<div id="lens"></div>
+<label for="date">Date on the package <small>Optional</small></label>
+<input id="date" maxlength="64" spellcheck="false" placeholder="e.g. 2026 JL08">
+<small>Copy the date exactly, including spaces and slashes.</small>
+<div id="date-lens"></div>
+<p id="confirm" hidden role="status">Check the text against your photo. Correct any errors before comparing.</p>
+<p id="error" role="alert" hidden></p>
+<button id="submit" type="submit" disabled>Compare with notices →</button>
+</form>
+<p class="private">Photos and entries stay in this tab. Nothing is saved to your search list.</p>
+<a href="#browse">No barcode? Search by product ↓</a>
+</section>
+<section class="matches" id="results" aria-labelledby="result-title">
+<div class="top"><b class="tag" id="mode">Package comparison</b><a href="#method">Coverage ↓</a></div>
+<h2 id="result-title" tabindex="-1" role="status">Loading food notices…</h2>
+<p id="status"></p>
+<div id="examples" hidden><span>Compare sample lots</span><div id="presets"></div></div>
+<div id="cards"></div>
+</section>
+</div>
+<section id="browse" class="panel" aria-labelledby="browse-title">
+<div class="top"><h2 id="browse-title">Look up a food notice</h2><a href="../">Search all recalls →</a></div>
+<p>Some notices have no single barcode, or their tables could not be read. Search by name to find those too.</p>
+<label for="name">Brand, product, issue or notice ID</label>
+<input id="name" type="search" autocomplete="off" maxlength="100" placeholder="Try pistachio, flour or Aoun">
+<div class="top"><p id="count" role="status"></p><button type="button" id="reset-search" class="plain">Reset search</button></div>
+<div id="items-food"></div><button type="button" id="more" hidden>Show more notices</button>
+</section>
+<details id="method" class="panel"><summary>Coverage, dates and photo tips</summary>
+<p id="coverage"></p>
+<p>The daily <a href="https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3">Health Canada export</a> supplies notice titles and links. This page lists non-archived Canadian Food Inspection Agency entries. <a href="../">Recall Radar</a> also searches archived notices.</p>
+<p>We read selected “Affected products” tables on the linked federal pages in small batches. The date beside each row shows when we read it. If the export shows an edit, we withhold the old table until it can be read again. Some edits can occur between checks. Notices can change, and older lots can still be relevant.</p>
+<p>A number lookup checks the final digit and compares numeric barcodes of 8, 12, 13 or 14 digits after padding on the left with zeros. A variable code or a group of barcodes in a single field requires a manual check. Printed stamp comparisons look for your text in the same row, ignoring letter case and repeated spaces. They do not interpret date ranges, conditions or which pair of codes goes together.</p>
+<p>For a barcode photo, keep the bars straight and leave white space at both ends. Use a close-up of one code. Photos support UPC-A, EAN-8 and EAN-13. For printed text, crop to a single lot or date. Text recognition loads about 6 MB on first use. Always check the result against your label.</p>
+<p>Source material from the Government of Canada under the <a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a>. <a href="../cc-lens/NOTICE.txt">Photo reader credits</a>.</p>
+</details>
+<p>Also try <a href="/labelcompare/">Label Compare</a> for nutrition labels and <a href="/maplelabel/establishments/">Maple Label</a> for Canadian meat establishment numbers.</p>
+</main>
+<footer><p><a href="https://coolcode.ca/report/?tool=recallradar">Report an issue</a></p></footer>
+</body></html>

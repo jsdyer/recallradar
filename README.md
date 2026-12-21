@@ -1,6 +1,7 @@
 # Recall Radar
 
 <!-- coolcode:guide -->
+Open [Check a package](https://coolcode.ca/recallradar/food/) to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety.
 Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer.
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
 Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
@@ -8,6 +9,16 @@ For vehicles, search Transport Canada’s separate history by make, model and ye
 Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice.
 Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall.
 <!-- /coolcode:guide -->
+
+## Food package comparison
+
+The [food lookup](https://coolcode.ca/recallradar/food/) compares a typed or scanned barcode and optional stamp with individual rows in selected official notices. Two published records for the same Aoun 800 g product illustrate the difference between a product code and a lot ([November 2025](https://recalls-rappels.canada.ca/en/alert-recall/aoun-brand-tahineh-recalled-due-salmonella-2), [December 2025](https://recalls-rappels.canada.ca/en/alert-recall/aoun-brand-tahineh-recalled-due-salmonella-3)). The example is hidden when those exact fields are unavailable. For all notices, check the entire official row and instructions, including conditions on dates or undeclared ingredients.
+
+The daily Pages build derives the non-archived CFIA notice list from Health Canada’s [federal export](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3). It lacks structured UPC and lot fields. The standard-library reader in `scripts/food_labels.py` follows up to eight English recall pages per live build, covering up to 100 recent notices by update date plus selected examples. It accepts only a five-column affected-products table for the same notice ID and modification date. No attempt is made to infer combined rows, alternative formats or missing digits. Entries in `history/food-labels.json` are eligible for reuse for under 14 days, with a two-day interval for failed reads. A changed title, URL, product, issue or update date invalidates the retained table. The date shown for each table is its last successful read. Other edits can occur between captures. A skipped, expired or unreadable table leaves the official notice link searchable. The ordinary page build retains this file via the existing `history/` step. Offline builds reuse only records matching their input edition and never request new pages.
+
+The browser validates retail check digits and compares 8, 12, 13 and 14 digit GTINs with left padding. Single-barcode photos use a browser detector when available or an offline EAN-8, EAN-13 and UPC-A reader with repeated scan lines and a check digit. [Local Tesseract assets and notices](web/cc-lens/NOTICE.txt) support optional text extraction after the user selects a crop. Confirm every photo result before comparing. Values remain editable. Clearing, typing or reading a new image removes stale results. No camera stream, account, image upload, storage or third-party OCR service is used. Follow-up links open the public original records without transmitting the visitor’s entries.
+
+Run `python -m unittest discover -s tests`, `node --test tests/*.mjs` and `python scripts/build.py`. With the initial example tables present and Python Playwright installed, run `python tests/food_browser.py` on the built site to check a barcode image, actual local OCR, input privacy, two lots, invalid and unknown codes and narrow screens. Source and reuse information is linked on the food page.
 
 ## Saved searches and recorded edits
 
