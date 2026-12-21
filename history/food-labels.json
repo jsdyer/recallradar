@@ -82,6 +82,134 @@
       }
     ]
   },
+  "82637": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Mint Chip Non-Dairy Frozen Dessert",
+      "title": "Nora's brand Mint Chip Non-Dairy Frozen Dessert recalled due to undeclared peanut",
+      "updated": "2026-10-08",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/nora-s-brand-mint-chip-non-dairy-frozen-dessert-recalled-due-undeclared-peanut"
+    },
+    "rows": [
+      {
+        "brand": "Nora's",
+        "codes": "TG-BF093T\nBBD:03APR2028",
+        "product": "Mint Chip Non-Dairy Frozen Dessert",
+        "size": "500 mL",
+        "upc": "6 27843 81424 5"
+      }
+    ]
+  },
+  "82733": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Mustard",
+      "product": "Shrimp Ring with Mild Cocktail Sauce and Black Tiger Shrimp with Mild Cocktail Sauce",
+      "title": "SeaQuest brand Shrimp Ring with Mild Cocktail Sauce and President's Choice brand Black Tiger Shrimp with Mild Cocktail Sauce recalled due to undeclared mustard",
+      "updated": "2026-10-06",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/seaquest-brand-shrimp-ring-mild-cocktail-sauce-and-president-s-choice-brand-black"
+    },
+    "rows": [
+      {
+        "brand": "President's Choice",
+        "codes": "BEST BEFORE:\n2026 OC 06, 2026 OC 07",
+        "product": "Black Tiger Shrimp with Mild Cocktail Sauce",
+        "size": "568 g",
+        "upc": "0 60383 18048 5"
+      },
+      {
+        "brand": "SeaQuest",
+        "codes": "BEST BEFORE\n2026 NO 05, 2026 NO\n06, 2026 NO 26, 2026\nNO 27, 2027 MR 04,\n2027 AL 27, 2027 MA 07,\n2027 JN 10, 2027 JN 11,\n2027 JN 15, 2027 JL 13",
+        "product": "Shrimp Ring with Mild Cocktail Sauce",
+        "size": "454 g",
+        "upc": "0 60383 18047 8"
+      }
+    ]
+  },
+  "82738": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Sesame seeds",
+      "product": "Masala Paneer Kathi Roll",
+      "title": "Ashoka brand Masala Paneer Kathi Roll recalled due to undeclared sesame",
+      "updated": "2026-10-07",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/ashoka-brand-masala-paneer-kathi-roll-recalled-due-undeclared-sesame"
+    },
+    "rows": [
+      {
+        "brand": "Ashoka",
+        "codes": "Best before : 2027 MR 25, B.NO. : 25 C V",
+        "product": "Masala Paneer Kathi Roll",
+        "size": "200 g",
+        "upc": "8 901552 017909"
+      }
+    ]
+  },
+  "82741": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Non harmful (quality or spoilage)",
+      "product": "Grapefruit Paloma Agave Spirit Cocktail and Raspberry Lemonade Alcoholic Beverage",
+      "title": "Bahía Paloma brand Grapefruit Paloma Agave Spirit Cocktail and Easy Vodka brand Raspberry Lemonade Alcoholic Beverage recalled due to spoilage",
+      "updated": "2026-10-07",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/bahia-paloma-brand-grapefruit-paloma-agave-spirit-cocktail-and-easy-vodka-brand"
+    },
+    "rows": [
+      {
+        "brand": "Bahía Paloma",
+        "codes": "PO 21-JUL-2026",
+        "product": "Grapefruit Paloma Agave Spirit Cocktail",
+        "size": "355 mL,\n4 x 355 mL",
+        "upc": "8 13273 00302 5"
+      },
+      {
+        "brand": "Easy Vodka",
+        "codes": "PO 03-JUN-2026\nPO 24-JUN-2026",
+        "product": "Raspberry Lemonade Alcoholic Beverage",
+        "size": "355 mL,\n4 x 355 mL",
+        "upc": "8 13273 00221 9"
+      }
+    ]
+  },
+  "82751": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "English-Style Gingersnap Cookies",
+      "title": "President’s Choice brand English-Style Gingersnap Cookies recalled due to metal wire",
+      "updated": "2026-10-08",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/president-s-choice-brand-english-style-gingersnap-cookies-recalled-due-metal-wire"
+    },
+    "rows": [
+      {
+        "brand": "President's Choice",
+        "codes": "Best Before Dates: 2027\nFE 08; and 2027 MR 14",
+        "product": "English-Style Gingersnap Cookies",
+        "size": "350 g",
+        "upc": "0 60383 76819 5"
+      }
+    ]
+  },
+  "82752": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Mustard",
+      "product": "\"Poulet Tandoori\"",
+      "title": "Kara Food brand Poulet Tandoori recalled due to undeclared mustard",
+      "updated": "2026-10-09",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/kara-food-brand-poulet-tandoori-recalled-due-undeclared-mustard"
+    },
+    "rows": [
+      {
+        "brand": "Kara Food",
+        "codes": "All codes where mustard is\nnot declared on the label.",
+        "product": "\"Poulet Tandoori\"",
+        "size": "10 kg",
+        "upc": "None"
+      }
+    ]
+  },
   "82762": {
     "checked": "2026-12-21",
     "edition": {
@@ -1510,6 +1638,25 @@
       }
     ]
   },
+  "83132": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Hot Date Hummus",
+      "title": "Hanes Hummus brand Hot Date Hummus recalled due to undeclared peanut",
+      "updated": "2026-12-18",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/hanes-hummus-brand-hot-date-hummus-recalled-due-undeclared-peanut"
+    },
+    "rows": [
+      {
+        "brand": "Hanes Hummus",
+        "codes": "2026169",
+        "product": "Hot Date Hummus",
+        "size": "283 g",
+        "upc": "6 27843 60828 8"
+      }
+    ]
+  },
   "83133": {
     "checked": "2026-12-21",
     "edition": {
@@ -1526,6 +1673,39 @@
         "product": "Spicy Chili Sauce",
         "size": "450 g",
         "upc": "6 958031 501611"
+      }
+    ]
+  },
+  "83137": {
+    "checked": "2026-12-21",
+    "edition": {
+      "issue": "Milk",
+      "product": "Our Arancinis – Dried Tomatoes and Basil",
+      "title": "État Végétal brand Our Arancinis – Dried Tomatoes and Basil recalled due to undeclared milk",
+      "updated": "2026-12-18",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/etat-vegetal-brand-our-arancinis-dried-tomatoes-and-basil-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "État Végétal",
+        "codes": "Sell By 20270520\n26140",
+        "product": "Our Arancinis – Dried Tomatoes and Basil",
+        "size": "300 g",
+        "upc": "6 28942 13588 0"
+      },
+      {
+        "brand": "État Végétal",
+        "codes": "Sell By 20270520\n26140",
+        "product": "Our Arancinis – Dried Tomatoes and Basil",
+        "size": "1 kg",
+        "upc": "6 28942 13586 6"
+      },
+      {
+        "brand": "État Végétal",
+        "codes": "BB: 2027 MA 20\nLot: 26140",
+        "product": "Arancinis - Tomatoes",
+        "size": "5 kg",
+        "upc": "00990312070115"
       }
     ]
   }
