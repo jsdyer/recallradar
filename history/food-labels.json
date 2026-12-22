@@ -37,6 +37,214 @@
       }
     ]
   },
+  "78484": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Sandwiches",
+      "title": "Various brands of sandwiches recalled due to Listeria monocytogenes",
+      "updated": "2026-09-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-sandwiches-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Turkey & Bacon Sub",
+        "size": "200 g",
+        "upc": "8 77838 00217 5"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Ham & Cheddar Sandwich",
+        "size": "195 g",
+        "upc": "8 77838 00200 7"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Turkey & Monterey Jack Sandwich",
+        "size": "195 g",
+        "upc": "8 77838 00204 5"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Turkey Club Croissant",
+        "size": "205 g",
+        "upc": "8 77838 00703 3"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Ham & Turkey Croissant Pack",
+        "size": "174 g",
+        "upc": "8 77838 00198 7"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Ham & Swiss Croissant",
+        "size": "174 g",
+        "upc": "8 77838 48488 9"
+      },
+      {
+        "brand": "Spyhill",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Cold Cut & Mozzarella Sub",
+        "size": "175 g",
+        "upc": "None"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Ham & Cheese Sub",
+        "size": "220 g",
+        "upc": "8 77838 48480 3"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Hungryman Sub",
+        "size": "240 g",
+        "upc": "8 77838 48429 2"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Ham & Turkey Croissant Pack",
+        "size": "174 g",
+        "upc": "8 77838 00198 7"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Ham & Cheddar Sandwich",
+        "size": "195 g",
+        "upc": "8 77838 00200 7"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Turkey & Monterey Jack Sandwich",
+        "size": "195 g",
+        "upc": "8 77838 00204 5"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Turkey Bacon Sub",
+        "size": "215 g",
+        "upc": "8 77838 48482 7"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Assorted Cold Cut Sub",
+        "size": "255 g",
+        "upc": "8 77838 48481 0"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Ham & Cheddar with Pineapple Aioli",
+        "size": "200 g",
+        "upc": "8 77838 48468 1"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Italian Sub",
+        "size": "200 g",
+        "upc": "8 77838 48421 6"
+      },
+      {
+        "brand": "Fresh & Local",
+        "codes": "All best before dates up to and including 26 SE 20",
+        "product": "Ham & Swiss Croissant",
+        "size": "174 g",
+        "upc": "8 77838 48488 9"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Ultimate Sub",
+        "size": "232 g",
+        "upc": "0 62375 05443 9"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Half Ultimate Sub",
+        "size": "145 g",
+        "upc": "0 62375 05479 8"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Brie, Fig & Turkey Naan",
+        "size": "145 g",
+        "upc": "0 62375 05495 8"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Ham & Turkey Croissant",
+        "size": "174 g",
+        "upc": "0 62375 05475 0"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Ham & Monterey Jack Sandwich",
+        "size": "205 g",
+        "upc": "0 62375 05449 1"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Smoked Turkey Sandwich",
+        "size": "205 g",
+        "upc": "0 62375 05451 4"
+      },
+      {
+        "brand": "None",
+        "codes": "All best before dates up to and including 26 SE 17",
+        "product": "Turkey & Bacon Sub",
+        "size": "235 g",
+        "upc": "0 62375 05449 3"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Ham & Swiss Sandwich",
+        "size": "185 g",
+        "upc": "6 28242 49002 3"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Turkey & Cheese Sandwich",
+        "size": "170 g",
+        "upc": "6 28242 49006 1"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Deli Delight Sub",
+        "size": "260 g",
+        "upc": "6 28242 49024 5"
+      },
+      {
+        "brand": "Fresh Bites",
+        "codes": "All best before dates up to and including 26 SE 19",
+        "product": "Ultimate Sub",
+        "size": "215 g",
+        "upc": "6 28242 49007 8"
+      }
+    ]
+  },
   "81287": {
     "checked": "2026-12-21",
     "edition": {
@@ -82,6 +290,58 @@
       }
     ]
   },
+  "82630": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Gluten - Wheat",
+      "product": "Veggie Chips (Bell Pepper Chips)",
+      "title": "Momchipz brand Veggie Chips (Bell Pepper Chips) recalled due to undeclared wheat",
+      "updated": "2026-09-16",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/momchipz-brand-veggie-chips-bell-pepper-chips-recalled-due-undeclared-wheat"
+    },
+    "rows": [
+      {
+        "brand": "Momchipz",
+        "codes": "Best Before: 2026\nAUGUST 31",
+        "product": "Veggie Chips (Bell Pepper Chips)",
+        "size": "85 g",
+        "upc": "6 28634 44218 0"
+      }
+    ]
+  },
+  "82632": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Staphylococcus aureus",
+      "product": "Frozen cooked lobster meat",
+      "title": "R.J. King Fisheries Ltd. and Moncton Fish Market brand frozen cooked lobster meat recalled due to Staphylococcus aureus",
+      "updated": "2026-09-22",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/rj-king-fisheries-ltd-and-moncton-fish-market-brand-frozen-cooked-lobster-meat"
+    },
+    "rows": [
+      {
+        "brand": "R.J. King Fisheries Ltd.",
+        "codes": "Frozen on: 05/12/26, Best Before Date: 05/12/28;\nFrozen on: 05/15/26, Best Before Date: 05/15/28;\nFrozen on: 05/18/26, Best Before Date: 05/18/28;\nFrozen on: 05/19/26, Best Before Date: 05/19/28",
+        "product": "Frozen Cooked Lobster Meat CK",
+        "size": "1 pound",
+        "upc": "None"
+      },
+      {
+        "brand": "R.J. King Fisheries Ltd.",
+        "codes": "Frozen on: 05/12/26, Best Before Date: 05/12/28;\nFrozen on: 05/15/26, Best Before Date: 05/15/28;\nFrozen on: 05/18/26, Best Before Date: 05/18/28;\nFrozen on: 05/19/26, Best Before Date: 05/19/28",
+        "product": "Frozen Cooked Lobster Meat CK",
+        "size": "2 pound",
+        "upc": "None"
+      },
+      {
+        "brand": "Moncton Fish Market",
+        "codes": "Production: 2026/MA/12, Best Before: 2028/MA/12\nProduction: 2026/MA/15, Best Before: 2028/MA/15\nProduction: 2026/MA/18, Best Before: 2028/MA/18\nProduction: 2026/MA/19, Best Before: 2028/MA/19",
+        "product": "Frozen Cooked Lobster Claw and Knuckle Meat",
+        "size": "1 pound",
+        "upc": "None"
+      }
+    ]
+  },
   "82637": {
     "checked": "2026-12-21",
     "edition": {
@@ -98,6 +358,108 @@
         "product": "Mint Chip Non-Dairy Frozen Dessert",
         "size": "500 mL",
         "upc": "6 27843 81424 5"
+      }
+    ]
+  },
+  "82638": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Soy",
+      "product": "Gluten Free Black Garlic (Marinade)",
+      "title": "Europena brand Gluten Free Black Garlic (Marinade) recalled due to undeclared soy",
+      "updated": "2026-09-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/europena-brand-gluten-free-black-garlic-marinade-recalled-due-undeclared-soy"
+    },
+    "rows": [
+      {
+        "brand": "Europena",
+        "codes": "Lot #471\nBest if Used by 02/08/2028",
+        "product": "Gluten Free Black Garlic (Marinade)",
+        "size": "4 L",
+        "upc": "8 82879 00330 2"
+      }
+    ]
+  },
+  "82641": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Mustard",
+      "product": "Mayonnaise",
+      "title": "Heinz brand Real Mayonnaise single serve units recalled due to undeclared mustard",
+      "updated": "2026-09-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/heinz-brand-real-mayonnaise-single-serve-units-recalled-due-undeclared-mustard"
+    },
+    "rows": [
+      {
+        "brand": "Heinz",
+        "codes": "None",
+        "product": "Real Mayonnaise",
+        "size": "12.5 ml",
+        "upc": "None"
+      },
+      {
+        "brand": "Heinz",
+        "codes": "5 7000 0667200",
+        "product": "Mayonnaise",
+        "size": "6.25 L (500 x 12.5 ml)",
+        "upc": "Best Before 2027/3/27\nBest Before 2027/3/28"
+      }
+    ]
+  },
+  "82645": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Staphylococcus aureus",
+      "product": "Caciotta Peperoncino Cheese",
+      "title": "Yotvata brand Caciotta Peperoncino Cheese recalled due to Staphylococcus aureus",
+      "updated": "2026-09-18",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/yotvata-brand-caciotta-peperoncino-cheese-recalled-due-staphylococcus-aureus"
+    },
+    "rows": [
+      {
+        "brand": "Yotvata",
+        "codes": "LUG 26\nBest Before\n31-05-2027",
+        "product": "Caciotta Peperoncino Cheese",
+        "size": "250 g",
+        "upc": "8 00395 0003017"
+      }
+    ]
+  },
+  "82648": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Salted Caramel Non-dairy Frozen Dessert, Cashew Base",
+      "title": "So Delicious Dairy Free brand Salted Caramel Non-dairy Frozen Dessert, Cashew Base recalled due to plastic-like and gravel-like fragments",
+      "updated": "2026-09-22",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/so-delicious-dairy-free-brand-salted-caramel-non-dairy-frozen-dessert-cashew-base"
+    },
+    "rows": [
+      {
+        "brand": "So Delicious Dairy Free",
+        "codes": "BB: 8 SEP 2027\nBB: 15 OCT 2027\nBB: 16 OCT 2027\nBB: 3 FEB 2028\nBB: 25 FEB 2028\nBB: 30 MAR 2028\nBB: 31 MAR 2028",
+        "product": "Salted Caramel Non-dairy Frozen Dessert, Cashew Base",
+        "size": "500 mL",
+        "upc": "7 44473 27613 4"
+      }
+    ]
+  },
+  "82658": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Dried Lemongrass",
+      "title": "Richters brand Dried Lemongrass recalled due to presence of stones",
+      "updated": "2026-09-23",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/richters-brand-dried-lemongrass-recalled-due-presence-stones"
+    },
+    "rows": [
+      {
+        "brand": "Richters",
+        "codes": "Lot# 32078",
+        "product": "Lemongrass - Dried Herb - Cut - Organic",
+        "size": "Variable",
+        "upc": "N/A"
       }
     ]
   },
