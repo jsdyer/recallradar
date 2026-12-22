@@ -290,6 +290,181 @@
       }
     ]
   },
+  "82604": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Milk",
+      "product": "Vegan Protein Puff Chili & Lime Flavored",
+      "title": "Smarter Snacks brand Vegan Protein Puff Chili & Lime Flavored recalled due to undeclared milk",
+      "updated": "2026-09-05",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/smarter-snacks-brand-vegan-protein-puff-chili-lime-flavored-recalled-due-undeclared"
+    },
+    "rows": [
+      {
+        "brand": "Smarter Snacks",
+        "codes": "Best before: 11/08/2026\nLot No.: SS223\nBest before: 20/04/2027\nLot No.: SS110",
+        "product": "Vegan Protein Puff Chili & Lime Flavored",
+        "size": "50 g",
+        "upc": "8 684041 306837"
+      }
+    ]
+  },
+  "82605": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Soy",
+      "product": "Meal Starters Black Garlic Chicken Breast products",
+      "title": "Rossdown Farms & Natural Foods brand Meal Starters Black Garlic Chicken Breast products recalled due to undeclared soy",
+      "updated": "2026-09-11",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/rossdown-farms-natural-foods-brand-meal-starters-black-garlic-chicken-breast-products"
+    },
+    "rows": [
+      {
+        "brand": "Rossdown Farms & Natural Foods",
+        "codes": "2461263\n2461267\n2461277",
+        "product": "Meal Starters Black Garlic Chicken Breast",
+        "size": "350 g",
+        "upc": "6 28000 60073 2"
+      },
+      {
+        "brand": "Rossdown Farms & Natural Foods",
+        "codes": "2461263\n2461272",
+        "product": "Meal Starters Black Garlic Chicken Breast Chunks",
+        "size": "840 g",
+        "upc": "6 28000 60094 7"
+      },
+      {
+        "brand": "Rossdown Farms & Natural Foods",
+        "codes": "2461266\n2461267\n2461270",
+        "product": "Meal Starters Black Garlic Chicken Breast Skewers",
+        "size": "350 g",
+        "upc": "6 28000 60032 9"
+      }
+    ]
+  },
+  "82606": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Mild Ssamjang Original Seasoned Soybean Paste",
+      "title": "Ofood brand Mild Ssamjang Original Seasoned Soybean Paste recalled due to improperly declared peanut",
+      "updated": "2026-09-08",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/ofood-brand-mild-ssamjang-original-seasoned-soybean-paste-recalled-due-improperly"
+    },
+    "rows": [
+      {
+        "brand": "Ofood",
+        "codes": "All codes where peanut is not declared on the bilingual label.",
+        "product": "Mild Ssamjang Original Seasoned Soybean Paste",
+        "size": "170 g",
+        "upc": "8 801052 048192"
+      },
+      {
+        "brand": "Ofood",
+        "codes": "All codes where peanut is not declared on the bilingual label.",
+        "product": "Mild Ssamjang Original Seasoned Soybean Paste",
+        "size": "500 g",
+        "upc": "8 801052 048215"
+      },
+      {
+        "brand": "Ofood",
+        "codes": "All codes where peanut is not declared on the bilingual label.",
+        "product": "Mild Ssamjang Original Seasoned Soybean Paste",
+        "size": "1 kg",
+        "upc": "8 801052 048208"
+      }
+    ]
+  },
+  "82611": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Salmonella",
+      "product": "Roasted Lemon N’ Chilli Peanuts",
+      "title": "PK brand Roasted Lemon N’ Chilli Peanuts recalled due to Salmonella",
+      "updated": "2026-09-11",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/pk-brand-roasted-lemon-n-chilli-peanuts-recalled-due-salmonella"
+    },
+    "rows": [
+      {
+        "brand": "PK",
+        "codes": "BB: 2027/JN/30*\nBatch no: CN94",
+        "product": "Roasted Lemon N’ Chilli Peanuts",
+        "size": "65 g",
+        "upc": "6 28998 00124 5"
+      }
+    ]
+  },
+  "82621": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Egg",
+      "product": "Chicken Burgers, Maple & Brown Sugar Bacon Wrapped Chicken bites",
+      "title": "Co-op Gold brand Frozen Chicken Products recalled due to undeclared egg",
+      "updated": "2026-09-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/co-op-gold-brand-frozen-chicken-products-recalled-due-undeclared-egg"
+    },
+    "rows": [
+      {
+        "brand": "Co-op Gold",
+        "codes": "BB 2027-JN-18 LOT\n100808; 2027-JL-02 LOT\n101118; 2027-JL-22\nLOT: 101600",
+        "product": "Chicken Burgers",
+        "size": "904 g",
+        "upc": "0 57316 21795 0"
+      },
+      {
+        "brand": "Co-op Gold",
+        "codes": "BB 2027-JN-03 LOT\n100449",
+        "product": "Maple & Brown Sugar Bacon Wrapped Chicken Bites",
+        "size": "360 g",
+        "upc": "0 57316 21861 2"
+      }
+    ]
+  },
+  "82622": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Chicken Breast Strips",
+      "title": "Olymel brand Chicken Breast Strips recalled due to Listeria monocytogenes",
+      "updated": "2026-09-11",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/olymel-brand-chicken-breast-strips-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Olymel",
+        "codes": "Best Before: 2026 OC 10",
+        "product": "Chicken Breast Strips",
+        "size": "2 x 175 g",
+        "upc": "0 69094 63596 3"
+      }
+    ]
+  },
+  "82629": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Chopped Walnuts",
+      "title": "no name brand chopped walnuts recalled due to shell fragments",
+      "updated": "2026-09-15",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/no-name-brand-chopped-walnuts-recalled-due-shell-fragments"
+    },
+    "rows": [
+      {
+        "brand": "no name",
+        "codes": "BEST BEFORE 2027 FE\n13; Lot#:B6133 RB SF\nHH:MM\nBEST BEFORE 2027 JA\n28; Lot#:B6118 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n03; Lot#:B6154 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n05; Lot#:B6156 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n22; Lot#:B6173 RB SF\nHH:MM\nBEST BEFORE 2027 AP\n06; Lot#:B6187 RB SF\nHH:MM\nBEST BEFORE 2027 JL\n24; Lot#:B6205 RB SF\nHH:MM",
+        "product": "chopped walnuts",
+        "size": "400 g",
+        "upc": "0 60383 01845 0"
+      },
+      {
+        "brand": "no name",
+        "codes": "BEST BEFORE 2027 JA\n30; Lot#:B6120 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n01; Lot#:B6152 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n17; Lot#:B6168 RB SF\nHH:MM\nBEST BEFORE 2027 MR\n24; Lot#:B6175 RB SF\nHH:MM",
+        "product": "chopped walnuts",
+        "size": "100 g",
+        "upc": "0 60383 64384 3"
+      }
+    ]
+  },
   "82630": {
     "checked": "2026-12-22",
     "edition": {
@@ -306,6 +481,32 @@
         "product": "Veggie Chips (Bell Pepper Chips)",
         "size": "85 g",
         "upc": "6 28634 44218 0"
+      }
+    ]
+  },
+  "82631": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Norovirus",
+      "product": "Frozen whole raspberries",
+      "title": "Alasko brand frozen whole raspberries recalled due to norovirus",
+      "updated": "2026-09-15",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/alasko-brand-frozen-whole-raspberries-recalled-due-norovirus"
+    },
+    "rows": [
+      {
+        "brand": "Alasko",
+        "codes": "PO#138602\nLOT# SY25314\nBB: 2027-NO-10",
+        "product": "Whole Raspberries (frozen)",
+        "size": "1 kg",
+        "upc": "6 95058 00205 4"
+      },
+      {
+        "brand": "Alasko",
+        "codes": "#Lot: SY25314\nP.O: 138602\nBB: 2027-NO-10",
+        "product": "IQF Whole Raspberries",
+        "size": "5 kg (5 x 1 kg)",
+        "upc": "1 069505 800205 1"
       }
     ]
   },
