@@ -18,6 +18,17 @@
       }
     ]
   },
+  "78239": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Salmonella",
+      "product": "Pistachios and pistachio-containing products",
+      "title": "Various pistachios and pistachio-containing products recalled due to Salmonella",
+      "updated": "2026-09-04",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-pistachios-and-pistachio-containing-products-recalled-due-salmonella-5"
+    },
+    "rows": []
+  },
   "78452": {
     "checked": "2026-12-21",
     "edition": {
@@ -287,6 +298,265 @@
         "product": "Tahineh – Ground Sesame 100%",
         "size": "800 g",
         "upc": "5 283000 904980"
+      }
+    ]
+  },
+  "82522": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Walnut Soft Candy with Black Sesame",
+      "title": "OneTang brand Walnut Soft Candy with Black Sesame recalled due to presence of stones",
+      "updated": "2026-08-21",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/onetang-brand-walnut-soft-candy-black-sesame-recalled-due-presence-stones"
+    },
+    "rows": [
+      {
+        "brand": "OneTang",
+        "codes": "Best before:\n2027/MAY/02",
+        "product": "Walnut Soft Candy with Black Sesame",
+        "size": "160 g",
+        "upc": "6 954427 522321"
+      }
+    ]
+  },
+  "82523": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Egg - Fish - Gluten - Soy - Wheat",
+      "product": "Seafood Medley",
+      "title": "Kim Phat brand Seafood Medley recalled due to undeclared egg, fish, soy, and wheat",
+      "updated": "2026-08-21",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/kim-phat-brand-seafood-medley-recalled-due-undeclared-egg-fish-soy-and-wheat"
+    },
+    "rows": [
+      {
+        "brand": "Kim Phat",
+        "codes": "Production Date: 25/08/16\nBest Before Date: 27/08/15",
+        "product": "Seafood Medley",
+        "size": "500 g",
+        "upc": "6 28790 00196 2"
+      }
+    ]
+  },
+  "82538": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Extraneous Material",
+      "product": "Pistachio Matcha Spread and Almond Cardamom Spread",
+      "title": "Allo simonne brand Pistachio Matcha Spread and Almond Cardamom Spread recalled due to pieces of glass",
+      "updated": "2026-08-27",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/allo-simonne-brand-pistachio-matcha-spread-and-almond-cardamom-spread-recalled-due"
+    },
+    "rows": [
+      {
+        "brand": "allo simonne",
+        "codes": "14-104-26 BB 10/27",
+        "product": "Pistachio Matcha Spread",
+        "size": "220 g",
+        "upc": "6 28437 31056 1"
+      },
+      {
+        "brand": "allo simonne",
+        "codes": "7-104-26 BB 10/27",
+        "product": "Almond Cardamom Spread",
+        "size": "220 g",
+        "upc": "6 28437 31007 3"
+      }
+    ]
+  },
+  "82572": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Egg",
+      "product": "Smashed 100% Chicken Burgers",
+      "title": "Compliments brand Smashed 100% Chicken Burgers recalled due to undeclared egg",
+      "updated": "2026-08-31",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/compliments-brand-smashed-100-chicken-burgers-recalled-due-undeclared-egg-0"
+    },
+    "rows": [
+      {
+        "brand": "Compliments",
+        "codes": "All codes where egg is not declared on the label.",
+        "product": "Smashed 100% Chicken Burgers",
+        "size": "680 (8 x 84 g) g",
+        "upc": "0 55742 58333 5"
+      }
+    ]
+  },
+  "82581": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Cheese",
+      "title": "Coaticook brand Aged Cheddar Cheese recalled due to Listeria monocytogenes",
+      "updated": "2026-09-01",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/coaticook-brand-aged-cheddar-cheese-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Coaticook",
+        "codes": "Best Before : 03AU27",
+        "product": "Aged Cheddar Cheese \"1 an\"",
+        "size": "1.15 kg",
+        "upc": "00059263642519"
+      },
+      {
+        "brand": "Coaticook",
+        "codes": "Best Before : 03AU27",
+        "product": "Aged Cheddar Cheese \"1 an\"",
+        "size": "2.27 kg",
+        "upc": "00059263645015"
+      }
+    ]
+  },
+  "82597": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Milk",
+      "product": "Buns and dumplings",
+      "title": "Ten Ten Dim Sum brand buns and dumplings recalled due to undeclared milk",
+      "updated": "2026-09-04",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/ten-ten-dim-sum-brand-buns-and-dumplings-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 19, 2026 to September 2, 2026 inclusively.",
+        "product": "Vegetable & Pork Bun",
+        "size": "520 g",
+        "upc": "8 71942 00813 9"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 19, 2026 to September 2, 2026 inclusively.",
+        "product": "B.B.Q. Pork Bun",
+        "size": "520 g",
+        "upc": "8 71942 00815 3"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 19, 2026 to September 2, 2026 inclusively.",
+        "product": "Leeks & Pork Bun",
+        "size": "520 g",
+        "upc": "8 71942 00816 0"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 19, 2026 to September 2, 2026 inclusively.",
+        "product": "Preserved Vegetable & Pork Bun",
+        "size": "520 g",
+        "upc": "8 71942 00817 7"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 19, 2026 to September 2, 2026 inclusively.",
+        "product": "Pork Bun",
+        "size": "520 g",
+        "upc": "8 71942 00819 1"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Chinese Cabbage Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00001 0"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Leek Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00002 7"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork, Chinese Cabbage & Leek Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00003 4"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Celery Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00006 5"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Green Onion Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00007 2"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Leek, Egg & Vermicelli Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00008 9"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork, Leek & Egg Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00009 6"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork, Egg, Fungus & Chinese Cabbage Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00010 2"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Cabbage Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00017 1"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pork & Dill Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00027 0"
+      },
+      {
+        "brand": "Ten Ten Dim Sum",
+        "codes": "All best before dates from August 3, 2027 to August 17, 2027 inclusively.",
+        "product": "Pickled Cabbage & Pork Dumpling",
+        "size": "800 g",
+        "upc": "8 71942 00031 7"
+      }
+    ]
+  },
+  "82603": {
+    "checked": "2026-12-22",
+    "edition": {
+      "issue": "Tree nut",
+      "product": "Pesto",
+      "title": "Cucina d'Oro brand Pesto recalled due to improperly declared cashew",
+      "updated": "2026-09-04",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/cucina-oro-brand-pesto-recalled-due-improperly-declared-cashew"
+    },
+    "rows": [
+      {
+        "brand": "Cucina d'Oro",
+        "codes": "B.LM 356\nP: 12/22/2023\nE: 01/03/2027",
+        "product": "Pesto",
+        "size": "212 ml",
+        "upc": "8 51119 10030 9"
+      },
+      {
+        "brand": "Cucina d'Oro",
+        "codes": "Lot K085\nP: 03/26/2026\nE: 03/26/2029",
+        "product": "Pesto",
+        "size": "212 ml",
+        "upc": "8 51119 00129 3"
       }
     ]
   },
