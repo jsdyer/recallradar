@@ -301,6 +301,175 @@
       }
     ]
   },
+  "82462": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Gluten - Wheat",
+      "product": "Veggie Chips (Broccoli Florets & Cauliflower)",
+      "title": "Momchipz brand Veggie Chips (Broccoli Florets & Cauliflower) recalled due to undeclared wheat",
+      "updated": "2026-08-21",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/momchipz-brand-veggie-chips-broccoli-florets-cauliflower-recalled-due-undeclared-wheat"
+    },
+    "rows": []
+  },
+  "82492": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Mustard",
+      "product": "Cooked Turkey Breast Roast Honey & Dijon",
+      "title": "Olymel brand Cooked Turkey Breast Roast Honey & Dijon recalled due to incorrect labelling and undeclared mustard",
+      "updated": "2026-08-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/olymel-brand-cooked-turkey-breast-roast-honey-dijon-recalled-due-incorrect-labelling"
+    },
+    "rows": [
+      {
+        "brand": "Olymel",
+        "codes": "Best Before 2026AU20 EST354",
+        "product": "Cooked Turkey Breast Roast Honey & Dijon",
+        "size": "Approximately 3.2 kg",
+        "upc": "9 0065137 58892 3"
+      }
+    ]
+  },
+  "82493": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "E. Coli - non-pathogenic",
+      "product": "Certain cheese products",
+      "title": "Various brands of cheese products recalled due to generic E. coli",
+      "updated": "2026-08-17",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-cheese-products-recalled-due-generic-e-coli"
+    },
+    "rows": [
+      {
+        "brand": "Bianca Murgia",
+        "codes": "12Aug26; 60720330E",
+        "product": "Burrantina Pugliese - Fresh Stretched Cheese with Cream",
+        "size": "100 g",
+        "upc": "8 050616 051097"
+      },
+      {
+        "brand": "Longo's Curato",
+        "codes": "6072033E; 12Aug26",
+        "product": "Burrata Soft Fresh Cheese",
+        "size": "100 g",
+        "upc": "7 72468 00461 5"
+      },
+      {
+        "brand": "Bianca Murgia",
+        "codes": "12Aug26; 60720330E 8",
+        "product": "Burratina Pugliese - Fresh Stretched Cheese with Cream",
+        "size": "125 g",
+        "upc": "8 050616 050502"
+      },
+      {
+        "brand": "Bianca Murgia",
+        "codes": "Best Before: 12Aug26\nLot code: 60720330E",
+        "product": "Burratina Pugliese - Fresh Stretched Cheese with Cream",
+        "size": "200 g",
+        "upc": "8 050616 056597"
+      },
+      {
+        "brand": "Sapori Coratini",
+        "codes": "60720330E; 12/08/2026",
+        "product": "Stracciatella - Fresh Filata with a Heart of Cream",
+        "size": "200 g",
+        "upc": "8 050616 056047"
+      },
+      {
+        "brand": "Bianca Murgia",
+        "codes": "Best Before: 12Aug26\nLot code: 60720330E",
+        "product": "Burratina Pugliese al Tartufo - Fresh Stretched Cheese with Cream and Truffles",
+        "size": "125 g",
+        "upc": "8 050616 051127"
+      }
+    ]
+  },
+  "82506": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Wheat",
+      "product": "Vegetarian beef, Preserved beancurd",
+      "title": "Wu Xian Zhai brand Vegetarian beef and Preserved beancurd recalled due to undeclared wheat",
+      "updated": "2026-08-19",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/wu-xian-zhai-brand-vegetarian-beef-and-preserved-beancurd-recalled-due-undeclared"
+    },
+    "rows": [
+      {
+        "brand": "Wu Xian Zhai",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Vegetarian Beef (Five spices flavor)",
+        "size": "108 g",
+        "upc": "6 924878 900580"
+      },
+      {
+        "brand": "Wu Xian Zhai",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Vegetarian Beef (Numb & spicy flavor)",
+        "size": "108 g",
+        "upc": "6 924878 900573"
+      },
+      {
+        "brand": "Wu Xian Zhai",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Preserved beancurd (Spices beef flavor)",
+        "size": "108 g",
+        "upc": "6 924878 900580"
+      },
+      {
+        "brand": "Wu Xian Zhai",
+        "codes": "All codes where wheat is not declared on the label",
+        "product": "Preserved beancurd (Pepper beef flavor)",
+        "size": "108 g",
+        "upc": "6 924878 900573"
+      }
+    ]
+  },
+  "82517": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Egg",
+      "product": "Chicken Burgers",
+      "title": "Cardinal Roadhouse brand Chicken Burgers recalled due to undeclared egg",
+      "updated": "2026-08-21",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/cardinal-roadhouse-brand-chicken-burgers-recalled-due-undeclared-egg"
+    },
+    "rows": [
+      {
+        "brand": "Cardinal Roadhouse",
+        "codes": "2026 NO 17",
+        "product": "Chicken Burgers",
+        "size": "852 g (6 x 142 g)",
+        "upc": "0 63351 01567 3"
+      }
+    ]
+  },
+  "82519": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Corn Dogs, Chicken and Pork Corn Dog",
+      "title": "Compliments brand and Selection brand Corn Dogs recalled due to Listeria monocytogenes",
+      "updated": "2026-08-21",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/compliments-brand-and-selection-brand-corn-dogs-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Compliments",
+        "codes": "BB 2027 AU 03\nLot: 21526",
+        "product": "Corn Dogs",
+        "size": "1.35 kg",
+        "upc": "0 55742 56836 3"
+      },
+      {
+        "brand": "Selection",
+        "codes": "BB 2027 AU 03\nLot: 21526",
+        "product": "Chicken and Pork Corn Dog",
+        "size": "1.5 kg",
+        "upc": "0 59749 99638 9"
+      }
+    ]
+  },
   "82522": {
     "checked": "2026-12-22",
     "edition": {
@@ -1037,7 +1206,7 @@
     ]
   },
   "82692": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "edition": {
       "issue": "Norovirus",
       "product": "Frozen raspberries, frozen berry mix, frozen smoothie mix, protein power pod raspberry",
@@ -1648,7 +1817,7 @@
     ]
   },
   "82913": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-23",
     "edition": {
       "issue": "Extraneous Material",
       "product": "Alcoholic and non-alcoholic beer",
