@@ -312,25 +312,6 @@
     },
     "rows": []
   },
-  "82481": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "Crustacean and shellfish",
-      "product": "Wide Vermicelli with Sesame Sauce",
-      "title": "Zhou Hei Ya brand Wide Vermicelli with Sesame Sauce recalled due to undeclared shrimp",
-      "updated": "2026-08-13",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/zhou-hei-ya-brand-wide-vermicelli-sesame-sauce-recalled-due-undeclared-shrimp"
-    },
-    "rows": [
-      {
-        "brand": "Zhou Hei Ya (Chinese characters only)",
-        "codes": "2026/03/13\n2026/10/12",
-        "product": "Wide Vermicelli with Sesame Sauce",
-        "size": "248 g",
-        "upc": "6 978378 870324"
-      }
-    ]
-  },
   "82483": {
     "checked": "2026-12-23",
     "edition": {
@@ -3155,6 +3136,25 @@
         "product": "Arancinis - Tomatoes",
         "size": "5 kg",
         "upc": "00990312070115"
+      }
+    ]
+  },
+  "83160": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Egg",
+      "product": "Fishcake Hotpot",
+      "title": "Mokryeon brand Fishcake Hotpot recalled due to undeclared egg",
+      "updated": "2026-12-22",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/mokryeon-brand-fishcake-hotpot-recalled-due-undeclared-egg"
+    },
+    "rows": [
+      {
+        "brand": "Mokryeon (Korean characters only)",
+        "codes": "2027-OC-15",
+        "product": "Fishcake Hotpot",
+        "size": "358 g",
+        "upc": "8 809028 891315"
       }
     ]
   }
