@@ -312,6 +312,157 @@
     },
     "rows": []
   },
+  "82481": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Crustacean and shellfish",
+      "product": "Wide Vermicelli with Sesame Sauce",
+      "title": "Zhou Hei Ya brand Wide Vermicelli with Sesame Sauce recalled due to undeclared shrimp",
+      "updated": "2026-08-13",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/zhou-hei-ya-brand-wide-vermicelli-sesame-sauce-recalled-due-undeclared-shrimp"
+    },
+    "rows": [
+      {
+        "brand": "Zhou Hei Ya (Chinese characters only)",
+        "codes": "2026/03/13\n2026/10/12",
+        "product": "Wide Vermicelli with Sesame Sauce",
+        "size": "248 g",
+        "upc": "6 978378 870324"
+      }
+    ]
+  },
+  "82483": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Egg",
+      "product": "Tempura Shrimp",
+      "title": "Aqua Gems brand Tempura Shrimp recalled due to undeclared egg",
+      "updated": "2026-08-13",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/aqua-gems-brand-tempura-shrimp-recalled-due-undeclared-egg"
+    },
+    "rows": [
+      {
+        "brand": "Aqua Gems",
+        "codes": "Lot no: 535T/KD. 2025,\nBest Before : 2027 AU 09",
+        "product": "Tempura Shrimp",
+        "size": "454 g",
+        "upc": "8 13983 02039 8"
+      }
+    ]
+  },
+  "82487": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Tahina, Halva Plain, Halva with Chocolate, Halva with Pistachios",
+      "title": "Mounit el Bait brand Tahina and Halva recalled due to undeclared peanut",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/mounit-el-bait-brand-tahina-and-halva-recalled-due-undeclared-peanut"
+    },
+    "rows": [
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Tahina",
+        "size": "454 g",
+        "upc": "5 281029 254208"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva Plain",
+        "size": "454 g",
+        "upc": "5 281029 254352"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva Plain",
+        "size": "908 g",
+        "upc": "5 281029 254369"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva with Pistachios",
+        "size": "454 g",
+        "upc": "5 281029 254574"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva with Pistachios",
+        "size": "908 g",
+        "upc": "5 281029 254581"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva with Chocolate",
+        "size": "454 g",
+        "upc": "5 281029 254468"
+      },
+      {
+        "brand": "Mounit el Bait",
+        "codes": "All codes where peanut is not declared on the label",
+        "product": "Halva with Chocolate",
+        "size": "908 g",
+        "upc": "5 281029 254475"
+      }
+    ]
+  },
+  "82488": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Mild Cheddar Curds - White, Frozen",
+      "title": "Coaticook brand Mild Cheddar Curds - White, Frozen recalled due to Listeria monocytogenes",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/coaticook-brand-mild-cheddar-curds-white-frozen-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Coaticook",
+        "codes": "\"Fabrication\" 22JL26 /\nBB 2028-01-20",
+        "product": "Mild Cheddar Curds - White, Frozen",
+        "size": "2 kg",
+        "upc": "10059263525017"
+      }
+    ]
+  },
+  "82491": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Country-Style Pâté, Duck Liver Mousse with Port, Liver Pâté with Cognac",
+      "title": "Clément le Gourmand brand meat products recalled due to Listeria monocytogenes",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/clement-gourmand-brand-meat-products-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Country-style Pâté",
+        "size": "150 g",
+        "upc": "6 28872 50101 4"
+      },
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Duck Liver Mousse with Port",
+        "size": "150 g",
+        "upc": "6 28872 50301 8"
+      },
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Liver Pâté with Cognac",
+        "size": "150 g",
+        "upc": "6 28872 50004 8"
+      }
+    ]
+  },
   "82492": {
     "checked": "2026-12-23",
     "edition": {
@@ -382,6 +533,137 @@
         "product": "Burratina Pugliese al Tartufo - Fresh Stretched Cheese with Cream and Truffles",
         "size": "125 g",
         "upc": "8 050616 051127"
+      }
+    ]
+  },
+  "82494": {
+    "checked": "2026-12-23",
+    "edition": {
+      "issue": "Wheat - Gluten - Mustard - Sesame seeds",
+      "product": "Spices, Colouring, Citric Acid and Sprinkles",
+      "title": "Various Salem Foods brand jarred products recalled due to undeclared wheat, mustard and sesame",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-salem-foods-brand-jarred-products-recalled-due-undeclared-wheat-mustard-and"
+    },
+    "rows": [
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Rosemary",
+        "size": "90 g",
+        "upc": "8 25685 00414 9"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Spearmint",
+        "size": "120 g",
+        "upc": "8 25685 00193 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Dill Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00222 0"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Fennel Seeds",
+        "size": "135 g",
+        "upc": "8 25685 00224 4"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Anise Seeds",
+        "size": "135 g",
+        "upc": "8 25685 00160 5"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Black Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00182 7"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Citric Acid",
+        "size": "355 g",
+        "upc": "8 25685 00162 9"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Cloves Seeds",
+        "size": "130 g",
+        "upc": "8 25685 00161 2"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Coriander Seeds",
+        "size": "100 g",
+        "upc": "8 25685 00412 5"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Cumin Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00411 8"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Fenugreek Seeds",
+        "size": "300 g",
+        "upc": "8 25685 00413 2"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Frankincense",
+        "size": "100 g",
+        "upc": "8 25685 00218 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Green Cardamom",
+        "size": "140 g",
+        "upc": "8 25685 00180 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Kunafa Coloring",
+        "size": "100 g",
+        "upc": "8 25685 00165 0"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Mahaleb Seeds",
+        "size": "100 g",
+        "upc": "8 25685 00164 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Mastic",
+        "size": "5 g",
+        "upc": "8 25685 00166 7"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Rainbow Sprinkles",
+        "size": "250 g",
+        "upc": "8 25685 00400 2"
       }
     ]
   },
