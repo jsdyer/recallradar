@@ -1,4 +1,6 @@
 import json
+from contextlib import contextmanager
+from types import SimpleNamespace
 from pathlib import Path
 import sys
 import tempfile
@@ -7,7 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
-from check_seats import PREFIX, digest_notice, direct, verify
+from check_seats import PREFIX, browser_document, digest_notice, direct, verify
 
 
 class SeatVerification(unittest.TestCase):
@@ -46,3 +48,44 @@ class SeatVerification(unittest.TestCase):
             self.path.write_text(json.dumps(dict(self.data, records=rows)))
             with self.assertRaises(ValueError):
                 verify(self.path, lambda _: self.fail('Invalid inventory'))
+
+
+    def browser(self, responses):
+        # Test the callback without requiring a real browser or a federal request.
+        url = PREFIX + 'one'
+        page = SimpleNamespace(main_frame=object(), goto=lambda *a, **kw: None)
+
+        @contextmanager
+        def expect_response(match, timeout):
+            event = SimpleNamespace()
+            yield event
+            for status, kind, main, target in responses:
+                response = SimpleNamespace(
+                    status=status, url=target, frame=page.main_frame if main else object(),
+                    request=SimpleNamespace(resource_type=kind),
+                    headers={'content-type': 'text/html'}, body=lambda: self.body.encode())
+                if match(response):
+                    event.value = response
+                    return
+            raise TimeoutError()
+
+        page.expect_response = expect_response
+        mock = SimpleNamespace(TimeoutError=TimeoutError)
+        with patch.dict(sys.modules, {'playwright.sync_api': mock}):
+            return browser_document(page, url, 45_000)
+
+    def test_browser_reports_only_exact_main_document_status(self):
+        url = PREFIX + 'one'
+        unrelated = [(200, 'document', True, url + '?unrelated'),
+                     (200, 'document', False, url), (200, 'fetch', True, url)]
+        for status in (301, 403, 429, 503):
+            with self.assertRaisesRegex(RuntimeError, f'HTTP {status}.*unchanged') as caught:
+                self.browser([(status, 'document', True, url)] + unrelated)
+            self.assertNotIn('unrelated', str(caught.exception))
+        with self.assertRaisesRegex(RuntimeError, 'No document response'):
+            self.browser(unrelated)
+
+    def test_browser_permits_later_complete_official_document(self):
+        url = PREFIX + 'one'
+        result = self.browser([(302, 'document', True, url), (200, 'document', True, url)])
+        self.assertEqual(result, self.body.encode())

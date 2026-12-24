@@ -40,9 +40,19 @@ def direct(url):
 def browser_document(page, url, timeout):
     """Use the publisher's actual document response, never a rendered or edited DOM."""
     from playwright.sync_api import TimeoutError as BrowserTimeout
+    # A browser can see an initial refusal or redirect before JavaScript delivers
+    # the real page. Keep waiting for that exact document, and retain only the
+    # status code if the wait expires. Never log challenge content or redirects.
+    last_status = None
+
     def complete(response):
-        return (response.url == url and response.status == 200 and
-                response.request.resource_type == 'document' and response.frame == page.main_frame)
+        nonlocal last_status
+        if (response.url != url or response.request.resource_type != 'document'
+                or response.frame != page.main_frame):
+            return False
+        last_status = response.status
+        return last_status == 200
+
     try:
         with page.expect_response(complete, timeout=timeout) as document:
             page.goto(url, wait_until="commit", timeout=timeout)
@@ -51,9 +61,16 @@ def browser_document(page, url, timeout):
             raise ValueError("Expected a Transport Canada HTML notice")
         return response.body()
     except BrowserTimeout as error:
-        raise RuntimeError("Transport Canada did not deliver the official notice. "
-                           "Check browser access and review the source manually. "
-                           "The previous check date is unchanged.") from error
+        if last_status is None:
+            detail = "No document response arrived for the reviewed URL."
+        elif 300 <= last_status < 400:
+            detail = f"HTTP {last_status} redirect at the reviewed URL."
+        elif last_status == 200:
+            detail = "HTTP 200 arrived but the document did not finish loading."
+        else:
+            detail = f"Last document response at the reviewed URL was HTTP {last_status}."
+        raise RuntimeError(f"Transport Canada notice check timed out. {detail} "
+                           "Review the source manually. The previous check date is unchanged.") from error
 
 
 def verify(path, download):
