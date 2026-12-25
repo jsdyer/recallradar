@@ -3,8 +3,9 @@ from functools import partial
 from http.server import ThreadingHTTPServer
 import json
 import os
+import re
 from threading import Thread
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 from vehicle_browser import ROOT, Quiet
 
 
@@ -36,7 +37,7 @@ def check_trends(page, base, snapshot):
                 cell.locator('button').click()
                 assert page.locator('#trend-records h3 a').evaluate_all('links=>links.map(a=>a.href)') == [r['url'] for r in hits[:12]]
         page.check('#archive')
-        assert 'archived=1' in page.locator('#trend-link').get_attribute('href')
+        expect(page.locator('#trend-link')).to_have_attribute('href', re.compile('archived=1'))
         assert f'{len(salmonella(year,True)):,} of {len(matching(year,True)):,}' in page.inner_text('#trend-detail')
     page.check('#trend-steady')
     for text in page.locator('#trend-ranks strong').all_text_contents():
@@ -102,7 +103,7 @@ def main():
             assert page.inner_text('#status') == f"{sum(not r['updated'] for r in current):,} matching notices"
             page.click('#reset')
             page.check('#archive')
-            assert page.inner_text('#status') == f'{len(rows):,} matching notices'
+            expect(page.locator('#status')).to_have_text(f'{len(rows):,} matching notices')
             page.fill('#query','zzzznoresult')
             assert page.inner_text('#status') == '0 matching notices'
             check_trends(page, base, snapshot)

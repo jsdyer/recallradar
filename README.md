@@ -30,6 +30,14 @@ Save a search on the home page to start a local comparison. The union of non-arc
 
 The page reads the public history only for a saved watch. A successful visit stores the dated baseline of IDs, matching IDs and available matching official links under `coolcode:recallradar:watch-check:v1`. Editing saved terms restarts comparison. Removing the final term clears the baseline. No background checks run. An unchanged snapshot yields zero new changes. Older or inconsistent snapshots do not advance the baseline. Missing browser storage limits comparisons. No collector or schedule change is needed. After building, run `node --test tests/vehicle_search.mjs` and `CHROMIUM_PATH=/path/to/chromium python3 tests/watch_browser.py` with Python Playwright. This replays the retained edit archive with a synthetic common search label.
 
+## What downloads on a visit
+
+The Canadian search starts with current notices, all vehicle matches and the calendar coverage used by the charts. **Include archived notices** downloads the remaining records once. The browser verifies their digest before putting them back in their original positions. If the files disagree, the archive stays unchecked and the page labels the results as current only. Saving a search also loads the remaining records so the next comparison can distinguish a newly archived notice from a missing one. Returning watchlists, shared archive links and older browsers load the original complete snapshot.
+
+U.S. products starts with the newest 30 listings, the full count and all available years. Searching, selecting a year or type, or browsing past those listings retrieves the complete U.S. file. The search waits for it before showing matches. The same request works for every search, keeping terms and filters in the browser. Incident counts remain separate.
+
+The original Canadian and U.S. `notices.json` and `notices.json.gz` downloads remain available. The build prints byte counts and warns above 1.3 MB per Canadian part or 100 kB for the U.S. preview so new safety notices can still publish. After a live-source build, run `python3 tests/downloads_browser.py` with Playwright and Chromium to check transfer timing, archive verification, saved searches and retries. Set `CHROMIUM_PATH` for a locally installed browser.
+
 ## U.S. product search
 
 [U.S. products](https://coolcode.ca/recallradar/us/) keeps a separate local search index. Try `KH158` and switch between recalls and warnings to see why the distinction matters. For affected models and instructions, open the official announcement. When the export supplies no direct link, copy its notice number and use the CPSC search. The index may lag new or amended notices. Neither a missing result nor a low count establishes safety.

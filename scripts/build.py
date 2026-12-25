@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 
 from refresh_vehicle_history import CAMPAIGN_PATTERN, campaign_id
 from notice_history import publish as publish_history
+from notice_downloads import publish_canada, publish_us
 from food_labels import publish as publish_food_labels
 from seat_pages import build_seats
 from product_topics import publish_topics
@@ -166,7 +167,9 @@ def main():
         shutil.copytree(ROOT / 'web', stage)
         us_archive = stage / 'us' / 'data' / 'notices.json.gz'
         if us_archive.is_file():
-            us_archive.with_suffix('').write_bytes(gzip.decompress(us_archive.read_bytes()))
+            us_data = gzip.decompress(us_archive.read_bytes())
+            us_archive.with_suffix('').write_bytes(us_data)
+            publish_us(us_archive.parent, json.loads(us_data))
         for shard in (stage / 'us/data/nhtsa').glob('*.json.gz'):
             shard.with_suffix('').write_bytes(gzip.decompress(shard.read_bytes()))
             shard.unlink()
@@ -185,6 +188,7 @@ def main():
         }
         (stage / 'timelines/canada.json').write_text(
             json.dumps(timeline_data, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        publish_canada(stage, snapshot)
         payload = json.dumps(snapshot, ensure_ascii=False, separators=(',', ':')).encode()
         (stage / 'notices.json').write_bytes(payload)
         (stage / 'notices.json.gz').write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))

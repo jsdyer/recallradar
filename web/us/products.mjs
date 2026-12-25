@@ -65,21 +65,58 @@ function card(item) {
 }
 
 async function notices() {
-  const [edition, snapshot] = await Promise.all([data("status.json").then(r => r.json()).catch(() => null), archive()]);
-  const {rows, exports, latest} = snapshot;
-  const checked = edition?.latest === latest && edition?.notices === rows.length ? "Checked " + edition.checked.slice(0, 10) + " UTC. " : "";
-  byId("edition").textContent = checked + "Newest notice " + latest + ". Full listings run through " + exports.Recall +
-    " for recalls and " + exports.Warning + " for warnings. Some newer entries have headlines only. Searches stay in this browser.";
+  const [edition, first] = await Promise.all([
+    data("status.json").then(r => r.json()).catch(() => null),
+    data("recent.json").then(r => r.json()).catch(archive),
+  ]);
   const term = byId("term"), kind = byId("kind"), year = byId("year");
-  distinctYears(rows.map(item => item.date)).forEach(y => year.add(new Option(y, y)));
-  for (const item of rows) {
-    item.index = normalize([item.number, item.product, item.title, item.description, item.hazard, item.firms].join(" "));
-  }
-  let found, current = 0;
   const size = 10;
-  function render(page, focus = false) {
+  let rows, total, current = 0, pending, revision = 0;
+
+  function use(snapshot) {
+    const {exports, latest, notices} = snapshot;
+    if (!Number.isSafeInteger(notices) || (!snapshot.years && snapshot.rows.length !== notices))
+      throw Error("Incomplete CPSC index");
+    const checked = edition?.latest === latest && edition?.notices === notices ? "Checked " + edition.checked.slice(0, 10) + " UTC. " : "";
+    byId("edition").textContent = checked + "Newest notice " + latest + ". Full listings run through " + exports.Recall +
+      " for recalls and " + exports.Warning + " for warnings. Some newer entries have headlines only. Searches stay in this browser.";
+    const selected = year.value;
+    const years = snapshot.years || distinctYears(snapshot.rows.map(item => item.date));
+    year.replaceChildren(new Option("All years", ""), ...years.map(y => new Option(y, y)));
+    year.value = selected;
+    rows = snapshot.rows;
+    total = notices;
+    for (const item of rows) {
+      item.index = normalize([item.number, item.product, item.title, item.description, item.hazard, item.firms].join(" "));
+    }
+  }
+
+  use(first);
+  async function search(page = 0, focus = false) {
+    const request = ++revision;
+    const words = tokens(term.value);
+    const filtered = words.length || year.value || kind.value;
+    // Never search the preview. All filters use one shared full download,
+    // regardless of what the visitor typed or selected.
+    if (rows.length < total && (filtered || (page + 1) * size > rows.length)) {
+      byId("notice-count").textContent = "Loading all U.S. notices…";
+      byId("pagination").hidden = true;
+      byId("results").replaceChildren();
+      try {
+        const full = await (pending ??= archive());
+        if (request !== revision) return;
+        use(full);
+      } catch {
+        pending = null;
+        if (request === revision)
+          byId("notice-count").textContent = "The full notice list could not load. Retry the search or check CPSC directly.";
+        return;
+      }
+    }
+    const found = filtered ? rows.filter(item => (!year.value || item.date.startsWith(year.value)) &&
+      (!kind.value || item.type === kind.value) && match(item.index, words)) : rows;
+    const count = filtered ? found.length : total;
     current = page;
-    const count = found.length;
     const start = page * size;
     byId("notice-count").textContent = count
       ? format(count) + (count === 1 ? " matching notice" : " matching notices") + " · Newest first"
@@ -91,22 +128,16 @@ async function notices() {
     byId("next").disabled = start + size >= count;
     if (focus) byId("notice-count").focus();
   }
-  function search() {
-    const words = tokens(term.value);
-    found = rows.filter(item => (!year.value || item.date.startsWith(year.value)) &&
-      (!kind.value || item.type === kind.value) && match(item.index, words));
-    render(0);
-  }
   byId("lookup-form").onsubmit = event => {event.preventDefault(); search();};
   byId("reset").onclick = () => {byId("lookup-form").reset(); search(); term.focus();};
-  byId("prev").onclick = () => render(current - 1, true);
-  byId("next").onclick = () => render(current + 1, true);
+  byId("prev").onclick = () => search(current - 1, true);
+  byId("next").onclick = () => search(current + 1, true);
   for (const example of document.querySelectorAll("[data-term]")) {
     example.onclick = () => {term.value = example.dataset.term; search();};
   }
-  kind.onchange = year.onchange = search;
+  kind.onchange = year.onchange = () => search();
   let timer;
-  term.oninput = () => { clearTimeout(timer); timer = setTimeout(search, 240); };
+  term.oninput = () => { ++revision; clearTimeout(timer); timer = setTimeout(search, 240); };
   search();
 }
 

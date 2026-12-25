@@ -1,5 +1,6 @@
 import {checkWatch} from './changes/watch.mjs';
-import {initTrends} from './trends.mjs';
+import {initTrends} from './trends.mjs?v=recent1';
+import {loadSnapshot, loadArchive} from './notices.mjs';
 import {fields} from './chart-model.mjs';
 import {initCharts,chartRows,resetCharts} from './charts.mjs';
 import {vehicleMatches, modelLookup, vehicleQuery, vehicleNotice} from './vehicles.mjs';
@@ -11,7 +12,7 @@ const labels = { TC: 'Transport Canada', CFIA: 'Canadian Food Inspection Agency'
 const transportLink = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
 const format = new Intl.NumberFormat('en-CA');
 const normalized = (text) => text.toLowerCase().normalize('NFKD').replace(/\p{M}|['’]/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
-let items, updateTrends, checkedAt;
+let items, updateTrends, checkedAt, partial, loadingArchive;
 let page = 0;
 let saved = [];
 
@@ -87,6 +88,11 @@ function render() {
   const term = $('query').value.trim();
   $('save').disabled = !current.query.length || saved.includes(term) || saved.length >= 20;
   if (!items) return;
+  if (current.archived && partial) {
+    $('status').textContent = 'Loading archived notices. The previous results are still shown.';
+    completeSnapshot();
+    return;
+  }
   showHistory($('vehicle-result'), term, current);
   const filtered = items.filter((item) => matches(item, current));
   const matching = chartRows(filtered);
@@ -140,7 +146,7 @@ function storeTerms() {
   try { localStorage.setItem(storageKey, JSON.stringify(saved)); }
   catch { storageUnavailable = true; }
   displayTerms();
-  if (items) checkWatch(saved,items,checkedAt,normalized,recentModels);
+  if (items) refreshWatch();
   render();
   if (storageUnavailable) $('status').textContent = 'Saved search terms are available for this tab. This browser could not store them.';
 }
@@ -193,27 +199,53 @@ $('back').addEventListener('click', () => { page--; render(); });
 $('next').addEventListener('click', () => { page++; render(); });
 displayTerms();
 
-async function loadSnapshot() {
-  if (typeof DecompressionStream === 'function') {
-    const response = await fetch('./notices.json.gz');
-    if (response.ok && response.body) {
-      return new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
-    }
-  }
-  const response = await fetch('./notices.json');
-  if (!response.ok) throw new Error('Snapshot unavailable');
-  return response.json();
-}
-
-try {
-  const snapshot = await loadSnapshot();
-  items = snapshot.rows.map((item) => ({
+function searchable(item) {
+  return {
     ...item, groups: fields(item), categories: (item.category || '').split(' - ').map(label => label.trim()),
     variantText: item.transport?.vehicles.map(row => normalized(row.join(" "))),
     portalText: normalized([item.title,item.product,item.issue,item.number,item.category].filter(Boolean).join(' ')),
     search: normalized([item.title, item.product, item.issue, item.number, item.category,
       ...(item.transport?.vehicles.flat() ?? [])].filter(Boolean).join(' ')),
-  }));
+  };
+}
+
+function refreshWatch() {
+  if (saved.length && partial) {
+    $('watch-status').textContent = 'Loading the complete notice list for comparison…';
+    completeSnapshot();
+    return;
+  }
+  checkWatch(saved,items,checkedAt,normalized,recentModels);
+}
+
+async function completeSnapshot() {
+  if (loadingArchive) return;
+  loadingArchive = true;
+  try {
+    const archived = await loadArchive(partial.archive);
+    let i = 0, j = 0;
+    items = partial.rows.map(row => row === null ? searchable(archived[i++]) : items[j++]);
+    partial = null;
+  } catch {
+    if ($('archive').checked) {
+      $('archive').checked = false;
+      syncFilters();
+      render();
+      $('status').textContent += ' · Only current notices shown. The archive could not load. Retry or reload.';
+    }
+    if (saved.length) $('watch-status').textContent = 'Comparison unavailable. Your last check is unchanged. Reload to retry.';
+    return;
+  } finally {
+    loadingArchive = false;
+  }
+  if ($('archive').checked) render();
+  if (saved.length) refreshWatch();
+}
+
+try {
+  const snapshot = await loadSnapshot(saved.length || $('archive').checked);
+  if (snapshot.archive) partial = snapshot;
+  items = snapshot.rows.filter(Boolean).map(searchable);
   for (const item of items) {
     for (const [make, model, year] of item.transport?.vehicles || []) {
       if (!make || !model) continue;
@@ -237,7 +269,7 @@ try {
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
   render();
   checkedAt=snapshot.retrievedAt;
-  if (saved.length) checkWatch(saved,items,checkedAt,normalized,recentModels);
+  if (saved.length) refreshWatch();
   if (location.hash==='#trends') {
     const exact = presets.get('trend') === $('trend-label').value && !$('trend-body').hidden;
     $(exact ? 'trend-detail' : 'trends').scrollIntoView();

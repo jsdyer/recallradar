@@ -1,4 +1,4 @@
-import {periods, compare, pattern} from './trend-model.mjs';
+import {periods, compare, pattern} from './trend-model.mjs?v=recent1';
 
 const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('en-CA');
@@ -21,7 +21,7 @@ function button(text,action) {
 }
 
 export function initTrends(snapshot, notice) {
-  const choices = periods(snapshot.rows,snapshot.retrievedAt || snapshot.built);
+  const choices = periods(snapshot.rows,snapshot.retrievedAt || snapshot.built,snapshot.archive?.months);
   const params = new URLSearchParams(location.search);
   const stamp = (snapshot.retrievedAt || snapshot.built).slice(0,10);
   document.querySelector('.trend-controls').hidden = false;

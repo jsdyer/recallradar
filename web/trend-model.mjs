@@ -1,8 +1,8 @@
 // Only rows from the public recalls portal have comparable long-term coverage.
 // A matched Transport Canada detail stays on its portal notice. Supplemental
 // rows and model matches are available for only a rolling 60-day window.
-export function periods(rows, retrieved) {
-  const observed = new Set(rows.filter(r => r.url && r.updated).map(r => r.updated.slice(0,7)));
+export function periods(rows, retrieved, observedMonths) {
+  const observed = new Set(observedMonths ?? rows.filter(r => r.url && r.updated).map(r => r.updated.slice(0,7)));
   const latest = [...observed].sort().at(-1);
   if (!latest) return [];
   const cutoff = [latest, retrieved.slice(0,7)].sort()[0];

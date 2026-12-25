@@ -37,6 +37,7 @@ def check(browser, base, width):
     stamp = archive['first']
     # Replay the retained fields with an extra shared search label, without modifying the archive.
     sample = [{**row,'archived':False,'category':'Replay brand'} for row in rows]
+    page.route('**/current.json.gz', lambda route: route.fulfill(status=404))
     page.route('**/notices.json.gz', lambda route: route.fulfill(status=404))
     page.route('**/notices.json', lambda route: route.fulfill(json={
         'built':stamp[:10],'retrievedAt':stamp,'matched':0,'rows':sample,
