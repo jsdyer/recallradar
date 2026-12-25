@@ -302,7 +302,7 @@
     ]
   },
   "82462": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-25",
     "edition": {
       "issue": "Gluten - Wheat",
       "product": "Veggie Chips (Broccoli Florets & Cauliflower)",
@@ -311,25 +311,6 @@
       "url": "https://recalls-rappels.canada.ca/en/alert-recall/momchipz-brand-veggie-chips-broccoli-florets-cauliflower-recalled-due-undeclared-wheat"
     },
     "rows": []
-  },
-  "82483": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "Egg",
-      "product": "Tempura Shrimp",
-      "title": "Aqua Gems brand Tempura Shrimp recalled due to undeclared egg",
-      "updated": "2026-08-13",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/aqua-gems-brand-tempura-shrimp-recalled-due-undeclared-egg"
-    },
-    "rows": [
-      {
-        "brand": "Aqua Gems",
-        "codes": "Lot no: 535T/KD. 2025,\nBest Before : 2027 AU 09",
-        "product": "Tempura Shrimp",
-        "size": "454 g",
-        "upc": "8 13983 02039 8"
-      }
-    ]
   },
   "82487": {
     "checked": "2026-12-23",
@@ -1469,7 +1450,7 @@
     ]
   },
   "82692": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-25",
     "edition": {
       "issue": "Norovirus",
       "product": "Frozen raspberries, frozen berry mix, frozen smoothie mix, protein power pod raspberry",
@@ -2080,7 +2061,7 @@
     ]
   },
   "82913": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-25",
     "edition": {
       "issue": "Extraneous Material",
       "product": "Alcoholic and non-alcoholic beer",
@@ -3155,6 +3136,25 @@
         "product": "Fishcake Hotpot",
         "size": "358 g",
         "upc": "8 809028 891315"
+      }
+    ]
+  },
+  "83164": {
+    "checked": "2026-12-25",
+    "edition": {
+      "issue": "Sesame seeds",
+      "product": "Chicken Peshawari Chapli Kebab",
+      "title": "Handi Meateor of Flavours brand Chicken Peshawari Chapli Kebab recalled due to undeclared sesame",
+      "updated": "2026-12-23",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/handi-meateor-flavours-brand-chicken-peshawari-chapli-kebab-recalled-due-undeclared"
+    },
+    "rows": [
+      {
+        "brand": "Handi Meateor of Flavours",
+        "codes": "Best Before: 10JUN27\nLot 1622604\nBest Before: 14JUN27\nLot 1662604\nBest Before: 180527\nLot 1392604",
+        "product": "Chicken Peshawari Chapli Kebab",
+        "size": "375 g",
+        "upc": "6 67064 00852 8"
       }
     ]
   }
