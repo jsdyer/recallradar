@@ -1,7 +1,7 @@
 {
   "id": "recallradar",
   "title": "Recall Radar",
-  "description": "Compare a food barcode and lot with selected Canadian recall notices. Search brands or vehicle models, chart issues and compare U.S. reports.",
+  "description": "Compare vehicle recalls across model years in Notice Garage. Check food barcodes and lots, search brands, chart issues and compare U.S. reports.",
   "category": "disclosures",
   "tags": [
     "health",
@@ -34,7 +34,13 @@
     "barcode",
     "food safety",
     "best before",
-    "CFIA"
+    "CFIA",
+    "Notice Garage",
+    "vehicle",
+    "car",
+    "year",
+    "history",
+    "comparison"
   ],
   "icon": "shield-alert",
   "url": "/recallradar/",

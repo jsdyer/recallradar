@@ -3,6 +3,7 @@
 [Check a package](https://coolcode.ca/recallradar/food/)
 
 <!-- coolcode:guide -->
+Compare two Honda Civic years in Notice Garage or take a model from Vehicle history into the garage without entering a VIN.
 Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety.
 Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer.
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
@@ -154,3 +155,23 @@ workflow. Check a nested page on CoolCode after deployment.
 ## Comparing archived notices
 
 Health Canada clarified on December 18, 2026 that the [federal export](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) sets Archived to 1 when a notice is archived. Timing depends on the program, the last update and individual overrides. There is no per-record revision feed. The search explanation links to the export, and the existing watch comparison remains limited to observed snapshots.
+
+## Notice Garage
+
+[Open Notice Garage](https://coolcode.ca/recallradar/noticegarage/) · [Implementation and data sources](merged/noticegarage/README.md)
+
+This repository now builds and publishes both views. Edit the feature in `merged/noticegarage/web`.
+Keep the original `noticegarage` measurement ID and saved preferences. The parent build
+includes the feature under `/recallradar/noticegarage/`. Run the parent tests and build above
+and check the feature by running the following commands from this repository.
+
+```sh
+cd merged/noticegarage
+node --test tests/*.test.mjs
+python3 -m unittest discover -s tests
+python3 scripts/build.py
+```
+
+The Pages workflow publishes both from main. The previous top-level route is retained
+for bookmarks. The nested build uses the legacy manifest internally so existing saved
+settings and tests remain compatible.

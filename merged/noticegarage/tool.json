@@ -1,0 +1,26 @@
+{
+  "id": "noticegarage",
+  "title": "Notice Garage",
+  "description": "Build a small garage by make, model and year. Compare Canadian recall histories and open the original checks without entering a VIN.",
+  "category": "disclosures",
+  "tags": [
+    "vehicle",
+    "car",
+    "recalls",
+    "transport",
+    "canada",
+    "model",
+    "year",
+    "history",
+    "comparison"
+  ],
+  "icon": "shield-alert",
+  "url": "/noticegarage/",
+  "source": "https://github.com/jsdyer/noticegarage",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "live",
+    "detail": "Reads Transport Canada records from Recall Radar when you choose a make. The date on screen identifies its monthly file."
+  }
+}

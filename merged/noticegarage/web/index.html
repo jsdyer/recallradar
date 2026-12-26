@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Compare Canadian vehicle recalls across several model years · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to search</a>
+    <header>
+      <nav>
+        <a href="../">← Recall Radar</a
+        ><a href="/datadrawer/">Explore Data Drawer</a>
+      </nav>
+      <div class="hero">
+        <img src="./mark.svg" width="56" height="56" alt="" /><span
+          >Vehicle history</span
+        >
+        <h1>{{TITLE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+      </div>
+    </header>
+    <main id="main">
+      <section>
+        <h2>Park a vehicle here</h2>
+        <form id="add" class="row">
+          <label
+            >Make<input
+              id="make"
+              list="makes"
+              value="HONDA"
+              required
+              autocomplete="off" /></label
+          ><datalist id="makes"></datalist>
+          <label
+            >Exact model<input
+              id="model"
+              list="models"
+              value="CIVIC"
+              required
+              autocomplete="off" /></label
+          ><datalist id="models"></datalist>
+          <label
+            >Model year<input
+              type="number"
+              id="year"
+              value="2016"
+              min="1900"
+              max="2200"
+              required /></label
+          ><button>Add to garage</button>
+        </form>
+        <p>
+          <button id="example" class="light">Compare two Civic years</button>
+          <button id="clear" class="light">Clear garage</button>
+        </p>
+        <label
+          ><input id="keep" type="checkbox" /> Remember these vehicles in this
+          browser</label
+        >
+        <p id="status" role="status">Opening the make directory…</p>
+      </section>
+      <p id="summary" aria-live="polite" tabindex="-1"></p>
+      <div class="grid" id="results"></div>
+      <section id="notices" hidden tabindex="-1" aria-labelledby="notice-title">
+        <h2 id="notice-title">One list for your garage</h2>
+        <p>
+          Each recall appears once. Shared recalls list at least two vehicles
+          in your garage. Check your VIN with the manufacturer to confirm a match.
+        </p>
+        <div id="filters" role="group" aria-label="Filter recalls"></div>
+        <p id="showing" role="status" class="fine"></p>
+        <ul id="notice-list"></ul>
+        <a href="#summary">Back to vehicle histories</a>
+      </section>
+      <section>
+        <h2>Check the actual vehicle</h2>
+        <p>
+          Counts show distinct Transport Canada notices listing that exact make,
+          model label and model year. The same notice can cover several years.
+          Different model spellings, trims and production dates matter. A count
+          cannot establish safety, applicability or whether a repair is
+          outstanding.
+        </p>
+        <p>
+          Use the
+          <a href="/recallradar/vehicle-history/"
+            >manufacturer links in Recall Radar</a
+          >
+          to check a specific VIN. For newer notices check
+          <a href="https://recalls-rappels.canada.ca/en">the official portal</a
+          >. For a child seat use
+          <a href="/recallradar/car-seats/">the separate seat lookup</a>.
+        </p>
+        <p id="edition"></p>
+        <a
+          href="https://open.canada.ca/data/en/dataset/1ec92326-47ef-4110-b7ca-959fab03f96d"
+          >Transport Canada vehicle recalls</a
+        >
+        · Adapted under the
+        <a href="https://open.canada.ca/en/open-government-licence-canada"
+          >Open Government Licence – Canada</a
+        >. <a href="/carbench/">Compare vehicle specifications</a>.
+      </section>
+      <!-- common-use-links -->
+    </main>
+    <footer>
+      <p>
+        Searches request a make file from Recall Radar. Optional local saving
+        keeps only your vehicle descriptions on this browser. No VIN is needed.
+      </p>
+      <a href="{{SOURCE_URL}}">Sources and code</a> · {{ISSUE_LINK}}
+    </footer>
+  </body>
+</html>

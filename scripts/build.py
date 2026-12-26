@@ -11,6 +11,8 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import subprocess
+import sys
 import time
 from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
@@ -148,6 +150,20 @@ def merged_snapshot(health, transport):
             'transportUpdated': max(row['updated'] for row in transport.values()), 'rows': rows}
 
 
+def publish_noticegarage(root, stage):
+    """Package the independent feature without changing the public counter ID."""
+    feature = root / 'merged' / 'noticegarage'
+    subprocess.run([sys.executable, 'scripts/build.py'], cwd=feature, check=True)
+    target = stage / 'noticegarage'
+    shutil.copytree(feature / 'dist', target, ignore=shutil.ignore_patterns('.nojekyll'))
+    for page in target.rglob('*.html'):
+        html = page.read_text(encoding='utf-8')
+        html = html.replace('https://coolcode.ca/noticegarage/', 'https://coolcode.ca/recallradar/noticegarage/')
+        html = html.replace('https://github.com/jsdyer/noticegarage', 'https://github.com/jsdyer/recallradar/tree/main/merged/noticegarage')
+        html = html.replace('/report/?tool=noticegarage', '/report/?tool=recallradar')
+        page.write_text(html, encoding='utf-8')
+
+
 def main():
     args = argparse.ArgumentParser()
     args.add_argument('--health-file', type=Path)
@@ -180,6 +196,7 @@ def main():
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)
         build_vehicle_history(stage)
         build_seats(stage)
+        publish_noticegarage(ROOT, stage)
         timeline_data = {
             'built': snapshot['built'],
             'rows': [{key: row.get(key, '') for key in ('title', 'product', 'updated', 'url')}

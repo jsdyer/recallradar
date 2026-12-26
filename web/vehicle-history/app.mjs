@@ -94,6 +94,14 @@ async function decode(online) {
 function render() {
   const matches = variant => matchesVariant(variant, model.value, year.value, $('exact').checked);
   const hits = records.filter(record => record.variants.some(matches));
+  const garage = $('garage');
+  const exact = year.value && model.value.trim() && hits.flatMap(row=>row.variants)
+    .find(([m,y])=>String(y)===year.value && m.trim().toUpperCase()===model.value.trim().toUpperCase());
+  garage.hidden = !exact;
+  if (exact) {
+    garage.href = '../noticegarage/#' + new URLSearchParams({make:selected,model:exact[0],year:exact[1]});
+    garage.textContent = 'Compare ' + year.value + ' ' + selected + ' ' + exact[0] + ' in Notice Garage';
+  }
   status.textContent = hits.length ? `${hits.length} matching records. Showing ${Math.min(visible, hits.length)}.`
     : 'No matching records in this saved search. Check the spelling or broader model family and use the manufacturer’s VIN lookup for this vehicle.';
   results.replaceChildren();
@@ -121,6 +129,7 @@ async function loadMake() {
     return;
   }
   const entry = index.makes.find(item => item.make.toLocaleLowerCase('en-CA') === make.value.trim().toLocaleLowerCase('en-CA'));
+  $('garage').hidden = true;
   if (!entry) { version += 1; selected = ''; results.replaceChildren(); status.textContent = 'Choose a make from the suggestions.'; more.hidden = true; return; }
   if (entry.make === selected) { visible = 30; render(); return; }
   const request = ++version; selected = ''; results.replaceChildren(); more.hidden = true; status.textContent = `Loading ${entry.make} recalls…`;

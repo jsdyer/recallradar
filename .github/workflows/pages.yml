@@ -42,6 +42,11 @@ jobs:
             git clean -f -- web/vehicle-history/data/
             echo "::warning::Monthly vehicle import failed. Keeping the dated archive and retrying next run."
           fi
+      - name: Test Notice Garage
+        working-directory: merged/noticegarage
+        run: |
+          node --test tests/*.test.mjs
+          python3 -m unittest discover -s tests
       - name: Build the static application
         run: |
           if test -f requirements.txt; then
