@@ -19,7 +19,7 @@
     ]
   },
   "78239": {
-    "checked": "2026-12-24",
+    "checked": "2026-12-26",
     "edition": {
       "issue": "Salmonella",
       "product": "Pistachios and pistachio-containing products",
@@ -311,86 +311,6 @@
       "url": "https://recalls-rappels.canada.ca/en/alert-recall/momchipz-brand-veggie-chips-broccoli-florets-cauliflower-recalled-due-undeclared-wheat"
     },
     "rows": []
-  },
-  "82487": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "Peanut",
-      "product": "Tahina, Halva Plain, Halva with Chocolate, Halva with Pistachios",
-      "title": "Mounit el Bait brand Tahina and Halva recalled due to undeclared peanut",
-      "updated": "2026-08-14",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/mounit-el-bait-brand-tahina-and-halva-recalled-due-undeclared-peanut"
-    },
-    "rows": [
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Tahina",
-        "size": "454 g",
-        "upc": "5 281029 254208"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva Plain",
-        "size": "454 g",
-        "upc": "5 281029 254352"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva Plain",
-        "size": "908 g",
-        "upc": "5 281029 254369"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva with Pistachios",
-        "size": "454 g",
-        "upc": "5 281029 254574"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva with Pistachios",
-        "size": "908 g",
-        "upc": "5 281029 254581"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva with Chocolate",
-        "size": "454 g",
-        "upc": "5 281029 254468"
-      },
-      {
-        "brand": "Mounit el Bait",
-        "codes": "All codes where peanut is not declared on the label",
-        "product": "Halva with Chocolate",
-        "size": "908 g",
-        "upc": "5 281029 254475"
-      }
-    ]
-  },
-  "82488": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "Listeria",
-      "product": "Mild Cheddar Curds - White, Frozen",
-      "title": "Coaticook brand Mild Cheddar Curds - White, Frozen recalled due to Listeria monocytogenes",
-      "updated": "2026-08-14",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/coaticook-brand-mild-cheddar-curds-white-frozen-recalled-due-listeria-monocytogenes"
-    },
-    "rows": [
-      {
-        "brand": "Coaticook",
-        "codes": "\"Fabrication\" 22JL26 /\nBB 2028-01-20",
-        "product": "Mild Cheddar Curds - White, Frozen",
-        "size": "2 kg",
-        "upc": "10059263525017"
-      }
-    ]
   },
   "82491": {
     "checked": "2026-12-23",
@@ -2547,12 +2467,12 @@
     ]
   },
   "83051": {
-    "checked": "2026-12-21",
+    "checked": "2026-12-26",
     "edition": {
       "issue": "Listeria",
       "product": "Cheese Products",
       "title": "Le Fromage au Village brand, FreshFun Fantastic brand, and Fromagerie Taïga brand cheese products recalled due to Listeria monocytogenes",
-      "updated": "2026-12-10",
+      "updated": "2026-12-24",
       "url": "https://recalls-rappels.canada.ca/en/alert-recall/fromage-au-village-brand-freshfun-fantastic-brand-and-fromagerie-taiga-brand-cheese-0"
     },
     "rows": [
@@ -2720,7 +2640,7 @@
       {
         "brand": "Le Fromage au village inc.",
         "codes": "Lot : N307 à N382\nand / or\nDate de fab : \"21AU2026 au 16OC2026\"\nand / or\nDate MA : \"17FE2027 au 14AL2027\"",
-        "product": "Aucun nom anglophone Fromage en bloc non-affine (White)",
+        "product": "Fromage en bloc non-affine (White)",
         "size": "Variable",
         "upc": "Variable"
       },
@@ -3155,6 +3075,65 @@
         "product": "Chicken Peshawari Chapli Kebab",
         "size": "375 g",
         "upc": "6 67064 00852 8"
+      }
+    ]
+  },
+  "83183": {
+    "checked": "2026-12-26",
+    "edition": {
+      "issue": "Wheat",
+      "product": "Maple Fixx BBQ Rub, Sweet Rub BBQ Rub",
+      "title": "Motley Que brand Maple Fixx BBQ Rub and Heavy Hands Hank brand Sweet Rub BBQ Rub recalled due to undeclared wheat",
+      "updated": "2026-12-24",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/motley-que-brand-maple-fixx-bbq-rub-and-heavy-hands-hank-brand-sweet-rub-bbq-rub"
+    },
+    "rows": [
+      {
+        "brand": "Motley Que",
+        "codes": "Lot #1760MF\nLot #1770MF",
+        "product": "Maple Fixx BBQ Rub",
+        "size": "330 g",
+        "upc": "6 28250 13607 4"
+      },
+      {
+        "brand": "Heavy Hands Hank",
+        "codes": "Lot #1742HSR\nLot #1762HSR",
+        "product": "Sweet Rub BBQ Rub",
+        "size": "376 g",
+        "upc": "9 90312 92149 3"
+      }
+    ]
+  },
+  "83184": {
+    "checked": "2026-12-26",
+    "edition": {
+      "issue": "Soy",
+      "product": "Marshmallow Bliss Hot Chocolate",
+      "title": "Terra Coffee brand Marshmallow Bliss Hot Chocolate recalled due to undeclared soy",
+      "updated": "2026-12-24",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy"
+    },
+    "rows": [
+      {
+        "brand": "Terra Coffee",
+        "codes": "LOT: 01:MA: 08-28\nLOT: 03: MA:10-28",
+        "product": "Marshmallow Bliss Hot Chocolate",
+        "size": "400 g",
+        "upc": "0 66166 10291 0"
+      },
+      {
+        "brand": "Terra Coffee",
+        "codes": "5301G601",
+        "product": "Marshmallow Bliss Hot Chocolate",
+        "size": "400 g",
+        "upc": "0 66166 10291 0"
+      },
+      {
+        "brand": "Terra Coffee",
+        "codes": "01:MA:08-28",
+        "product": "Marshmallow Bliss Hot Chocolate",
+        "size": "100 g",
+        "upc": "None"
       }
     ]
   }
