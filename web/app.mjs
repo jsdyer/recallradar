@@ -2,11 +2,15 @@ import {checkWatch} from './changes/watch.mjs';
 import {initTrends} from './trends.mjs?v=recent1';
 import {loadSnapshot, loadArchive} from './notices.mjs';
 import {fields} from './chart-model.mjs';
-import {initCharts,chartRows,resetCharts} from './charts.mjs';
+import {initCharts,chartRows,resetCharts} from './charts.mjs?v=lookup1';
 import {vehicleMatches, modelLookup, vehicleQuery, vehicleNotice} from './vehicles.mjs';
 import {showHistory} from './model-history.mjs';
 const $ = (id) => document.getElementById(id);
 const pageSize = 24;
+const presetHeading = $('search-title').textContent;
+const queryLabel = document.querySelector('label[for=query]');
+const searchLabel = queryLabel.textContent;
+const example = $('query').placeholder;
 const storageKey = 'coolcode-recallradar-watch-v1';
 const labels = { TC: 'Transport Canada', CFIA: 'Canadian Food Inspection Agency', HC: 'Health Canada' };
 const transportLink = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
@@ -70,7 +74,9 @@ function notice(item) {
   if (item.transport) {
     const { vehicles, types, categories, date } = item.transport;
     const more = node('details');
-    more.append(node('summary', vehicles.length ? `Vehicle details · ${format.format(vehicles.length)} listed combinations` : 'Vehicle details'));
+    const vehicleLabel = vehicles.length === 1 ? vehicles[0].filter(Boolean).join(' ')
+      : vehicles.length ? `${format.format(vehicles.length)} listed combinations` : '';
+    more.append(node('summary', vehicleLabel ? 'Vehicle details · ' + vehicleLabel : 'Vehicle details'));
     const note = [date && `Recall date ${date}`, ...types, ...categories].filter(Boolean).join(' · ');
     if (note) more.append(node('p', note, 'muted'));
     if (vehicles.length) {
@@ -86,7 +92,20 @@ function notice(item) {
 function render() {
   const current = filters();
   const term = $('query').value.trim();
+  if (document.body.dataset.vehicle) {
+    const isPreset = current.vehicle === document.body.dataset.vehicle;
+    $('search-title').textContent = isPreset ? presetHeading : 'Search Canadian recalls';
+    document.querySelector('.case-context').hidden = !isPreset;
+  }
+  queryLabel.textContent = current.vehicle ? 'Search within ' + current.vehicle + ' notices' : searchLabel;
+  $('query').placeholder = current.vehicle ? 'Issue or recall number' : example;
   $('save').disabled = !current.query.length || saved.includes(term) || saved.length >= 20;
+  $('save').hidden = !current.query.length;
+  const applied = [current.category, current.issuer && $('issuer').selectedOptions[0].textContent,
+    current.vehicle, current.year, current.archived && 'Including archived notices'].filter(Boolean);
+  $('filter-count').textContent = applied.length ? ' (' + applied.length + ')' : '';
+  $('filter-note').hidden = !applied.length;
+  $('filter-note').textContent = applied.join(' · ');
   if (!items) return;
   if (current.archived && partial) {
     $('status').textContent = 'Loading archived notices. The previous results are still shown.';
@@ -96,13 +115,29 @@ function render() {
   showHistory($('vehicle-result'), term, current);
   const filtered = items.filter((item) => matches(item, current));
   const matching = chartRows(filtered);
+  const narrowed = Boolean(term || applied.length || !$('search-selection').hidden);
+  $('reset').hidden = !narrowed;
   updateTrends(filtered,current);
   const totalPages = Math.ceil(matching.length / pageSize);
   page = Math.min(page, Math.max(0, totalPages - 1));
   const start = page * pageSize;
   $('items').replaceChildren(...matching.slice(start, start + pageSize).map(notice));
   $('status').textContent = `${format.format(matching.length)} matching ${matching.length === 1 ? 'notice' : 'notices'}`;
-  if (!matching.length) $('items').append(node('p', 'No notices match the current terms and filters. Vehicle details here cover 60 days. Check the separate monthly archive for older campaigns.', 'muted'));
+  if (!matching.length) {
+    $('items').append(node('p', 'Try fewer words or check the spelling on the label.'));
+    if (!current.archived) $('items').append(button('Search archived notices too', () => {
+      $('archive').checked = true;
+      syncFilters();
+      update();
+      $('results-title').focus();
+    }));
+    const official = node('a', 'Check the federal recall database');
+    official.href = 'https://recalls-rappels.canada.ca/en';
+    const help = node('p');
+    help.append(official);
+    $('items').append(help);
+  }
+  $('back').parentElement.hidden = totalPages <= 1;
   $('page').textContent = totalPages ? `Page ${format.format(page + 1)} of ${format.format(totalPages)}` : '';
   $('back').disabled = page === 0;
   $('next').disabled = page + 1 >= totalPages;
@@ -156,7 +191,13 @@ function update() {
   render();
 }
 
-$('search').addEventListener('submit', (event) => { event.preventDefault(); update(); });
+$('search').addEventListener('submit', (event) => {
+  event.preventDefault();
+  $('refine').open = $('other-searches').open = false;
+  update();
+  $('query').blur();
+  $('watchlist').open = false;
+});
 $('query').addEventListener('input', update);
 function syncFilters() {
   const url = new URL(location.href);
@@ -183,20 +224,28 @@ $('save').addEventListener('click', () => {
   const term = $('query').value.trim();
   if (normalized(term) && !saved.includes(term) && saved.length < 20) {
     saved.push(term);
+    $('watchlist').open = true;
     storeTerms();
   }
 });
 $('reset').addEventListener('click', () => {
   resetCharts();
-  $('search').reset();
+  // The existing #reset button shadows the form's reset method.
+  HTMLFormElement.prototype.reset.call($('search'));
   $('archive').checked = false;
   syncFilters();
   populateYears();
   update();
   $('query').focus();
 });
-$('back').addEventListener('click', () => { page--; render(); });
-$('next').addEventListener('click', () => { page++; render(); });
+function changePage(delta) {
+  page += delta;
+  render();
+  $('results-title').focus({preventScroll:true});
+  $('results-title').scrollIntoView();
+}
+$('back').addEventListener('click', () => changePage(-1));
+$('next').addEventListener('click', () => changePage(1));
 displayTerms();
 
 function searchable(item) {
@@ -270,6 +319,8 @@ try {
   render();
   checkedAt=snapshot.retrievedAt;
   if (saved.length) refreshWatch();
+  // The result list is above the charts and can change the position of linked sections.
+  if (location.hash==='#charts' || location.hash==='#sources-title') $(location.hash.slice(1)).scrollIntoView();
   if (location.hash==='#trends') {
     const exact = presets.get('trend') === $('trend-label').value && !$('trend-body').hidden;
     $(exact ? 'trend-detail' : 'trends').scrollIntoView();

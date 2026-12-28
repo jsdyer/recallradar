@@ -65,7 +65,11 @@ def build_vehicle_history(stage):
         folder = directory / slug
         folder.mkdir()
         title = f"{year} {make if make == 'BMW' else make.title()} {model} recalls in Canada"
-        summaries = ''.join(f'<article><h2>Transport Canada {escape(record["number"])}</h2><p>{escape(record["date"])} · {escape(record["system"])}</p><p>{escape(record["description"])}</p></article>' for record in matches[:8])
+        summaries = ''.join(
+            f'<details><summary class="record-summary">{escape(record["system"] or "System unspecified")}'
+            f'<small>Transport Canada {escape(record["number"])} · {escape(record["date"])}</small></summary>'
+            f'<p>{escape(record["description"])}</p></details>'
+            for record in matches[:8])
         query = urlencode({'make': make, 'model': model, 'year': year})
         url = BASE + slug + '/'
         individual = manufacturer_links['makes'].get(make)
@@ -77,7 +81,19 @@ def build_vehicle_history(stage):
                 'The label notice explains why a recall was unnecessary. A matching archive row alone cannot establish an outstanding repair.</p>'
                 if slug == 'bmw-x3-2011' else '')
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Recall Radar</title><meta name="description" content="{escape(title, quote=True)} from Transport Canada's historical recall database."><link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="../../tool-icon.svg">
-<link rel="stylesheet" href="../../style.css"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head><body data-tool-id="recallradar"><header class="wrap"><a href="https://coolcode.ca/">CoolCode.ca</a> · <a href="../../">Recall Radar</a></header><main class="wrap"><h1>{escape(title)}</h1><p>{len(matches)} matching records in the monthly Transport Canada dataset, retrieved {escape(index['retrieved'])}. Showing up to eight.</p>{note}{summaries}<p>To check outstanding repairs, open the manufacturer’s lookup and enter your full VIN there. {check}. A dealer can confirm the repair history if the lookup cannot identify your vehicle.</p><p><a href="../#vin-check">Check a different VIN pattern or choose a vehicle</a></p><p><a href="../?{escape(query, quote=True)}">Open all matching records</a> · <a href="https://recalls-rappels.canada.ca/en">Official recall search</a> · <a href="{escape(index['source'], quote=True)}">Transport Canada source and licence</a></p><p>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></main></body></html>'''
+<link rel="stylesheet" href="../../style.css?v=lookup1"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<body data-tool-id="recallradar"><header><div class="wrap"><a href="../../">Recall Radar</a><a href="https://coolcode.ca/">CoolCode.ca</a></div></header>
+<main class="wrap lookup">
+<section class="panel lookup-box"><h1>{escape(title)}</h1>
+<p><strong>{len(matches)} matching records</strong> in Transport Canada’s monthly archive. Retrieved {escape(index['retrieved'])}.</p>
+<p>A record alone can’t confirm an outstanding repair. <strong>{check}</strong> or ask a dealer.</p>
+<a href="../?{escape(query, quote=True)}">Open all matching records</a> · <a href="../#vin-check">Check another VIN or vehicle</a></section>
+<section class="panel record-list"><h2>Campaign details</h2>
+<p class="muted">Showing {len(matches[:8])} of {len(matches)}. Select a system to read the full description.</p>
+{summaries}</section>
+{note}
+<p><a href="https://recalls-rappels.canada.ca/en">Official recall search</a> · <a href="{escape(index['source'], quote=True)}">Transport Canada source and licence</a></p>
+<p>No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></main></body></html>'''
         (folder / 'index.html').write_text(html, encoding='utf-8')
         routes.append(url)
         links.append(f'<li><a href="./{slug}/">{escape(title)}</a></li>')

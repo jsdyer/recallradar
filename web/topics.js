@@ -34,6 +34,9 @@ function drawIssues(filtered) {
 function render() {
   const matches = rows.filter(row => !issue || row.issues.has(issue));
   const shown = matches.slice(0,limit);
+  const selected = [$('updated-year').value,$('archived').checked && 'Archives included'].filter(Boolean);
+  $('topic-filter-note').textContent = selected.length ? ' · ' + selected.join(' · ') : '';
+  $('clear').hidden = !($('term').value || selected.length || issue);
   $('matches').textContent = (issue ? issue + ' · ' : '') +
     (shown.length ? 'Showing ' + number(shown.length) + ' of ' + number(matches.length) + ' notices by last update.'
       : 'No matches in this selection. Try all years, fewer words, archived notices or the federal database.');
@@ -75,6 +78,13 @@ async function start() {
     render();
   }
   $('term').oninput = $('archived').onchange = year.onchange = filter;
+  $('topic-search').onsubmit = event => {
+    event.preventDefault();
+    $('term').blur();
+    $('topic-filters').open = $('issue-chart').open = false;
+    limit = batch;
+    render();
+  };
   $('clear').onclick = () => {
     $('term').value = '';
     year.value = '';

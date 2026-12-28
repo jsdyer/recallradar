@@ -49,7 +49,7 @@ def publish_pages(stage, page, tool, snapshot):
         result = re.sub(r"(<h1\b[^>]*>).*?</h1>", lambda m: m[1] + title + "</h1>", result, count=1, flags=re.S)
         result = re.sub(r'<meta name="description" content="[^"]*">', lambda _: '<meta name="description" content="' + summary + '">', result, count=1)
         result = re.sub(r"<body(?=[ >])", lambda _: '<body data-' + case["setting"] + '="' + escape(case["value"]) + '"', result, count=1)
-        result = result.replace("<!-- case-context -->", '<p class="case-context">' + summary + ' <a href="./">Open the full tool</a></p>')
+        result = result.replace("<!-- case-context -->", '<p class="case-context">Recent vehicle notices · <a href="./">Search all products</a></p>')
         result = result.replace('<div id="items"></div>', '<div id="items">' + vehicle_preview(snapshot, case["value"]) + '</div>')
         (stage / filename).write_text(add_search_metadata(result, preset), encoding="utf-8")
     page = page.replace("<!-- chart-preview -->", chart_preview(snapshot))

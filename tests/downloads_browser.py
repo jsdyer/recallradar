@@ -16,10 +16,25 @@ def canada(page, base, files):
     page.goto(base)
     status = page.locator('#status')
     expect(status).to_have_text(f'{active:,} matching notices')
+    assert page.locator('#query').bounding_box()['y'] < 360
+    assert page.locator('#items .card').first.bounding_box()['y'] < 650
+    assert not page.locator('#charts').evaluate('el=>el.open')
+    assert not page.is_visible('#issuer')
+    page.fill('#query','zzzxnotfound')
+    page.press('#query', 'Enter')
+    expect(status).to_have_text('0 matching notices')
+    assert page.get_by_text('Search archived notices too',exact=True).is_visible()
+    assert 'zzzxnotfound' not in page.url
+    page.click('#reset')
+    expect(status).to_have_text(f'{active:,} matching notices')
+    page.click('#next')
+    expect(page.locator('#page')).to_contain_text('Page 2')
+    page.click('#back')
     assert 'current.json.gz' in files
     assert not {'archived.json.gz', 'notices.json.gz', 'notices.json'}.intersection(files)
     page.route('**/archived.json.gz*', lambda route: route.fulfill(body=b'wrong edition'))
-    page.check('#archive')
+    page.click('#refine > summary')
+    page.click('#archive')
     expect(status).to_contain_text('Only current notices shown')
     assert not page.is_checked('#archive')
     page.unroute('**/archived.json.gz*')

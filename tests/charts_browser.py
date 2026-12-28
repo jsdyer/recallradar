@@ -19,6 +19,7 @@ def check_trends(page, base, snapshot):
         year -= 1
         end = 12
     page.goto(base + '?group=issue&trend=Salmonella#trends')
+    page.click('#refine > summary')
     page.wait_for_selector('#trend-label')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.locator('#trends').evaluate('el=>el.open')
@@ -59,6 +60,7 @@ def check_trends(page, base, snapshot):
     assert not page.is_visible('#trend-link')
     page.click('#reset')
     assert page.input_value('#trend-group') == 'issue'
+    page.click('#refine > summary')
     page.select_option('#vehicle',index=1)
     assert '60-day' in page.inner_text('#trend-message')
     assert not page.is_visible('#trend-body')
@@ -102,6 +104,7 @@ def main():
             page.click('#undated')
             assert page.inner_text('#status') == f"{sum(not r['updated'] for r in current):,} matching notices"
             page.click('#reset')
+            page.click('#refine > summary')
             page.check('#archive')
             expect(page.locator('#status')).to_have_text(f'{len(rows):,} matching notices')
             page.fill('#query','zzzznoresult')
@@ -111,6 +114,7 @@ def main():
             page.close()
         page = browser.new_page(java_script_enabled=False)
         page.goto(base)
+        page.click("#charts > summary")
         assert f'{len(current):,}' in page.inner_text('#chart-preview')
         browser.close()
     server.shutdown()

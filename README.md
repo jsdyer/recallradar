@@ -3,15 +3,22 @@
 [Check a package](https://coolcode.ca/recallradar/food/)
 
 <!-- coolcode:guide -->
+Search a product, brand, vehicle or recall number. Open a notice to check affected models, lots and instructions. No match doesn’t guarantee safety. **Filters** includes archived notices, issuers and model years. **More** opens specialist searches. Charts and trends follow the results.
 Compare two Honda Civic years in Notice Garage or take a model from Vehicle history into the garage without entering a VIN.
 Open **Check a package** to compare the two Aoun 800 g notices. Switch lot numbers to see how the same barcode leads to different printed dates. Always open the official instructions. A missing match never establishes safety.
 Try **2019 Honda Civic** or **Ford F150**. A separate link shows the exact make and model in Transport Canada’s monthly archive. One campaign can list several years and counts once per model. The notice list and saved terms use the rolling 60-day vehicle details. Check outstanding repairs with the manufacturer.
 Compare the same months across three years to distinguish a spike from a steady rise or fall. Try Salmonella, then open the notices that mention pistachios. Compare counts and shares, or include archived notices to see what changes. Each notice counts by its last update. Fewer updates alone cannot tell you whether a product got safer.
-Search by product or brand and read the issuing agency’s instructions. Saved terms run when you visit. The watchlist sends no background alerts.
+Saved terms run when you visit. The watchlist sends no background alerts.
 For vehicles, search Transport Canada’s separate history by make, model and year. Confirm any suggested year against the registration. Check the manufacturer’s VIN lookup for outstanding repairs. For child seats, match the exact model number and manufacture date against the selected Transport Canada notices.
 Save a term to compare visits. The next visit separates new, revised and missing matches. Recorded edits group by notice number, so two edits to the same notice count once. Open the history to see both versions even if an edit was reversed. Confirm affected lots in the official notice.
 Choose U.S. products to look up a model or notice number. Switch to Incident reports to compare publication months for a product category. A report alone does not establish a recall.
 <!-- /coolcode:guide -->
+
+## Search and record pages
+
+Keep the primary search, count and first official notice visible before charts or navigation lists. Preserve linked filters, chart fragments, watch comparisons and direct model-year routes. The product pages include static notice links even if their local search cannot start. Vehicle examples put the manufacturer’s VIN lookup above individual campaign details. Search terms stay in the browser.
+
+After a live build, set `CHROMIUM_PATH` if necessary and run the browser checks in `tests/downloads_browser.py`, `tests/topics_browser.py`, `tests/vehicle_browser.py`, `tests/charts_browser.py` and `tests/watch_browser.py`.
 
 ## Food package comparison
 

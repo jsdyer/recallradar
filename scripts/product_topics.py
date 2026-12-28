@@ -17,7 +17,7 @@ def link(url, label):
     return f'<a href="{escape(url, quote=True)}">{escape(label)}</a>'
 
 
-def render(path, title, description, content):
+def render(path, title, description, content, heading):
     url = BASE + path
     depth = "../" * path.count("/")
     return f'''<!doctype html>
@@ -26,15 +26,16 @@ def render(path, title, description, content):
 <link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}">
 <link rel="icon" type="image/svg+xml" href="{depth}tool-icon.svg">
-<link rel="stylesheet" href="{depth}style.css"><script defer src="{depth}topics.js"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="{depth}style.css?v=lookup1"><script defer src="{depth}topics.js?v=lookup1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="recallradar"><a class="skip" href="#main">Skip to notices</a>
 <header><div class="wrap">{link(depth,"Recall Radar")}{link("https://coolcode.ca/","CoolCode.ca")}</div></header>
-<main class="wrap" id="main"><h1 class="topic-title">{escape(title)}</h1><p>{escape(description)}</p><p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>{content}</main>
+<main class="wrap lookup" id="main"><h1 class="topic-title">{escape(heading)}</h1>{content}
+<p data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p></main>
 <footer class="wrap">{link(SOURCE,"Government of Canada recalls and safety alerts")} · {link("https://coolcode.ca/report/?tool=recallradar","Report an issue")}</footer>
 </body></html>'''
 
 
-def notice_browser(directory, rows):
+def notice_browser(directory, rows, links):
     # Only the selected categories are needed here. Keep the full vehicle feed out of the page.
     data = [{key: row.get(key, "") for key in
              ("title", "product", "url", "issue", "updated", "category", "archived")} for row in rows]
@@ -46,21 +47,28 @@ def notice_browser(directory, rows):
         issue = escape(row.get("issue") or "")
         preview.append(f'<li class="topic-item">{link(row["url"],row["title"])}<br>'
                        f'<span class="muted">Updated {updated}{" · " + issue if issue else ""}</span></li>')
-    return f"""<section class="panel" aria-labelledby="notice-heading">
-<h2 id="notice-heading">Find a notice</h2>
+    return f"""<section class="panel lookup-box" aria-labelledby="notice-heading">
 <div hidden id="topic-controls">
-<div class="filters"><label class="keywords">Search by product, brand or issue
-<input type="search" autocomplete="off" id="term"></label>
-<label>Last updated in<select id="updated-year"><option value="">All years</option></select></label><button id="clear">Clear filters</button></div>
-<label><input type="checkbox" id="archived"> Include archived notices</label>
-<p><a href="#matches">Jump to matching notices</a> · <a href="https://recalls-rappels.canada.ca/en">Check the federal database</a></p>
-<details open><summary>Most frequently listed issues</summary>
-<p class="muted">Choose a bar to see the official notices behind it. Counts follow your search and archive setting. A notice can list several issues or none. Bar length shows the share of matching notices. Counts cannot measure product risk. <a href="./notices.json" download>Download this page’s source rows (JSON)</a>.</p>
-<div id="issues"></div></details></div>
-<p id="scope">Showing {len(preview)} of {len(current):,} non-archived notices by last update. Open a notice for affected models, lots and instructions.</p>
+<form id="topic-search" role="search">
+<label id="notice-heading" for="term">Product, brand or issue</label>
+<div class="search-line"><input type="search" autocomplete="off" enterkeyhint="search" id="term"><button type="submit">Search</button></div>
+</form>
+<div class="row quick-actions">
+<details id="topic-filters"><summary>Filters<span id="topic-filter-note"></span></summary>
+<div class="filters"><label>Last updated in<select id="updated-year"><option value="">All years</option></select></label></div>
+<label><input type="checkbox" id="archived"> Include archived notices</label></details>
+<button type="button" id="clear" hidden>Clear filters</button>
+<details id="issue-chart"><summary>Most frequent issues</summary>
+<p class="muted">Choose a bar to filter notices. Each bar shows the share of matches with that issue. A notice can list several issues or none. Counts cannot measure product risk. <a href="./notices.json" download>Download this page’s source rows (JSON)</a>.</p>
+<div id="issues"></div></details>
+</div></div>
+<p class="coverage">{links}</p>
+<p id="scope">Showing {len(preview)} of {len(current):,} non-archived notices by last update.</p>
 <p id="matches" tabindex="-1" role="status"></p>
+<p class="safety">Check models, lots and instructions in the official notice. No match doesn’t guarantee safety.</p>
 <ul class="topic-results" id="notices">{''.join(preview)}</ul>
-<button hidden id="more">Show more notices</button></section>"""
+<button hidden id="more">Show more notices</button>
+<p><a href="#matches">Back to matches</a> · <a href="https://recalls-rappels.canada.ca/en">Check the federal database</a></p></section>"""
 
 
 def publish_topics(stage, snapshot):
@@ -89,13 +97,13 @@ def publish_topics(stage, snapshot):
         search = "../../?" + urlencode({"category": slug}) + "#search-title"
         topic_dir = directory / slug
         topic_dir.mkdir()
-        body = (f'<p>{len(current):,} non-archived notices · {archived:,} archived. {escape(date_note)}</p>'
-                f'<p>{link("../","All product categories")} · {link(search, "Open this category in Recall Radar")}</p>'
-                + notice_browser(topic_dir, rows)
+        links = f'{link("../","All categories")} · {link(search, "Open in Recall Radar")}'
+        body = (notice_browser(topic_dir, rows, links)
+                + f'<p>{len(current):,} non-archived notices · {archived:,} archived. {escape(date_note)}</p>'
                 + '<p>The publisher can assign a notice to several categories. '
                 'A missing match or an archive flag cannot establish whether a particular product is safe. '
                 'Use the model or lot number and the instructions in the official notice.</p>')
-        (topic_dir / "index.html").write_text(render(f"records/{slug}/",title,description,body),encoding="utf-8")
+        (topic_dir / "index.html").write_text(render(f"records/{slug}/",title,description,body,heading+" recalls in Canada"),encoding="utf-8")
         latest = ("Latest update " + escape(current[0]["updated"])) if current and current[0].get("updated") else ""
         entries.append(f'<li class="topic-item">{link("./"+slug+"/",label)}<br>{len(current):,} non-archived · {archived:,} archived<br><small>{latest}</small></li>')
         if rows:
@@ -104,15 +112,16 @@ def publish_topics(stage, snapshot):
     combined = [r for r in snapshot["rows"] if any(topic_matches(r, t["label"]) for t in topics)]
     description = (f"Search {len(combined):,} Canadian recalls and safety alerts across {len(topics)} consumer product categories. "
                    "Find a brand or product and open its federal notice.")
-    body = (f'<p>{escape(date_note)} Each notice counts once here, even when listed in several categories.</p>'
+    links = link("#categories","Browse categories") + " · " + link("../#query","Search all notices")
+    body = (notice_browser(directory, combined, links)
+            + f'<p>{escape(date_note)} Each notice counts once here, even when listed in several categories.</p>'
             + '<nav class="task-entries" aria-label="Recall searches">'
             + link("#notice-heading","Search these products")
             + link("../#query","Search all categories including food")
             + link("../vehicle-history/","Vehicle recall history")
             + link("../car-seats/","Child seat notices") + '</nav>'
-            + '<nav aria-label="Product categories"><ul class="topic-grid">'+''.join(entries)+'</ul></nav>'
-            + notice_browser(directory, combined))
-    (directory / "index.html").write_text(render("records/","Canadian product recalls by brand and category",description,body),encoding="utf-8")
+            + '<nav id="categories" aria-label="Product categories"><ul class="topic-grid">'+''.join(entries)+'</ul></nav>')
+    (directory / "index.html").write_text(render("records/","Canadian product recalls by brand and category",description,body,"Canadian product recalls"),encoding="utf-8")
     sitemap = ET.Element("urlset", xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in paths:
         ET.SubElement(ET.SubElement(sitemap,"url"),"loc").text = BASE+path

@@ -60,7 +60,7 @@ export function chartRows(rows) {
   $('search-selection').textContent='Chart filters · '+choices.join(' · ');
   $('clear-chart').hidden=!choices.length;
   $('chart-total').textContent=count(total)+' matching notices';
-  $('chart-jump').textContent='Read matching notices ('+count(total)+') ↓';
+  $('chart-jump').textContent='Read matching notices ('+count(total)+') ↑';
   $('chart-stats').replaceChildren(...[[stats.dated,'with an update date'],[total-stats.dated,'without a usable date'],
     [stats.archived,'archived'],[stats.withVehicles,'with listed vehicles']].map(([n,title])=>{
       const box=el('div');box.append(el('strong',count(n)),title);return box;

@@ -49,12 +49,14 @@ def check(browser, base, width):
     expect(page.locator('#watch-status')).to_contain_text('Started a comparison')
     stamp = archive['last']
     page.reload()
+    page.click('#watchlist > summary')
     expect(page.locator('#watch-status')).to_contain_text(f'{len(ids)} changed notices')
     page.locator('#watch-summary > details').nth(1).locator('summary').first.click()
     expect(page.locator('#watch-summary article')).to_have_count(len(ids))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert 'Replay' not in page.url
     page.reload()
+    page.click('#watchlist > summary')
     expect(page.locator('#watch-status')).to_contain_text('0 changed notices')
     page.get_by_role('button',name='Remove Replay brand').click()
     assert page.evaluate("!localStorage.getItem('coolcode:recallradar:watch-check:v1')")

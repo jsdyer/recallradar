@@ -21,6 +21,13 @@ def main():
             page.goto(base + path)
             page.wait_for_selector('#term')
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+            assert not page.is_visible('#archived') and not page.is_visible('#issues')
+            page.fill('#term', 'zzzzzzznoresult')
+            page.click('#topic-search button')
+            assert 'No matches' in page.inner_text('#matches')
+            page.click('#clear')
+            page.click('#topic-filters > summary')
+            page.click('#issue-chart > summary')
             for archived in (False, True):
                 page.set_checked('#archived', archived)
                 subset = [r for r in rows if archived or not r['archived']]
