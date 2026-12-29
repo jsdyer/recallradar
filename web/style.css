@@ -222,3 +222,34 @@ h1 { overflow-wrap: anywhere; }
   .lookup .result-head h2 { flex-basis:100%; }
   .lookup .quick-actions { gap:.1rem .64rem; font-size:.87rem; }
 }
+
+/* Keep the first notice close to the query and give a single notice its own view. */
+.lookup #record:not([hidden]) ~ * { display:none; }
+.lookup #record { max-width:42rem; margin-inline:auto; overflow-wrap:anywhere; }
+.lookup #record h2 { margin:.65rem 0 0; font-size:clamp(1.25rem,4vw,1.65rem); }
+.lookup #record p { margin:.6rem 0; }
+.lookup #record .record-issue { display:block; padding:.5rem .8rem; background:var(--page); border-left:3px solid var(--green); }
+.lookup .record-action, .lookup .vehicle-record div > a { display:inline-block; color:var(--panel); background:var(--green); font-weight:700; margin-top:.8rem; padding:.65rem 1rem; border-radius:.4rem; }
+.lookup .record-action:hover, .lookup .vehicle-record div > a:hover { text-decoration-thickness:.15rem; }
+.lookup .notice-facts { display:flex; flex-wrap:wrap; gap:.1rem .8rem; align-items:center; font-size:.9rem; color:var(--muted); }
+.lookup .notice-facts strong { color:var(--ink); }
+.lookup .notice-facts .record-link { margin-left:auto; font-weight:600; }
+.lookup .record-link { padding:.25rem 0; }
+.lookup .card h3 a { text-decoration-thickness:1px; }
+.lookup .card { padding-block:.7rem; }
+.lookup .result-head { gap:.4rem .5rem; }
+.lookup .result-head button { min-height:2.25rem; padding:.2rem .4rem; border-radius:.35rem; font-size:.87rem; }
+.lookup .result-head button:disabled { cursor:default; }
+.lookup .notice-list .coverage { margin-top:.25rem; }
+.lookup #search label[for=query] { font-size:.95rem; }
+.lookup #search { margin-top:.65rem; }
+.lookup .search-line { margin-bottom:.25rem; }
+@media(max-width:480px) {
+  .lookup .result-head h2 { line-height:1.15; }
+  .lookup .safety,.lookup .coverage { font-size:.885rem; }
+  .lookup .quick-actions { gap:.1rem .6rem; }
+  .lookup .card:first-child { margin-top:.5rem; }
+}
+.lookup .vehicle-record p { margin:.5rem 0 0; }
+.lookup .vehicle-record .meta { margin-bottom:.5rem; }
+.lookup .vehicle-record div > a { margin-top:.6rem; }

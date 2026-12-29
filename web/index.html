@@ -9,20 +9,25 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src https://coolcode.ca/recallradar/tool-icon.svg https://coolcode.ca/assets/catalogue-marks.webp; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-src 'self'">
 <title>Canadian Recall Search and Safety Notice Charts · CoolCode</title>
 <link rel="icon" type="image/svg+xml" href="./tool-icon.svg">
-<link rel="stylesheet" href="./style.css?v=lookup1">
-<script type="module" src="./app.mjs?v=lookup1"></script>
+<link rel="stylesheet" href="./style.css?v=notice2">
+<script type="module" src="./app.mjs?v=notice2"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body data-tool-id="recallradar">
 <a class="skip" href="#main">Skip to search</a>
 <header><div class="wrap"><a href="../">CoolCode.ca</a><a href="https://github.com/jsdyer/recallradar">Source code</a></div></header>
 <main id="main" class="wrap lookup">
+<section id="record" class="panel lookup-box" aria-labelledby="record-title" hidden>
+<a href="#query" id="return-search">Search Canadian recalls</a>
+<h2 id="record-title" tabindex="-1">Loading notice…</h2>
+<div id="record-body"></div>
+</section>
 <section class="panel lookup-box" aria-labelledby="search-title">
 <p class="tool-name">Recall Radar</p>
 <h1 id="search-title">Search Canadian recalls</h1>
 <!-- case-context -->
 <form id="search" role="search">
-<label for="query">Product, brand, vehicle or recall number</label>
+<label for="query">Brand, product, vehicle or recall #</label>
 <div class="search-line">
 <input id="query" type="search" maxlength="150" autocomplete="off" enterkeyhint="search" placeholder="e.g. Whirlpool">
 <button type="submit">Search</button>
@@ -40,8 +45,6 @@
 <p>For an older product, run the same search twice with this box off and on. In the <a href="https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3">federal export</a>, an Archived value of 1 means the program has archived that notice. Each program sets its own timetable from the last update and can adjust it for an individual notice. Food and medicine often have shorter windows than vehicles and household products.</p>
 <p>An archived notice alone cannot tell you whether a specific item was repaired. Check the original notice and its model, lot or date range. The export contains the latest fields for each entry. Our comparisons can only show changes between saved copies.</p></details>
 </details>
-<button type="button" id="reset" hidden>Reset</button>
-<button id="save" type="button" disabled hidden>Save search term</button>
 <a href="./food/">Food label</a>
 <a href="./vehicle-history/">Vehicles</a>
 <details id="other-searches"><summary>More</summary>
@@ -57,7 +60,7 @@
 <a href="/recallradar/changes/">Expanded recalls and recorded edits</a>
 <a href="https://recalls-rappels.canada.ca/en/subscribe">Subscribe to official recall emails</a>
 <a href="./changes/?show=changes">Review recorded changes by notice</a>
-<a href="#trends">What’s rising or falling?</a>
+<a href="#charts">Charts</a><a href="#trends">Trends</a>
 <a href="#results-title">Read matching notices</a>
 </nav></details>
 </div>
@@ -73,15 +76,16 @@
 </section>
 <section class="panel notice-list" aria-labelledby="results-title">
 <div class="row result-head"><h2 id="results-title" tabindex="-1"><span id="status" role="status">Loading notices…</span></h2>
-<a href="#charts">Charts</a><a href="#trends">Trends</a></div>
+<button id="save" type="button" disabled hidden>Save search</button>
+<button type="button" id="reset" hidden>Reset</button></div>
 
 <p class="safety">Check models, lots and instructions in the official notice. No match doesn’t guarantee safety.</p>
-<p class="coverage">Vehicle details cover 60 days. <a href="./vehicle-history/#history-search">Older recalls</a></p>
+<p class="coverage">60 days of vehicle details · <a href="./vehicle-history/#history-search">Older recalls</a></p>
 <div id="items"></div>
 <div class="row pages"><a href="#query">Back to search</a><button id="back" type="button" disabled>Previous</button><span id="page" role="status"></span><button id="next" type="button" disabled>Next</button></div>
 </section>
 <details class="panel chart-panel" id="charts">
-<summary>Explore notice trends and common issues</summary>
+<summary>Charts by date and issue</summary>
 <p>Try a year, then a month. Choose an issue, product category or issuing organization to see the notices behind the numbers. The search filters above apply to both charts.</p>
 <!-- chart-preview -->
 <div id="chart-controls" hidden>

@@ -18,7 +18,11 @@ Choose U.S. products to look up a model or notice number. Switch to Incident rep
 
 Keep the primary search, count and first official notice visible before charts or navigation lists. Preserve linked filters, chart fragments, watch comparisons and direct model-year routes. The product pages include static notice links even if their local search cannot start. Vehicle examples put the manufacturer’s VIN lookup above individual campaign details. Search terms stay in the browser.
 
-After a live build, set `CHROMIUM_PATH` if necessary and run the browser checks in `tests/downloads_browser.py`, `tests/topics_browser.py`, `tests/vehicle_browser.py`, `tests/charts_browser.py` and `tests/watch_browser.py`.
+The title opens the official notice. **Details** opens one record, including its issue, update date, source and any vehicle details. For example, [notice 59821](https://coolcode.ca/recallradar/#notice-59821) uses a public ID. Back returns to the prior search. An archived notice can load its own record without changing the archive filter. Missing records lead to the federal search. These links always use the latest published snapshot.
+
+The build includes monthly vehicle makes in the Canadian snapshot. Brand searches that cannot start a make and model skip the larger model index. Older snapshots keep the previous lookup behaviour. Charts wait until opened to draw bars, while selected chart filters still narrow results when closed.
+
+After a live build, set `CHROMIUM_PATH` if necessary and run the browser checks in `tests/records_browser.py`, `tests/downloads_browser.py`, `tests/topics_browser.py`, `tests/vehicle_browser.py`, `tests/charts_browser.py` and `tests/watch_browser.py`.
 
 ## Food package comparison
 

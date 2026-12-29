@@ -26,7 +26,7 @@ def render(path, title, description, content, heading):
 <link rel="canonical" href="{url}"><meta property="og:title" content="{escape(title,quote=True)}">
 <meta property="og:description" content="{escape(description,quote=True)}"><meta property="og:url" content="{url}">
 <link rel="icon" type="image/svg+xml" href="{depth}tool-icon.svg">
-<link rel="stylesheet" href="{depth}style.css?v=lookup1"><script defer src="{depth}topics.js?v=lookup1"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="{depth}style.css?v=notice2"><script defer src="{depth}topics.js?v=notice2"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head><body data-tool-id="recallradar"><a class="skip" href="#main">Skip to notices</a>
 <header><div class="wrap">{link(depth,"Recall Radar")}{link("https://coolcode.ca/","CoolCode.ca")}</div></header>
 <main class="wrap lookup" id="main"><h1 class="topic-title">{escape(heading)}</h1>{content}
@@ -35,10 +35,10 @@ def render(path, title, description, content, heading):
 </body></html>'''
 
 
-def notice_browser(directory, rows, links):
+def notice_browser(directory, rows, links, base):
     # Only the selected categories are needed here. Keep the full vehicle feed out of the page.
     data = [{key: row.get(key, "") for key in
-             ("title", "product", "url", "issue", "updated", "category", "archived")} for row in rows]
+             ("id", "title", "product", "url", "issue", "updated", "category", "archived")} for row in rows]
     (directory / "notices.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     current = [r for r in rows if not r.get("archived")]
     preview = []
@@ -62,12 +62,12 @@ def notice_browser(directory, rows, links):
 <p class="muted">Choose a bar to filter notices. Each bar shows the share of matches with that issue. A notice can list several issues or none. Counts cannot measure product risk. <a href="./notices.json" download>Download this page’s source rows (JSON)</a>.</p>
 <div id="issues"></div></details>
 </div></div>
-<p class="coverage">{links}</p>
 <p id="scope">Showing {len(preview)} of {len(current):,} non-archived notices by last update.</p>
 <p id="matches" tabindex="-1" role="status"></p>
 <p class="safety">Check models, lots and instructions in the official notice. No match doesn’t guarantee safety.</p>
-<ul class="topic-results" id="notices">{''.join(preview)}</ul>
+<ul class="topic-results" id="notices" data-base="{base}">{''.join(preview)}</ul>
 <button hidden id="more">Show more notices</button>
+<p class="coverage">{links}</p>
 <p><a href="#matches">Back to matches</a> · <a href="https://recalls-rappels.canada.ca/en">Check the federal database</a></p></section>"""
 
 
@@ -98,7 +98,7 @@ def publish_topics(stage, snapshot):
         topic_dir = directory / slug
         topic_dir.mkdir()
         links = f'{link("../","All categories")} · {link(search, "Open in Recall Radar")}'
-        body = (notice_browser(topic_dir, rows, links)
+        body = (notice_browser(topic_dir, rows, links, "../../")
                 + f'<p>{len(current):,} non-archived notices · {archived:,} archived. {escape(date_note)}</p>'
                 + '<p>The publisher can assign a notice to several categories. '
                 'A missing match or an archive flag cannot establish whether a particular product is safe. '
@@ -113,7 +113,7 @@ def publish_topics(stage, snapshot):
     description = (f"Search {len(combined):,} Canadian recalls and safety alerts across {len(topics)} consumer product categories. "
                    "Find a brand or product and open its federal notice.")
     links = link("#categories","Browse categories") + " · " + link("../#query","Search all notices")
-    body = (notice_browser(directory, combined, links)
+    body = (notice_browser(directory, combined, links, "../")
             + f'<p>{escape(date_note)} Each notice counts once here, even when listed in several categories.</p>'
             + '<nav class="task-entries" aria-label="Recall searches">'
             + link("#notice-heading","Search these products")

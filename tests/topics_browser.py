@@ -38,20 +38,26 @@ def main():
                 first.click()
                 if counts[key] > 12:
                     page.click('#more')
-                urls = page.locator('#notices a').evaluate_all('links => links.map(a=>a.href)')
+                urls = page.locator('#notices .topic-source').evaluate_all('links => links.map(a=>a.href)')
                 assert urls == [r['url'] for r in subset if key in r['issue'].split(' - ')][:24]
                 first.click()
             year = next(r['updated'][:4] for r in rows if r.get('updated'))
             page.select_option('#updated-year',year)
             expected = [r['url'] for r in rows if (r.get('updated') or '').startswith(year)]
-            assert page.locator('#notices a').evaluate_all('links=>links.map(a=>a.href)') == expected[:12]
+            assert page.locator('#notices .topic-source').evaluate_all('links=>links.map(a=>a.href)') == expected[:12]
             page.fill('#term', 'zzzzzzznoresult')
             assert 'No matches' in page.inner_text('#matches')
             page.click('#clear')
             assert not page.is_checked('#archived')
             assert page.input_value('#updated-year') == ''
-            assert page.locator('#notices a').count() == 12
+            assert page.locator('#notices .topic-source').count() == 12
             assert page.url == base + path
+            source = next(row for row in rows if not row['archived'])
+            page.locator('#notices .record-link').first.click()
+            page.wait_for_selector('#record .record-action')
+            assert page.url == base.removesuffix('records/') + '#notice-' + source['id']
+            assert page.inner_text('#record-title') == source['title']
+            assert page.get_attribute('#record .record-action','href') == source['url']
             page.close()
         page = browser.new_page(java_script_enabled=False)
         page.goto(base + 'sports-and-fitness/')

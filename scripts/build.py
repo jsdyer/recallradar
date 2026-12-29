@@ -195,6 +195,9 @@ def main():
         page = page.replace("<!-- product-categories -->", publish_topics(stage, snapshot))
         publish_pages(stage, page, json.loads((ROOT / 'tool.json').read_text(encoding='utf-8')), snapshot)
         build_vehicle_history(stage)
+        # Skip the large historical model index for searches unrelated to a vehicle.
+        makes = json.loads((stage / 'vehicle-history/data/index.json').read_text(encoding='utf-8'))['makes']
+        snapshot['vehicleMakes'] = [row['make'] for row in makes]
         build_seats(stage)
         publish_noticegarage(ROOT, stage)
         timeline_data = {

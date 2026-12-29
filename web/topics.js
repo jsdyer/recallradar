@@ -45,13 +45,21 @@ function render() {
     item.className = 'topic-item';
     const link = element('a',row.title);
     link.href = row.url;
-    const meta = element('span',[row.archived ? 'Archived' : '',row.updated && 'Updated ' + row.updated,row.issue].filter(Boolean).join(' · '));
-    meta.className = 'muted';
-    item.append(link);
-    if (row.product && clean(row.product) !== clean(row.title)) {
-      item.append(element('p',row.product));
-    } else item.append(document.createElement('br'));
-    item.append(meta);
+    link.className = 'topic-source';
+    const facts = element('p','');
+    facts.className = 'notice-facts';
+    if (row.archived) facts.append(element('strong','Archived'));
+    if (row.issue) facts.append(element('strong',row.issue));
+    if (row.updated) facts.append(element('span','Updated ' + row.updated));
+    if (row.id) {
+      const record = element('a','Details');
+      record.className = 'record-link';
+      record.href = $('notices').dataset.base + '#notice-' + encodeURIComponent(row.id);
+      record.setAttribute('aria-label','Details for ' + row.title);
+      facts.append(record);
+    }
+    item.append(link, facts);
+    if (row.product && clean(row.product) !== clean(row.title)) item.append(element('p',row.product));
     return item;
   }));
   $('more').hidden = shown.length === matches.length;

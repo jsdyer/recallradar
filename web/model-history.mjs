@@ -1,6 +1,21 @@
 import {modelLookup, vehicleQuery} from './vehicles.mjs';
 
 let index, generation = 0;
+const compact = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+// A monthly model key starts with its make, including compact forms like FordF150.
+// Keep both interpretations of a leading year, just as vehicleQuery does.
+export function possibleModel(raw, makes) {
+  if (!makes?.length) return true; // Pages built before the make list was included.
+  const whole = compact(raw);
+  const withoutYear = compact(raw.trim().replace(/^(?:19|20)\d\d\s+/, ''));
+  return makes.some(make => whole.startsWith(make) || withoutYear.startsWith(make));
+}
+
+export function makePrefixes(makes) {
+  return makes?.map(compact);
+}
+
 async function loadIndex() {
   const response = await fetch(new URL('./vehicle-history/models.json', import.meta.url));
   if (!response.ok) throw new Error('Missing vehicle index');
@@ -11,12 +26,12 @@ async function loadIndex() {
 
 // The monthly archive and the 60-day details can overlap. Keep both lists
 // separate, and send only a recognized public make/model/year on click.
-export async function showHistory(panel, text, current) {
+export async function showHistory(panel, text, current, makes) {
   const request = ++generation;
   panel.hidden = true;
   panel.replaceChildren();
   const raw = text || [current.vehicle, current.year].join(' ').trim();
-  if (!raw || current.category || (current.issuer && current.issuer !== 'TC')) return;
+  if (!raw || current.category || (current.issuer && current.issuer !== 'TC') || !possibleModel(raw, makes)) return;
   try {
     index ??= loadIndex().catch(error => { index = null; throw error; });
     const {models, retrieved} = await index;

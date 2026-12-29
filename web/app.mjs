@@ -2,9 +2,9 @@ import {checkWatch} from './changes/watch.mjs';
 import {initTrends} from './trends.mjs?v=recent1';
 import {loadSnapshot, loadArchive} from './notices.mjs';
 import {fields} from './chart-model.mjs';
-import {initCharts,chartRows,resetCharts} from './charts.mjs?v=lookup1';
+import {initCharts,chartRows,resetCharts} from './charts.mjs?v=notice2';
 import {vehicleMatches, modelLookup, vehicleQuery, vehicleNotice} from './vehicles.mjs';
-import {showHistory} from './model-history.mjs';
+import {showHistory, makePrefixes} from './model-history.mjs?v=notice2';
 const $ = (id) => document.getElementById(id);
 const pageSize = 24;
 const presetHeading = $('search-title').textContent;
@@ -16,7 +16,7 @@ const labels = { TC: 'Transport Canada', CFIA: 'Canadian Food Inspection Agency'
 const transportLink = 'https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats';
 const format = new Intl.NumberFormat('en-CA');
 const normalized = (text) => text.toLowerCase().normalize('NFKD').replace(/\p{M}|['’]/gu, '').replace(/[^\p{L}\d]+/gu, ' ').trim();
-let items, updateTrends, checkedAt, partial, loadingArchive;
+let items, updateTrends, checkedAt, partial, loadingArchive, makes;
 let page = 0;
 let saved = [];
 
@@ -48,7 +48,7 @@ function filters() {
 }
 
 function matches(item, { query, recent, issuer, archived, vehicle, year, category }) {
-  if (category && !item.categories.includes(category)) return false;
+  if (category && !item.groups.category.includes(category)) return false;
   if (!vehicleMatches(item, vehicle, year)) return false;
   if (vehicle && recent && (vehicle !== recent.make + ' ' + recent.model
     || (year && recent.year && year !== recent.year))) return false;
@@ -58,36 +58,96 @@ function matches(item, { query, recent, issuer, archived, vehicle, year, categor
   return vehicleNotice(item, query, recent);
 }
 
+function official(item, text) {
+  const link = node('a', text);
+  link.href = item.url || transportLink;
+  return link;
+}
+
+function vehicleDetails(item) {
+  const { vehicles, types, categories, date } = item.transport;
+  const more = node('details');
+  const vehicleLabel = vehicles.length === 1 ? vehicles[0].filter(Boolean).join(' ')
+    : vehicles.length ? `${format.format(vehicles.length)} listed combinations` : '';
+  more.append(node('summary', vehicleLabel ? 'Vehicle details · ' + vehicleLabel : 'Vehicle details'));
+  const note = [date && `Recall date ${date}`, ...types, ...categories].filter(Boolean).join(' · ');
+  if (note) more.append(node('p', note, 'muted'));
+  if (vehicles.length) {
+    const list = node('ul');
+    for (const vehicle of vehicles) list.append(node('li', vehicle.filter(Boolean).join(' ')));
+    more.append(list);
+  }
+  return more;
+}
+
 function notice(item) {
   const article = node('article', '', 'card');
   const headline = node('h3');
-  const link = node('a', item.title);
-  link.href = item.url || transportLink;
-  headline.append(link);
-  const details = [labels[item.org] || item.org,
-    item.updated && `Updated ${item.updated}`, item.archived && 'Archived',
-    item.category, item.number && `Recall ${item.number}`].filter(Boolean);
-  article.append(headline, node('p', details.join(' · '), 'meta'));
-  if (item.product) article.append(node('p', item.product));
-  if (item.issue) article.append(node('p', item.issue, 'muted'));
+  headline.append(official(item, item.title));
+  const facts = node('p', '', 'notice-facts');
+  if (item.archived) facts.append(node('strong', 'Archived'));
+  if (item.issue) facts.append(node('strong', item.issue));
+  if (item.updated) facts.append(node('span', 'Updated ' + item.updated));
+  const record = node('a', 'Details', 'record-link');
+  record.href = '#notice-' + encodeURIComponent(item.id);
+  record.setAttribute('aria-label', 'Details for ' + item.title);
+  facts.append(record);
+  article.append(headline, facts);
+  if (item.product && item.product !== item.title) article.append(node('p', item.product));
   if (!item.url) article.append(node('p', 'Use the recall number to look up the notice in the official vehicle recall search.', 'muted'));
-  if (item.transport) {
-    const { vehicles, types, categories, date } = item.transport;
-    const more = node('details');
-    const vehicleLabel = vehicles.length === 1 ? vehicles[0].filter(Boolean).join(' ')
-      : vehicles.length ? `${format.format(vehicles.length)} listed combinations` : '';
-    more.append(node('summary', vehicleLabel ? 'Vehicle details · ' + vehicleLabel : 'Vehicle details'));
-    const note = [date && `Recall date ${date}`, ...types, ...categories].filter(Boolean).join(' · ');
-    if (note) more.append(node('p', note, 'muted'));
-    if (vehicles.length) {
-      const list = node('ul');
-      for (const vehicle of vehicles) list.append(node('li', vehicle.filter(Boolean).join(' ')));
-      more.append(list);
-    }
-    article.append(more);
-  }
+  if (item.transport) article.append(vehicleDetails(item));
   return article;
 }
+
+// A record link shares only the public notice identifier. Keep the live search,
+// including transient chart and pagination choices, in place for Back.
+const searchTitle = document.title;
+const noticeId = () => location.hash.match(/^#notice-([a-zA-Z0-9_-]+)$/)?.[1];
+function showRecord(failure = '') {
+  const id = noticeId();
+  const panel = $('record');
+  if (!id) {
+    if (panel.hidden) return;
+    panel.hidden = true;
+    document.title = searchTitle;
+    if (location.hash === '#query') $('query').focus();
+    return;
+  }
+  panel.hidden = false;
+  const heading = $('record-title'), body = $('record-body');
+  body.replaceChildren();
+  const item = items?.find(row => row.id === id);
+  if (!item) {
+    heading.textContent = 'Loading notice…';
+    if (!failure && partial) completeSnapshot();
+    else if (failure || items) {
+      heading.textContent = 'Notice unavailable';
+      body.append(node('p', failure || 'This notice is missing from the latest snapshot. Its absence cannot confirm safety.'),
+        official({url:'https://recalls-rappels.canada.ca/en'}, 'Check the federal database'));
+    }
+  } else {
+    heading.textContent = item.title;
+    const status = [item.archived && 'Archived', item.updated && 'Updated ' + item.updated].filter(Boolean);
+    body.append(node('p', status.join(' · '), 'meta'));
+    if (item.issue) body.append(node('strong', item.issue, 'record-issue'));
+    if (item.product && item.product !== item.title) body.append(node('p', item.product));
+    if (item.number) body.append(node('p', 'Recall ' + item.number));
+    const action = official(item, item.url ? 'Read the official notice' : 'Search Transport Canada');
+    action.className = 'record-action';
+    body.append(action, node('p', item.url
+      ? 'Check the affected models or lots and follow the instructions in the official notice.'
+      : 'Use the recall number above to check the affected vehicles and instructions.'));
+    if (item.transport) body.append(vehicleDetails(item));
+    const source = [labels[item.org] || item.org, item.category, 'Notice ' + item.id,
+      checkedAt && 'Snapshot ' + checkedAt.slice(0,10)].filter(Boolean);
+    body.append(node('p', source.join(' · '), 'meta'));
+  }
+  document.title = heading.textContent + ' · Recall Radar';
+  heading.focus({preventScroll:true});
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => showRecord());
+showRecord();
 
 function render() {
   const current = filters();
@@ -112,7 +172,7 @@ function render() {
     completeSnapshot();
     return;
   }
-  showHistory($('vehicle-result'), term, current);
+  showHistory($('vehicle-result'), term, current, makes);
   const filtered = items.filter((item) => matches(item, current));
   const matching = chartRows(filtered);
   const narrowed = Boolean(term || applied.length || !$('search-selection').hidden);
@@ -230,8 +290,7 @@ $('save').addEventListener('click', () => {
 });
 $('reset').addEventListener('click', () => {
   resetCharts();
-  // The existing #reset button shadows the form's reset method.
-  HTMLFormElement.prototype.reset.call($('search'));
+  $('search').reset();
   $('archive').checked = false;
   syncFilters();
   populateYears();
@@ -249,12 +308,11 @@ $('next').addEventListener('click', () => changePage(1));
 displayTerms();
 
 function searchable(item) {
+  const portalText = normalized([item.title,item.product,item.issue,item.number,item.category].filter(Boolean).join(' '));
+  const variantText = item.transport?.vehicles.map(row => normalized(row.join(' ')));
   return {
-    ...item, groups: fields(item), categories: (item.category || '').split(' - ').map(label => label.trim()),
-    variantText: item.transport?.vehicles.map(row => normalized(row.join(" "))),
-    portalText: normalized([item.title,item.product,item.issue,item.number,item.category].filter(Boolean).join(' ')),
-    search: normalized([item.title, item.product, item.issue, item.number, item.category,
-      ...(item.transport?.vehicles.flat() ?? [])].filter(Boolean).join(' ')),
+    ...item, groups: fields(item), variantText, portalText,
+    search: variantText?.length ? portalText + ' ' + variantText.join(' ') : portalText,
   };
 }
 
@@ -275,6 +333,7 @@ async function completeSnapshot() {
     let i = 0, j = 0;
     items = partial.rows.map(row => row === null ? searchable(archived[i++]) : items[j++]);
     partial = null;
+    if (noticeId()) showRecord();
   } catch {
     if ($('archive').checked) {
       $('archive').checked = false;
@@ -282,6 +341,7 @@ async function completeSnapshot() {
       render();
       $('status').textContent += ' · Only current notices shown. The archive could not load. Retry or reload.';
     }
+    if (noticeId()) showRecord('The archive could not load. Reload to retry.');
     if (saved.length) $('watch-status').textContent = 'Comparison unavailable. Your last check is unchanged. Reload to retry.';
     return;
   } finally {
@@ -295,6 +355,7 @@ try {
   const snapshot = await loadSnapshot(saved.length || $('archive').checked);
   if (snapshot.archive) partial = snapshot;
   items = snapshot.rows.filter(Boolean).map(searchable);
+  makes = makePrefixes(snapshot.vehicleMakes);
   for (const item of items) {
     for (const [make, model, year] of item.transport?.vehicles || []) {
       if (!make || !model) continue;
@@ -319,6 +380,7 @@ try {
   render();
   checkedAt=snapshot.retrievedAt;
   if (saved.length) refreshWatch();
+  if (noticeId()) showRecord();
   // The result list is above the charts and can change the position of linked sections.
   if (location.hash==='#charts' || location.hash==='#sources-title') $(location.hash.slice(1)).scrollIntoView();
   if (location.hash==='#trends') {
@@ -327,4 +389,5 @@ try {
   }
 } catch {
   $('status').textContent = 'The snapshot could not be loaded. Try reloading or open the official sources below.';
+  if (noticeId()) showRecord('The snapshot could not load. Reload to retry.');
 }

@@ -81,15 +81,17 @@ def build_vehicle_history(stage):
                 'The label notice explains why a recall was unnecessary. A matching archive row alone cannot establish an outstanding repair.</p>'
                 if slug == 'bmw-x3-2011' else '')
         html = f'''<!doctype html><html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{escape(title)} · Recall Radar</title><meta name="description" content="{escape(title, quote=True)} from Transport Canada's historical recall database."><link rel="canonical" href="{url}"><link rel="icon" type="image/svg+xml" href="../../tool-icon.svg">
-<link rel="stylesheet" href="../../style.css?v=lookup1"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
+<link rel="stylesheet" href="../../style.css?v=notice2"><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="recallradar"><header><div class="wrap"><a href="../../">Recall Radar</a><a href="https://coolcode.ca/">CoolCode.ca</a></div></header>
 <main class="wrap lookup">
-<section class="panel lookup-box"><h1>{escape(title)}</h1>
-<p><strong>{len(matches)} matching records</strong> in Transport Canada’s monthly archive. Retrieved {escape(index['retrieved'])}.</p>
-<p>A record alone can’t confirm an outstanding repair. <strong>{check}</strong> or ask a dealer.</p>
+<section class="panel lookup-box vehicle-record"><h1>{escape(title)}</h1>
+<p><strong>{len(matches)} matching records</strong> · Transport Canada monthly archive</p>
+<div>{check}</div>
+<p>A record can’t confirm an outstanding repair. Check the VIN or ask a dealer.</p>
+<p class="meta">Archive retrieved {escape(index['retrieved'])}</p>
 <a href="../?{escape(query, quote=True)}">Open all matching records</a> · <a href="../#vin-check">Check another VIN or vehicle</a></section>
 <section class="panel record-list"><h2>Campaign details</h2>
-<p class="muted">Showing {len(matches[:8])} of {len(matches)}. Select a system to read the full description.</p>
+<p class="muted">Showing {len(matches[:8])} of {len(matches)} · Select a system for details.</p>
 {summaries}</section>
 {note}
 <p><a href="https://recalls-rappels.canada.ca/en">Official recall search</a> · <a href="{escape(index['source'], quote=True)}">Transport Canada source and licence</a></p>

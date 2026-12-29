@@ -4,7 +4,7 @@ const count=n=>n.toLocaleString('en-CA');
 const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 const names={TC:'Transport Canada',CFIA:'Canadian Food Inspection Agency',HC:'Health Canada'};
 const defaults=()=>({year:'',month:'',dimension:'issue',label:null,limit:7});
-let state=defaults(),refresh;
+let state=defaults(),refresh,pendingRows;
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined) node.textContent=text;return node;};
 const describe=key=>!key?'No label supplied':state.dimension==='org'?names[key]||key:key;
 function change(patch,target) {
@@ -45,14 +45,20 @@ export function initCharts(update,snapshot) {
   $('all-years').onclick=()=>change({year:'',month:''},'timeline-heading');
   $('more-labels').onclick=()=>change({limit:state.limit+12},'breakdown-heading');
   $('clear-chart').onclick=()=>change({year:'',month:'',label:null,limit:7},'timeline-heading');
+  $('charts').addEventListener('toggle',()=>{
+    if ($('charts').open && pendingRows) chartRows(pendingRows);
+  });
   const reveal=()=>{if(location.hash==='#charts') $('charts').open=true;};
   window.addEventListener('hashchange',reveal);
   reveal();
 }
 export function chartRows(rows) {
-  const stats=summarize(rows,state);
   const {year,month,label}=state;
-  const total=stats.matches.length;
+  // Don't count every label and rebuild hidden SVG bars on each keystroke.
+  // Active chart filters still narrow the list even when the panel is closed.
+  pendingRows = !$('charts').open && !year && label===null ? rows : null;
+  const stats=pendingRows ? null : summarize(rows,state);
+  const total=stats ? stats.matches.length : rows.length;
   const choices=[year==='unknown'?'No usable update date':year,month&&months[Number(month)-1],
     label===null?'':describe(label)].filter(Boolean);
   $('chart-active').textContent=choices.length?'Selected · '+choices.join(' · '):'All dates and labels';
@@ -61,6 +67,7 @@ export function chartRows(rows) {
   $('clear-chart').hidden=!choices.length;
   $('chart-total').textContent=count(total)+' matching notices';
   $('chart-jump').textContent='Read matching notices ('+count(total)+') ↑';
+  if (!stats) return rows;
   $('chart-stats').replaceChildren(...[[stats.dated,'with an update date'],[total-stats.dated,'without a usable date'],
     [stats.archived,'archived'],[stats.withVehicles,'with listed vehicles']].map(([n,title])=>{
       const box=el('div');box.append(el('strong',count(n)),title);return box;

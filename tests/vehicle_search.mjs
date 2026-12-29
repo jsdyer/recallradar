@@ -190,3 +190,13 @@ test('unstructured searches cannot join two vehicle rows within a single notice'
   assert.equal(vehicleNotice(row,['brake','escape','2025'],null),false);
   assert.equal(vehicleNotice(row,['brake','escape','2024'],null),true);
 });
+
+import {makePrefixes, possibleModel} from '../web/model-history.mjs';
+test('the archive prefilter keeps compact, punctuated and dated make/model searches', () => {
+  const makes = makePrefixes(['HONDA', 'FORD', 'Land Rover', '3-D']);
+  for (const query of ['2019 Honda Civic', 'FordF150', 'Ford F-150 2019', 'LandRoverDefender', '3-D truck']) {
+    assert.equal(possibleModel(query, makes), true, query);
+  }
+  assert.equal(possibleModel('Whirlpool', makes), false);
+  assert.equal(possibleModel('FordF150', undefined), true);
+});
