@@ -9,7 +9,7 @@ from unittest.mock import patch
 from urllib.error import HTTPError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"scripts"))
-from check_seats import PREFIX, browser_document, digest_notice, direct, verify
+from check_seats import complete_html, PREFIX, browser_document, digest_notice, direct, verify
 
 
 class SeatVerification(unittest.TestCase):
@@ -89,3 +89,16 @@ class SeatVerification(unittest.TestCase):
         url = PREFIX + 'one'
         result = self.browser([(302, 'document', True, url), (200, 'document', True, url)])
         self.assertEqual(result, self.body.encode())
+
+    def test_partial_ambiguous_or_incomplete_document_keeps_the_old_review(self):
+        body = self.body.encode()
+        headers = {"Content-Type":"text/html; charset=utf-8"}
+        self.assertEqual(complete_html(body, headers), body)
+        self.assertEqual(complete_html(body, {**headers, "Content-Encoding":"gzip", "Content-Length":"2"}), body)
+        for extra in [{"Content-Type":"text/html-fake"}, {"Content-Range":"bytes 0-5/8"}, {"Content-Length":"4"}]:
+            with self.assertRaises(ValueError):
+                complete_html(body, {**headers, **extra})
+        before = self.path.read_bytes()
+        with self.assertRaises(ValueError):
+            verify(self.path, lambda url: body + b"<main>changed second section</main>")
+        self.assertEqual(self.path.read_bytes(), before)

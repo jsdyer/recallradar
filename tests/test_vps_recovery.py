@@ -3,6 +3,8 @@ from email.message import Message
 from io import BytesIO
 import json
 from pathlib import Path
+from shutil import copytree
+from xml.etree import ElementTree as ET
 import sys
 from tempfile import TemporaryDirectory
 import unittest
@@ -10,6 +12,7 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import check_seats
+from seat_pages import build_seats
 import vps_recovery as adapter
 
 
@@ -72,3 +75,25 @@ class Notices(unittest.TestCase):
             with patch.object(adapter, "build_opener") as opener, self.assertRaises(ValueError):
                 opener.return_value.open.return_value = stream
                 adapter.download(adapter.URLS[0])
+
+class Publication(unittest.TestCase):
+    def test_build_verified_seats_into_existing_sitemap(self):
+        # The VPS workflow runs this suite after applying the receipt. Use
+        # the actual tracked review and the same sitemap prerequisite as Pages.
+        root = Path(__file__).resolve().parents[1]
+        source = root / "web/car-seats"
+        review = json.loads((source / "notices.json").read_text())
+        with TemporaryDirectory() as tmp:
+            stage = Path(tmp)
+            copytree(source, stage / "car-seats")
+            sitemap = stage / "sitemap.xml"
+            ns = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+            home = "https://coolcode.ca/recallradar/"
+            sitemap.write_text(f'<urlset xmlns="{ns[1:-1]}"><url><loc>{home}</loc></url></urlset>')
+            build_seats(stage)
+            rendered = (stage / "car-seats/index.html").read_text()
+            self.assertIn(review["checked_at"], rendered)
+            for row in review["records"]:
+                self.assertIn(row["source"], rendered)
+            self.assertEqual([loc.text for loc in ET.parse(sitemap).iter(ns+"loc")],
+                             [home, home+"car-seats/"])

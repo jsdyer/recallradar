@@ -1,8 +1,6 @@
 """Date the whole seat review only after every official notice still matches."""
 import argparse
 from datetime import datetime, timezone
-import hashlib
-from html import unescape
 import json
 from pathlib import Path
 import re
@@ -10,17 +8,23 @@ from tempfile import NamedTemporaryFile
 from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
+if __package__:
+    from .vps_recovery import LIMIT, PREFIX, digest as digest_notice
+else:
+    from vps_recovery import LIMIT, PREFIX, digest as digest_notice
+
 PATH = Path(__file__).resolve().parents[1] / "web/car-seats/notices.json"
-PREFIX = "https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats/"
-LIMIT = 3_000_000
 
 
-def digest_notice(markup):
-    main = re.search(r'<main\b[^>]*>(.*?)</main>', markup, re.I | re.S)
-    if not main:
-        raise ValueError("Review changed federal notice layout")
-    text = " ".join(unescape(re.sub("<[^>]+>", " ", main[1])).split())
-    return hashlib.sha256(text.encode()).hexdigest()
+def complete_html(body, headers):
+    # Chrome exposes decompressed bodies. Compare the declared transfer
+    # length only when the response is uncompressed.
+    fields = {key.lower(): value for key, value in headers.items()}
+    if (not body or len(body) > LIMIT or "content-range" in fields
+            or fields.get("content-type", "").split(";")[0].strip().lower() != "text/html"
+            or ("content-encoding" not in fields and int(fields.get("content-length", len(body))) != len(body))):
+        raise ValueError("Expected a complete Transport Canada HTML notice")
+    return body
 
 
 def direct(url):
@@ -29,7 +33,7 @@ def direct(url):
         with urlopen(request, timeout=45) as response:
             if response.status != 200 or response.url != url:
                 raise ValueError("Review the Transport Canada response location")
-            return response.read(LIMIT + 1)
+            return complete_html(response.read(LIMIT + 1), response.headers)
     except HTTPError as error:
         if error.code != 403:
             raise
@@ -57,9 +61,7 @@ def browser_document(page, url, timeout):
         with page.expect_response(complete, timeout=timeout) as document:
             page.goto(url, wait_until="commit", timeout=timeout)
         response = document.value
-        if 'text/html' not in response.headers.get('content-type', '').lower():
-            raise ValueError("Expected a Transport Canada HTML notice")
-        return response.body()
+        return complete_html(response.body(), response.headers)
     except BrowserTimeout as error:
         if last_status is None:
             detail = "No document response arrived for the reviewed URL."

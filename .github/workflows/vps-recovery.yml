@@ -37,19 +37,9 @@ jobs:
         run: python3 scripts/vps_receipt.py
       - name: Validate updated public data
         run: |
-          python3 -m unittest discover -s tests
+          # Includes the isolated seat-page and sitemap build against the updated review.
+          python3 -m unittest discover -s tests -v
           node --test tests/vehicle_search.mjs
-          python3 - <<'PYTHON'
-          from pathlib import Path
-          from shutil import copytree
-          from tempfile import TemporaryDirectory
-          from scripts.seat_pages import build_seats
-          with TemporaryDirectory() as temp:
-              root = Path(temp)
-              copytree("web/car-seats", root / "car-seats")
-              build_seats(root)
-              assert (root / "car-seats/index.html").is_file()
-          PYTHON
       - name: Publish only validated changes
         env:
           GH_TOKEN: ${{ github.token }}
