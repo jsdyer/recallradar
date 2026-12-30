@@ -312,6 +312,39 @@
     },
     "rows": []
   },
+  "82491": {
+    "checked": "2026-12-30",
+    "edition": {
+      "issue": "Listeria",
+      "product": "Country-Style Pâté, Duck Liver Mousse with Port, Liver Pâté with Cognac",
+      "title": "Clément le Gourmand brand meat products recalled due to Listeria monocytogenes",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/clement-gourmand-brand-meat-products-recalled-due-listeria-monocytogenes"
+    },
+    "rows": [
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Country-style Pâté",
+        "size": "150 g",
+        "upc": "6 28872 50101 4"
+      },
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Duck Liver Mousse with Port",
+        "size": "150 g",
+        "upc": "6 28872 50301 8"
+      },
+      {
+        "brand": "Clément le Gourmand",
+        "codes": "2026SE18 00003",
+        "product": "Liver Pâté with Cognac",
+        "size": "150 g",
+        "upc": "6 28872 50004 8"
+      }
+    ]
+  },
   "82492": {
     "checked": "2026-12-23",
     "edition": {
@@ -382,6 +415,137 @@
         "product": "Burratina Pugliese al Tartufo - Fresh Stretched Cheese with Cream and Truffles",
         "size": "125 g",
         "upc": "8 050616 051127"
+      }
+    ]
+  },
+  "82494": {
+    "checked": "2026-12-30",
+    "edition": {
+      "issue": "Wheat - Gluten - Mustard - Sesame seeds",
+      "product": "Spices, Colouring, Citric Acid and Sprinkles",
+      "title": "Various Salem Foods brand jarred products recalled due to undeclared wheat, mustard and sesame",
+      "updated": "2026-08-14",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-salem-foods-brand-jarred-products-recalled-due-undeclared-wheat-mustard-and"
+    },
+    "rows": [
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Rosemary",
+        "size": "90 g",
+        "upc": "8 25685 00414 9"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Spearmint",
+        "size": "120 g",
+        "upc": "8 25685 00193 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Dill Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00222 0"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Fennel Seeds",
+        "size": "135 g",
+        "upc": "8 25685 00224 4"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Anise Seeds",
+        "size": "135 g",
+        "upc": "8 25685 00160 5"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Black Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00182 7"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Citric Acid",
+        "size": "355 g",
+        "upc": "8 25685 00162 9"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Cloves Seeds",
+        "size": "130 g",
+        "upc": "8 25685 00161 2"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Coriander Seeds",
+        "size": "100 g",
+        "upc": "8 25685 00412 5"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Cumin Seeds",
+        "size": "200 g",
+        "upc": "8 25685 00411 8"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Fenugreek Seeds",
+        "size": "300 g",
+        "upc": "8 25685 00413 2"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Frankincense",
+        "size": "100 g",
+        "upc": "8 25685 00218 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Green Cardamom",
+        "size": "140 g",
+        "upc": "8 25685 00180 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Kunafa Coloring",
+        "size": "100 g",
+        "upc": "8 25685 00165 0"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Mahaleb Seeds",
+        "size": "100 g",
+        "upc": "8 25685 00164 3"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Mastic",
+        "size": "5 g",
+        "upc": "8 25685 00166 7"
+      },
+      {
+        "brand": "Salem Foods",
+        "codes": "All codes where wheat, sesame and mustard are not declared on the label",
+        "product": "Rainbow Sprinkles",
+        "size": "250 g",
+        "upc": "8 25685 00400 2"
       }
     ]
   },
@@ -2805,60 +2969,6 @@
       }
     ]
   },
-  "83127": {
-    "checked": "2026-12-30",
-    "edition": {
-      "issue": "Tree nut",
-      "product": "Dairy Milk Oreo Candy (treat size bar)",
-      "title": "Cadbury brand Dairy Milk Oreo Candy (treat size bar) recalled due to undeclared pistachio",
-      "updated": "2026-12-29",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0"
-    },
-    "rows": [
-      {
-        "brand": "Cadbury",
-        "codes": "All best before dates from 2027 JA 24 up to and including 2027 MA 13",
-        "product": "Dairy Milk Oreo Candy (treat size bar)",
-        "size": "None (approx. 14.5 g)",
-        "upc": "None"
-      },
-      {
-        "brand": "Cadbury",
-        "codes": "All best before dates from 2027 FE 02 up to and including 2027 MR 24",
-        "product": "Favourites - Treat Size Bars",
-        "size": "174 g (14 count)",
-        "upc": "0 61200 01988 9"
-      },
-      {
-        "brand": "Cadbury",
-        "codes": "All best before dates from 2027 FE 02 up to and including 2027 AL 25",
-        "product": "Favourites - 45 Fun Treats Treat Size Bars",
-        "size": "498 g (45 count)",
-        "upc": "0 61200 01984 1"
-      },
-      {
-        "brand": "Cadbury",
-        "codes": "All best before dates from 2027 JA 24 up to and including 2027 AL 04",
-        "product": "Favourites - 90 Fun Treats Treat Size Bars",
-        "size": "993 g (90 count)",
-        "upc": "0 61200 01986 5"
-      },
-      {
-        "brand": "Cadbury",
-        "codes": "2027 FE 02",
-        "product": "Favourites - 115 Fun Treats Treat Size Bars",
-        "size": "1.27 kg (115 count)",
-        "upc": "0 61200 01987 2"
-      },
-      {
-        "brand": "Cadbury",
-        "codes": "All best before dates from 2027 FE 02 up to and including 2027 AL 13",
-        "product": "Favourites - 120 Fun Treats",
-        "size": "1.3 kg (120 count)",
-        "upc": "0 61200 01811 0"
-      }
-    ]
-  },
   "83132": {
     "checked": "2026-12-21",
     "edition": {
@@ -2965,32 +3075,6 @@
         "product": "Chicken Peshawari Chapli Kebab",
         "size": "375 g",
         "upc": "6 67064 00852 8"
-      }
-    ]
-  },
-  "83181": {
-    "checked": "2026-12-30",
-    "edition": {
-      "issue": "Peanut - Sesame seeds",
-      "product": "Vegan Tikka Masala",
-      "title": "Farm Boy and King's Vegetarian brand Vegan Tikka Masala recalled due to undeclared peanut and sesame",
-      "updated": "2026-12-29",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut"
-    },
-    "rows": [
-      {
-        "brand": "Farm Boy",
-        "codes": "EXP 27.06.09\nLOT 008272\nEXP: 09.DEC.2026\nLOT NO: 008064",
-        "product": "Vegan Tikka Masala",
-        "size": "390 g",
-        "upc": "8 08912 01067 0"
-      },
-      {
-        "brand": "King’s Vegetarian",
-        "codes": "EXP 27.06.09\nLOT 008272",
-        "product": "Vegan Tikka Masala",
-        "size": "390 g",
-        "upc": "6 28233 67098 4"
       }
     ]
   },
