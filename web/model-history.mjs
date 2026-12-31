@@ -30,6 +30,7 @@ export async function showHistory(panel, text, current, makes) {
   const request = ++generation;
   panel.hidden = true;
   panel.replaceChildren();
+  if (current.reference) return;
   const raw = text || [current.vehicle, current.year].join(' ').trim();
   if (!raw || current.category || (current.issuer && current.issuer !== 'TC') || !possibleModel(raw, makes)) return;
   try {

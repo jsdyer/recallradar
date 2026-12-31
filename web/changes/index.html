@@ -16,6 +16,11 @@
         overflow-wrap: anywhere;
       }
       h1 { color: var(--green); }
+      .example { padding: .8rem 1rem; border-left: .25rem solid var(--green); background: var(--panel); }
+      .example summary { color: var(--green); font-weight: 700; cursor: pointer; }
+      .example li + li { margin-top: .6rem; }
+      .example ul { padding-left: 1.2rem; }
+      #related-notices { scroll-margin-top: 5rem; }
       article {
         padding: 1rem 0;
         border-top: 1px solid #8996a5;
@@ -34,7 +39,7 @@
         text-decoration: none;
       }
     </style>
-    <script type="module" src="./changes.mjs"></script>
+    <script type="module" src="./changes.mjs?v=notice3"></script>
     <script defer src="/assets/tool-finder.js"></script>
   </head>
   <body data-tool-id="recallradar">
@@ -49,9 +54,23 @@
       </p>
       <p>
         Open the official notice for current instructions and affected lots. The
-        export can omit lot details, edits between checks and updates issued
-        under a new number. Older, archived notices are included.
+        export can omit lot details. Our saved copies can miss edits between
+        checks. Older, archived notices are included.
       </p>
+      <details class="example">
+        <summary>Why do two cheese notices show April 2?</summary>
+        <div id="related-notices">
+          <p>Both notices show April 2, 2026 as their last update. Only one first appeared that day.</p>
+          <ul>
+            <li><a href="https://recalls-rappels.canada.ca/en/alert-recall/cheese-ingredients-included-certain-hello-fresh-brand-meal-kits-recalled-due-listeria">RA-81810 · Hello Fresh meal kits</a>
+              first appeared on March 30. Its <strong>History</strong> shows that the agency added products on April 2 under the same number.</li>
+            <li><a href="https://recalls-rappels.canada.ca/en/alert-recall/various-brands-cheese-products-recalled-due-listeria-monocytogenes">RA-81840 · Various cheese brands</a>
+              first appeared on April 2. Its <strong>Related recalls and alerts</strong> section links to the meal kit notice.</li>
+          </ul>
+          <p>Recall Radar counts these as two notice IDs in April. The expansion adds no extra ID. A related link alone cannot tell you that one notice replaces another.</p>
+          <p>Agencies can update a notice under its existing number. Related links are optional and the federal downloads omit them. Check each official page for its original date, changes and affected products.</p>
+        </div>
+      </details>
       <p><a href="../#query">Save a search for your next visit</a> · <a href="https://recalls-rappels.canada.ca/en/subscribe">Subscribe to official recall emails</a></p>
       <label
         >Show

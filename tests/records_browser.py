@@ -56,6 +56,23 @@ def check(browser, base, snapshot, width):
     page.goto(base + '#notice-not-in-the-file')
     expect(page.locator('#record-title')).to_have_text('Notice unavailable')
     assert page.locator('#record a[href^="https://recalls-rappels.canada.ca/"]').count() == 1
+    page.click('#return-search')
+    reference = 'RA-' + row['id']
+    page.fill('#query', reference)
+    expect(page.locator('#items article')).to_have_count(1)
+    assert first.locator('.record-link').get_attribute('href') == '#notice-' + row['id']
+    assert reference not in page.url and not any(reference in url for url in requests)
+    page.route('**/changes/records.json', lambda route: route.fulfill(json={
+        'changes': [], 'mentions': [row, dict(row, id=row['id']+'0', title=reference)],
+    }))
+    page.goto(base+'changes/')
+    page.fill('#term', reference)
+    expect(page.locator('#results article')).to_have_count(1)
+    expect(page.locator('#results article a')).to_have_text(row['title'])
+    page.select_option('#mode', 'changes')
+    expect(page.locator('#results article')).to_have_count(0)
+    page.locator('#results a').click()
+    expect(page.locator('#record-title')).to_have_text(row['title'])
     for path in (ROOT/'dist/vehicle-history').glob('*/index.html'):
         page.goto(base + 'vehicle-history/' + path.parent.name + '/')
         assert bottom(page.locator('.vehicle-record div a')) < 550

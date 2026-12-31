@@ -1,4 +1,4 @@
-import {vehicleQuery, vehicleNotice} from '../vehicles.mjs';
+import {noticeQuery, matchesQuery} from '../notice-query.mjs';
 import {digest} from './history.mjs';
 import {el, official, historyView} from './view.mjs';
 
@@ -58,9 +58,9 @@ export async function checkWatch(terms,rows,at,normalize,recentModels) {
     const history=await res.json();
     if (token!==request) return;
     if (!history.first || history.last!==at || !Array.isArray(history.changes)) throw Error();
-    const queries=terms.map(term=>({words:normalize(term).split(' '), model:vehicleQuery(normalize(term),recentModels)}));
+    const queries=terms.map(term=>noticeQuery(term, normalize, recentModels));
     const matches=rows.filter(row=>!row.archived &&
-      queries.some(query=>vehicleNotice(row,query.words,query.model))).map(row=>row.id);
+      queries.some(query=>matchesQuery(row,query))).map(row=>row.id);
     const current={at,terms:saved,ids:rows.map(row=>row.id),matches};
     const sections=digest(previous,current,history.changes,rows);
     const total=Object.values(sections).reduce((n,list)=>n+list.length,0);

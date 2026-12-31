@@ -186,7 +186,7 @@ export function initTrends(snapshot, notice) {
     if (lastFilters===key) return;
     lastFilters = key;
     filters = current;
-    rows = matching.filter(r=>current.query.every(word=>r.portalText.includes(word)));
+    rows = current.reference ? matching : matching.filter(r=>current.query.every(word=>r.portalText.includes(word)));
     render();
   };
 }

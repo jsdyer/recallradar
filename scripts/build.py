@@ -3,6 +3,7 @@ import argparse
 from collections import defaultdict
 import csv
 from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 import gzip
 import io
 from http.client import IncompleteRead
@@ -28,13 +29,14 @@ from vehicle_history_pages import build_vehicle_history
 
 ROOT = Path(__file__).resolve().parents[1]
 HEALTH = 'https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json'
+HEALTH_CSV = HEALTH.removesuffix('.json') + '.csv'
 TRANSPORT = 'https://opendatatc.tc.canada.ca/vrdb_60days_daily.csv'
 HEALTH_FIELDS = ('NID', 'Title', 'URL', 'Organization', 'Product', 'Issue', 'Category', 'Last updated', 'Archived')
 TRANSPORT_FIELDS = ('RECALL_NUMBER_NUM', 'MAKE_NAME_NM', 'MODEL_NAME_NM', 'YEAR', 'RECALL_DATE_DTE',
                     'LAST_UPDATE_DATE', 'NOTIFICATION_TYPE_ETXT', 'CATEGORY_ETXT')
 
 
-def read_export(url, limit, chunk=None):
+def read_export(url, limit, chunk=None, *, metadata=None):
     """Accept a full response or contiguous ranges of one strongly identified edition."""
     data = bytearray()
     tag = total = None
@@ -46,6 +48,8 @@ def read_export(url, limit, chunk=None):
             if tag:
                 headers['If-Range'] = tag
         with urlopen(Request(url, headers=headers), timeout=35) as response:
+            if metadata is not None and not data:
+                metadata['modified'] = response.headers.get('Last-Modified')
             if response.status == 200 and not data:
                 part = response.read(limit + 1)
                 if not 0 < len(part) <= limit or int(response.headers.get('Content-Length', len(part))) != len(part):
@@ -70,11 +74,11 @@ def read_export(url, limit, chunk=None):
                 return bytes(data)
 
 
-def download(url, limit):
+def download(url, limit, *, metadata=None):
     for attempt in range(3):
         try:
-            chunk = 4 * 1024 ** 2 if url == HEALTH and attempt else None
-            data = read_export(url, limit, chunk)
+            chunk = 4 * 1024 ** 2 if url in (HEALTH, HEALTH_CSV) and attempt else None
+            data = read_export(url, limit, chunk, metadata=metadata)
             if url == HEALTH:
                 json.loads(data)  # A truncated response can still claim HTTP 200.
             return data
@@ -118,7 +122,7 @@ def transport_details(data):
 
 
 def merged_snapshot(health, transport):
-    incoming = json.loads(health)
+    incoming = health if isinstance(health, list) else json.loads(health)
     if not isinstance(incoming, list) or len(incoming) < 500 or not set(HEALTH_FIELDS).issubset(incoming[0]):
         raise ValueError('Unexpected Health Canada JSON.')
     items = {}
@@ -150,6 +154,65 @@ def merged_snapshot(health, transport):
             'transportUpdated': max(row['updated'] for row in transport.values()), 'rows': rows}
 
 
+def portal_edition(data, kind, modified):
+    """Validate the whole file before comparing its edition with the alternative."""
+    if kind == 'csv':
+        reader = csv.DictReader(io.StringIO(data.decode('utf-8-sig'), newline=''), strict=True)
+        if len(set(reader.fieldnames or [])) != len(reader.fieldnames or []):
+            raise ValueError('Duplicate CSV headers')
+        rows = list(reader)
+    else:
+        rows = json.loads(data)
+    if not isinstance(rows, list) or len(rows) < 500:
+        raise ValueError('Incomplete portal export')
+    required = set(HEALTH_FIELDS)
+    ids = set()
+    latest = ''
+    for r in rows:
+        if (not isinstance(r, dict) or not required.issubset(r)
+                or (kind == 'csv' and (None in r or None in r.values()))
+                or not clean(r['NID']).isdigit() or not clean(r['Title'])
+                or not clean(r['URL']).startswith('https://recalls-rappels.canada.ca/')
+                or str(r['Archived']).strip() not in ('0', '1')):
+            raise ValueError('Malformed portal record')
+        ids.add(clean(r['NID']))
+        latest = max(latest, iso(r['Last updated']))
+    if len(ids) < 500 or not latest:
+        raise ValueError('Too few distinct IDs or no dated records')
+    stamp = parsedate_to_datetime(modified) if modified else None
+    if not stamp or not stamp.tzinfo:
+        raise ValueError('Missing dated export header')
+    return rows, ids, dict(format=kind, modified=stamp.astimezone(timezone.utc).isoformat(),
+                           latestUpdate=latest, notices=len(ids))
+
+
+def portal_snapshot(transport):
+    """Use a single official edition. Never fill gaps by combining different releases."""
+    editions = []
+    for kind, url in [('json', HEALTH), ('csv', HEALTH_CSV)]:
+        meta = {}
+        try:
+            data = download(url, 64 * 1024 ** 2, metadata=meta)
+            editions.append(portal_edition(data, kind, meta['modified']))
+        except (OSError, ValueError, IncompleteRead, csv.Error, OverflowError) as exc:
+            print(f'::warning::Cannot validate portal {kind.upper()} ({type(exc).__name__}).')
+    if not editions:
+        raise ValueError('No complete dated Health Canada export')
+    editions.sort(key=lambda entry: entry[2]['modified'], reverse=True)
+    rows, ids, source = editions[0]
+    if len(editions) == 2:
+        _, other_ids, other = editions[1]
+        if source['latestUpdate'] < other['latestUpdate']:
+            raise ValueError('Newer portal file omits the latest notice date')
+        if source['modified'] == other['modified'] and ids != other_ids:
+            raise ValueError('Cannot order conflicting portal releases')
+        source['comparison'] = dict(other, selectedOnly=len(ids - other_ids), otherOnly=len(other_ids - ids))
+    print('Portal edition:', source)
+    result = merged_snapshot(rows, transport)
+    result['portal'] = source
+    return result
+
+
 def publish_noticegarage(root, stage):
     """Package the independent feature without changing the public counter ID."""
     feature = root / 'merged' / 'noticegarage'
@@ -170,12 +233,13 @@ def main():
     args.add_argument('--transport-file', type=Path)
     args.add_argument('--retain',action='store_true')
     sources = args.parse_args()
-    health = sources.health_file.read_bytes() if sources.health_file else download(HEALTH, 64 * 1024 ** 2)
     transport_input = sources.transport_file.read_bytes() if sources.transport_file else download(TRANSPORT, 8 * 1024 ** 2)
+    transport = transport_details(transport_input)
+    snapshot = (merged_snapshot(sources.health_file.read_bytes(), transport)
+                if sources.health_file else portal_snapshot(transport))
     retrieved = None
     if not (sources.health_file or sources.transport_file):
         retrieved = datetime.now(timezone.utc).isoformat(timespec='seconds')
-    snapshot = merged_snapshot(health, transport_details(transport_input))
     snapshot['retrievedAt'] = retrieved
     output = ROOT / 'dist'
     with tempfile.TemporaryDirectory(dir=ROOT) as work:
@@ -214,6 +278,8 @@ def main():
         (stage / 'notices.json.gz').write_bytes(gzip.compress(payload, compresslevel=6, mtime=0))
         status = {key: snapshot[key] for key in ('retrievedAt', 'built', 'transportUpdated', 'matched')}
         status['records'] = len(snapshot['rows'])
+        if 'portal' in snapshot:
+            status['portal'] = snapshot['portal']
         (stage / 'data-status.json').write_text(json.dumps(status) + '\n', encoding='utf-8')
         if output.exists():
             shutil.rmtree(output)

@@ -10,7 +10,7 @@
 <title>Canadian Recall Search and Safety Notice Charts · CoolCode</title>
 <link rel="icon" type="image/svg+xml" href="./tool-icon.svg">
 <link rel="stylesheet" href="./style.css?v=notice2">
-<script type="module" src="./app.mjs?v=notice2"></script>
+<script type="module" src="./app.mjs?v=notice3"></script>
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body data-tool-id="recallradar">
@@ -29,7 +29,7 @@
 <form id="search" role="search">
 <label for="query">Brand, product, vehicle or recall #</label>
 <div class="search-line">
-<input id="query" type="search" maxlength="150" autocomplete="off" enterkeyhint="search" placeholder="e.g. Whirlpool">
+<input id="query" type="search" maxlength="150" autocomplete="off" enterkeyhint="search" placeholder="e.g. Whirlpool or RA-81810">
 <button type="submit">Search</button>
 </div>
 <div class="row quick-actions">
@@ -126,6 +126,7 @@
 <div id="trend-records" hidden></div>
 </div>
 <details class="trend-method"><summary>What counts and what can change?</summary>
+<p>Updates under one portal ID count once at the latest update. Separate IDs stay separate, even when the notices link to each other. <a href="./changes/#related-notices">See two cheese notices with the same update date</a>.</p>
 <p>We count recall and safety notices in the Health Canada portal once per distinct label. A share divides that count by all matching portal notices in the same months, including those without a label. Zero means no matches in this snapshot. The data lack a consistent count of products sold, injuries and exposure, so a safety rate cannot be calculated.</p>
 <p>The latest comparison stops before the snapshot month and the newest month with a dated portal notice. The full-year option uses the three preceding calendar years. Undated notices cannot enter either comparison. Reporting delays, label changes and archiving can affect the counts. Try including archived notices in the search filters.</p>
 <p>We leave out supplemental Transport Canada rows and vehicle detail matches from its rolling 60-day feed. Portal notices issued by Transport Canada still count. Open any year above to check the official notices.</p>
@@ -133,6 +134,7 @@
 </details>
 <div class="row chart-actions"><strong id="chart-active"></strong><button id="clear-chart" type="button" hidden>Clear chart selections</button><a href="#results-title" id="chart-jump"></a><a href="#search-title">Edit search filters</a></div>
 <section class="panel source" aria-labelledby="sources-title"><h2 id="sources-title">Sources and coverage</h2><p id="updated" class="muted"></p><p>Vehicle model details come from Transport Canada’s 60-day feed. A match uses the recall number from the official notice. Check the official notice or vehicle identification number search for affected products and instructions.</p>
+<p>The federal downloads can arrive at different times. We compare their file dates and use one complete edition. <a href="./data-status.json">Check the source dates and counts</a>. The downloads omit optional links between notices. <a href="./changes/#related-notices">See how to check a revision</a>.</p>
 <ul><li><a href="https://recalls-rappels.canada.ca/en">Health Canada recall and safety alerts</a></li><li><a href="https://tc.canada.ca/en/road-transportation/defects-recalls-vehicles-tires-child-car-seats">Transport Canada recall and VIN search</a></li><li><a href="https://open.canada.ca/en/open-government-licence-canada">Open Government Licence – Canada</a></li></ul></section>
 </main>
 <noscript><p class="wrap">Enable JavaScript to search, or use the official notices linked above.</p></noscript>

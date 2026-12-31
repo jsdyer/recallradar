@@ -12,6 +12,11 @@ def compare(state, snapshot):
         raise ValueError("History needs a verified capture time")
     if state.get("last", "") > now:
         raise ValueError("Out-of-order snapshot")
+    edition = snapshot.get("portal")
+    previous = state.get("portal")
+    if previous and (not edition or edition["modified"] < previous["modified"]
+                     or edition["latestUpdate"] < previous["latestUpdate"]):
+        raise ValueError("Older portal edition. Keeping the previous comparison.")
     seen = state.setdefault("seen", {})
     changes = state.setdefault("changes", [])
     actual = [
@@ -21,6 +26,15 @@ def compare(state, snapshot):
     ]
     if len(actual) < state.get("size", 0) * 0.85:
         raise ValueError("Review unusually small portal export")
+    if edition:
+        if len(actual) != edition["notices"]:
+            raise ValueError("Lost portal IDs during import")
+        if previous and edition["modified"] == previous["modified"] and (
+            len(actual) != previous["notices"]
+            or any(seen.get(r["id"], {}).get("at") != state.get("last") for r in actual)
+        ):
+            raise ValueError("Same portal edition has conflicting IDs")
+        state["portal"] = edition
     for r in actual:
         item = {k: r[k] for k in FIELDS}
         prev = seen.get(r["id"])

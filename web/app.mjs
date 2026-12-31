@@ -1,10 +1,11 @@
-import {checkWatch} from './changes/watch.mjs';
-import {initTrends} from './trends.mjs?v=recent1';
+import {checkWatch} from './changes/watch.mjs?v=notice3';
+import {initTrends} from './trends.mjs?v=notice3';
 import {loadSnapshot, loadArchive} from './notices.mjs';
 import {fields} from './chart-model.mjs';
 import {initCharts,chartRows,resetCharts} from './charts.mjs?v=notice2';
-import {vehicleMatches, modelLookup, vehicleQuery, vehicleNotice} from './vehicles.mjs';
-import {showHistory, makePrefixes} from './model-history.mjs?v=notice2';
+import {vehicleMatches, modelLookup} from './vehicles.mjs';
+import {noticeQuery, matchesQuery} from './notice-query.mjs';
+import {showHistory, makePrefixes} from './model-history.mjs?v=notice3';
 const $ = (id) => document.getElementById(id);
 const pageSize = 24;
 const presetHeading = $('search-title').textContent;
@@ -41,13 +42,13 @@ function button(label, action, accessibleName) {
 }
 
 function filters() {
-  const term = normalized($('query').value);
-  return { query: term.split(' ').filter(Boolean), recent: vehicleQuery(term, recentModels),
+  return { ...noticeQuery($('query').value, normalized, recentModels),
     category: $('category').value ? $('category').selectedOptions[0].textContent : '',
     issuer: $('issuer').value, vehicle: $('vehicle').value, year: $('model-year').value, archived: $('archive').checked };
 }
 
-function matches(item, { query, recent, issuer, archived, vehicle, year, category }) {
+function matches(item, current) {
+  const {recent, issuer, archived, vehicle, year, category} = current;
   if (category && !item.groups.category.includes(category)) return false;
   if (!vehicleMatches(item, vehicle, year)) return false;
   if (vehicle && recent && (vehicle !== recent.make + ' ' + recent.model
@@ -55,7 +56,7 @@ function matches(item, { query, recent, issuer, archived, vehicle, year, categor
   if (!archived && item.archived) return false;
   if (issuer === 'other' && (item.org === 'TC' || item.org === 'CFIA')) return false;
   if (issuer && issuer !== 'other' && issuer !== item.org) return false;
-  return vehicleNotice(item, query, recent);
+  return matchesQuery(item, current);
 }
 
 function official(item, text) {
@@ -141,6 +142,13 @@ function showRecord(failure = '') {
     const source = [labels[item.org] || item.org, item.category, 'Notice ' + item.id,
       checkedAt && 'Snapshot ' + checkedAt.slice(0,10)].filter(Boolean);
     body.append(node('p', source.join(' · '), 'meta'));
+    if (item.url) {
+      const more = node('p', 'Look for History or Related recalls and alerts on the official page. These sections are optional. ');
+      const changes = node('a', 'Check saved edits for this notice');
+      changes.href = './changes/?show=changes#notice-' + encodeURIComponent(item.id);
+      more.append(changes);
+      body.append(more);
+    }
   }
   document.title = heading.textContent + ' · Recall Radar';
   heading.focus({preventScroll:true});
@@ -377,6 +385,10 @@ try {
   updateTrends = initTrends(snapshot,notice);
   const dataDate = snapshot.retrievedAt ? `Data retrieved ${snapshot.retrievedAt.slice(0, 10)} UTC.` : `Snapshot built ${snapshot.built}.`;
   $('updated').textContent = `${dataDate} ${format.format(snapshot.matched)} notices include matched vehicle details. Latest update in the vehicle feed ${snapshot.transportUpdated || 'unavailable'}.`;
+  if (snapshot.portal) {
+    const {format: kind, modified, notices} = snapshot.portal;
+    $('updated').textContent += ` Federal ${kind.toUpperCase()} file dated ${modified.slice(0,10)} UTC · ${format.format(notices)} distinct portal notices, including archived records.`;
+  }
   render();
   checkedAt=snapshot.retrievedAt;
   if (saved.length) refreshWatch();

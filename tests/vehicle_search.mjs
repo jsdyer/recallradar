@@ -170,6 +170,28 @@ test('return digest distinguishes changes, new IDs, newly matching and departed 
 });
 
 import {modelLookup, vehicleQuery, vehicleNotice} from '../web/vehicles.mjs';
+import {portalReference, noticeQuery, matchesQuery} from '../web/notice-query.mjs';
+
+test('a prefixed RA number matches only the exact portal ID, including saved searches', () => {
+  const models = modelLookup([['RA', '81810', {}]]);
+  const normalize = text => text.trim().toLowerCase();
+  for (const input of ['RA-81810', 'ra81810', ' Ra 81810 ', 'RA ‑ 81810', 'ra–81810']) {
+    const query = noticeQuery(input, normalize, models);
+    assert.equal(query.reference, '81810');
+    assert.equal(query.recent, null);
+    assert.equal(matchesQuery({id:'81810', search:'cheese'}, query), true);
+    for (const id of ['8181', '818100', 'TC-81810', '81840']) {
+      assert.equal(matchesQuery({id, search:'ra-81810 ra 81810'}, query), false);
+    }
+  }
+  assert.equal(portalReference('RA-0007'), '0007');
+  for (const input of ['81810', '2024', 'RA-', 'RA-81 810', 'RA-81810A', 'Model RA-81810']) {
+    assert.equal(portalReference(input), undefined);
+  }
+  const code = noticeQuery('81810', normalize, models);
+  assert.equal(matchesQuery({id:'81840', search:'product 81810'}, code), true);
+});
+
 test('typed make, model and year must occur together even without punctuation',()=>{
   const lookup = modelLookup(notice.transport.vehicles);
   for (const term of ['Ford F150 2025','2025 FORD F-150','ford f 150 2025']) {

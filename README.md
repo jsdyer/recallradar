@@ -143,7 +143,9 @@ Review any changed source against the model numbers, manufacture range and curre
 
 Category pages filter by the year the publisher last updated each notice. All years includes rows without an update date. Search terms and filters remain in the browser. Open the linked federal record to check the full details.
 
-The daily build checks Health Canada's JSON before accepting the download. If a response is cut short, retries request 4 MiB ranges from the same official URL. Every range must match the requested bytes, total size and strong ETag for one edition. An invalid or incomplete export stops publication and leaves the last deployment available.
+The daily build compares Health Canada’s [JSON](https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.json) and [CSV](https://recalls-rappels.canada.ca/sites/default/files/opendata-donneesouvertes/HCRSAMOpenData.csv) exports. Retries can request 4 MiB ranges with a consistent size and strong ETag. Each file must pass schema, size and record checks. We use the valid file with the most recent HTTP Last-Modified time. This is a file timestamp, separate from the retrieval time or any notice date. We never combine rows from different editions. The [snapshot metadata](https://coolcode.ca/recallradar/data-status.json) includes the chosen format, date, distinct IDs and any differences in ID coverage between valid files.
+
+If only one file passes, the build can use it. If the latest notice date would go backwards, the two files disagree on IDs at the same timestamp, or the available edition predates the retained edition, publication stops and the prior site stays available. For offline builds, `--health-file` still accepts a saved JSON export and cannot advance the comparison history.
 
 ### Navigation on subpages
 
@@ -164,6 +166,8 @@ workflow. Check a nested page on CoolCode after deployment.
 - The daily Pages job invokes the keyless Python 3.11+ collector in scripts/vehicle_complaints.py once per UTC month, retrying failed imports. The ZIPs and temporary SQLite database are discarded. Only aggregate complaint series and campaign metadata under web/us/data/nhtsa are committed. The build expands the make shards for same-origin JSON reads. Public index and shard GET requests do not carry the vehicle search. Share links preserve filters.
 
 ## Comparing archived notices
+
+Paste a portal reference such as `RA-81810` to match its numeric notice ID exactly. A bare number keeps its usual product and model search. Each notice ID counts once at its last update. Programs can revise an existing ID, and separate IDs can describe related products. Optional links on individual pages are absent from the downloads. Similar titles or shared dates do not establish a replacement. The [two cheese notices](https://coolcode.ca/recallradar/changes/#related-notices) illustrate the distinction using the official pages. Recorded edits show only fields we observed changing between snapshots.
 
 Health Canada clarified on December 18, 2026 that the [federal export](https://open.canada.ca/data/en/dataset/d38de914-c94c-429b-8ab1-8776c31643e3) sets Archived to 1 when a notice is archived. Timing depends on the program, the last update and individual overrides. There is no per-record revision feed. The search explanation links to the export, and the existing watch comparison remains limited to observed snapshots.
 
