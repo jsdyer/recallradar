@@ -312,25 +312,6 @@
     },
     "rows": []
   },
-  "82492": {
-    "checked": "2026-12-31",
-    "edition": {
-      "issue": "Mustard",
-      "product": "Cooked Turkey Breast Roast Honey & Dijon",
-      "title": "Olymel brand Cooked Turkey Breast Roast Honey & Dijon recalled due to incorrect labelling and undeclared mustard",
-      "updated": "2026-08-17",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/olymel-brand-cooked-turkey-breast-roast-honey-dijon-recalled-due-incorrect-labelling"
-    },
-    "rows": [
-      {
-        "brand": "Olymel",
-        "codes": "Best Before 2026AU20 EST354",
-        "product": "Cooked Turkey Breast Roast Honey & Dijon",
-        "size": "Approximately 3.2 kg",
-        "upc": "9 0065137 58892 3"
-      }
-    ]
-  },
   "82493": {
     "checked": "2026-12-23",
     "edition": {
@@ -3050,6 +3031,25 @@
         "product": "Marshmallow Bliss Hot Chocolate",
         "size": "100 g",
         "upc": "None"
+      }
+    ]
+  },
+  "83199": {
+    "checked": "2026-12-31",
+    "edition": {
+      "issue": "Soy",
+      "product": "La Squick Squick poutine sauce",
+      "title": "Fitcook Foodz brand La Squick Squick Poutine Sauce recalled due to undeclared soy",
+      "updated": "2026-12-30",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/fitcook-foodz-brand-squick-squick-poutine-sauce-recalled-due-undeclared-soy"
+    },
+    "rows": [
+      {
+        "brand": "Fitcook Foodz",
+        "codes": "All codes where soy is not declared on the label",
+        "product": "La Squick Squick poutine sauce",
+        "size": "355 mL",
+        "upc": "6 28942 63174 0"
       }
     ]
   }
