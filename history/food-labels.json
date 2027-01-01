@@ -312,100 +312,6 @@
     },
     "rows": []
   },
-  "82493": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "E. Coli - non-pathogenic",
-      "product": "Certain cheese products",
-      "title": "Various brands of cheese products recalled due to generic E. coli",
-      "updated": "2026-08-17",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/various-brands-cheese-products-recalled-due-generic-e-coli"
-    },
-    "rows": [
-      {
-        "brand": "Bianca Murgia",
-        "codes": "12Aug26; 60720330E",
-        "product": "Burrantina Pugliese - Fresh Stretched Cheese with Cream",
-        "size": "100 g",
-        "upc": "8 050616 051097"
-      },
-      {
-        "brand": "Longo's Curato",
-        "codes": "6072033E; 12Aug26",
-        "product": "Burrata Soft Fresh Cheese",
-        "size": "100 g",
-        "upc": "7 72468 00461 5"
-      },
-      {
-        "brand": "Bianca Murgia",
-        "codes": "12Aug26; 60720330E 8",
-        "product": "Burratina Pugliese - Fresh Stretched Cheese with Cream",
-        "size": "125 g",
-        "upc": "8 050616 050502"
-      },
-      {
-        "brand": "Bianca Murgia",
-        "codes": "Best Before: 12Aug26\nLot code: 60720330E",
-        "product": "Burratina Pugliese - Fresh Stretched Cheese with Cream",
-        "size": "200 g",
-        "upc": "8 050616 056597"
-      },
-      {
-        "brand": "Sapori Coratini",
-        "codes": "60720330E; 12/08/2026",
-        "product": "Stracciatella - Fresh Filata with a Heart of Cream",
-        "size": "200 g",
-        "upc": "8 050616 056047"
-      },
-      {
-        "brand": "Bianca Murgia",
-        "codes": "Best Before: 12Aug26\nLot code: 60720330E",
-        "product": "Burratina Pugliese al Tartufo - Fresh Stretched Cheese with Cream and Truffles",
-        "size": "125 g",
-        "upc": "8 050616 051127"
-      }
-    ]
-  },
-  "82506": {
-    "checked": "2026-12-23",
-    "edition": {
-      "issue": "Wheat",
-      "product": "Vegetarian beef, Preserved beancurd",
-      "title": "Wu Xian Zhai brand Vegetarian beef and Preserved beancurd recalled due to undeclared wheat",
-      "updated": "2026-08-19",
-      "url": "https://recalls-rappels.canada.ca/en/alert-recall/wu-xian-zhai-brand-vegetarian-beef-and-preserved-beancurd-recalled-due-undeclared"
-    },
-    "rows": [
-      {
-        "brand": "Wu Xian Zhai",
-        "codes": "All codes where wheat is not declared on the label",
-        "product": "Vegetarian Beef (Five spices flavor)",
-        "size": "108 g",
-        "upc": "6 924878 900580"
-      },
-      {
-        "brand": "Wu Xian Zhai",
-        "codes": "All codes where wheat is not declared on the label",
-        "product": "Vegetarian Beef (Numb & spicy flavor)",
-        "size": "108 g",
-        "upc": "6 924878 900573"
-      },
-      {
-        "brand": "Wu Xian Zhai",
-        "codes": "All codes where wheat is not declared on the label",
-        "product": "Preserved beancurd (Spices beef flavor)",
-        "size": "108 g",
-        "upc": "6 924878 900580"
-      },
-      {
-        "brand": "Wu Xian Zhai",
-        "codes": "All codes where wheat is not declared on the label",
-        "product": "Preserved beancurd (Pepper beef flavor)",
-        "size": "108 g",
-        "upc": "6 924878 900573"
-      }
-    ]
-  },
   "82517": {
     "checked": "2026-12-23",
     "edition": {
@@ -3050,6 +2956,72 @@
         "product": "La Squick Squick poutine sauce",
         "size": "355 mL",
         "upc": "6 28942 63174 0"
+      }
+    ]
+  },
+  "83209": {
+    "checked": "2027-01-01",
+    "edition": {
+      "issue": "Peanut",
+      "product": "Pure Sesame Paste",
+      "title": "Pure Sesame Paste recalled due to undeclared peanut",
+      "updated": "2026-12-31",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/pure-sesame-paste-recalled-due-undeclared-peanut"
+    },
+    "rows": [
+      {
+        "brand": "None - Chinese characters only",
+        "codes": "2027/11/09",
+        "product": "Pure Sesame Paste",
+        "size": "400 g",
+        "upc": "6 952139 601235"
+      }
+    ]
+  },
+  "83219": {
+    "checked": "2027-01-01",
+    "edition": {
+      "issue": "Milk - Mustard - Sulphites",
+      "product": "Certain Hoof to Mouth Jerky Co. brand beef jerky products",
+      "title": "Certain Hoof to Mouth Jerky Co. brand beef jerky products recalled due to undeclared milk, mustard and sulphites",
+      "updated": "2026-12-31",
+      "url": "https://recalls-rappels.canada.ca/en/alert-recall/certain-hoof-mouth-jerky-co-brand-beef-jerky-products-recalled-due-undeclared-milk"
+    },
+    "rows": [
+      {
+        "brand": "Hoof to Mouth Jerky Co.",
+        "codes": "All codes where milk is not declared on the label",
+        "product": "\"Dillpickle Beef Jerky\"",
+        "size": "90 g",
+        "upc": "6 34855 84126 8"
+      },
+      {
+        "brand": "Hoof to Mouth Jerky Co.",
+        "codes": "All codes where mustard is not declared on the label",
+        "product": "Honey BBQ Beef Jerky",
+        "size": "90 g",
+        "upc": "6 34855 81170 4"
+      },
+      {
+        "brand": "Hoof to Mouth Jerky Co.",
+        "codes": "All codes where mustard and sulphites are not declared on the label",
+        "product": "Smokey Jalapeno Beef Jerky",
+        "size": "90 g",
+        "upc": "6 34855 91752 9"
+      },
+      {
+        "brand": "Hoof to Mouth Jerky Co.",
+        "codes": "All codes where sulphites are not declared on the label",
+        "product": "Sweet & Spicy Beef Jerky",
+        "size": "90 g",
+        "upc": "6 34855 63760 1"
+      },
+      {
+        "brand": "Hoof to Mouth Jerky Co.",
+        "codes": "All codes where sulphites are not declared on the label",
+        "product": "Taco Beef Jerky",
+        "size": "90 g",
+        "upc": "6 34855 80772 1"
       }
     ]
   }
